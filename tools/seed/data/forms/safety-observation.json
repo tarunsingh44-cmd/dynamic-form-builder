@@ -1,0 +1,742 @@
+{
+  "module": "OBSERVATION",
+  "code": "SAFETY_OBSERVATION",
+  "name": "Safety Observation Card",
+  "description": "Behaviour based safety card for unsafe acts, unsafe conditions and positive observations.",
+  "instructions": "Anyone on site can raise a card. Choose the observation type first - the form opens the matching section. The closure deadline is calculated from the risk score.",
+  "displayOrder": 10,
+  "publish": true,
+  "structure": {
+    "sections": [
+      {
+        "code": "OBSERVATION",
+        "title": "Observation",
+        "description": "Who saw what, and where.",
+        "displayOrder": 10,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "date",
+                "fieldName": "observationDate",
+                "label": "Date of Observation",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "observationTime",
+                "label": "Time",
+                "placeholder": "HH:MM",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": {
+                  "minLength": 4,
+                  "maxLength": 5
+                }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "observerName",
+                "label": "Observer Name",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "observerDepartment",
+                "label": "Observer Department",
+                "masterCode": "DEPARTMENT",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 40
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "area",
+                "label": "Plant Area",
+                "masterCode": "AREA",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "subArea",
+                "label": "Sub Area",
+                "masterCode": "SUB_AREA",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "dependsOn": "area"
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "shift",
+                "label": "Shift",
+                "masterCode": "SHIFT",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "observationType",
+                "label": "Observation Type",
+                "masterCode": "OBSERVATION_TYPE",
+                "helpText": "Unsafe act and unsafe condition each open their own section below.",
+                "isRequired": true,
+                "columnSpan": 6,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "hazardCategory",
+                "label": "Hazard Category",
+                "masterCode": "HAZARD_CATEGORY",
+                "columnSpan": 6,
+                "displayOrder": 20
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "observationDescription",
+                "label": "What did you observe?",
+                "placeholder": "Describe what you saw, not who you blame.",
+                "isRequired": true,
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "minLength": 15,
+                  "maxLength": 2000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "UNSAFE_ACT",
+        "title": "Unsafe Act Details",
+        "description": "Opens when the observation is an unsafe act.",
+        "displayOrder": 20,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "personObservedName",
+                "label": "Person Observed",
+                "helpText": "Optional. A BBS card works without naming anyone.",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "personEmploymentType",
+                "label": "Employment Type",
+                "masterCode": "EMPLOYMENT_TYPE",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "actCategory",
+                "label": "Category of Unsafe Act",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "staticOptions": [
+                  {
+                    "value": "BYPASS_SAFETY_DEVICE",
+                    "label": "Bypassing a safety device or interlock"
+                  },
+                  {
+                    "value": "IMPROPER_PPE",
+                    "label": "PPE not worn or worn incorrectly"
+                  },
+                  {
+                    "value": "IMPROPER_TOOL",
+                    "label": "Wrong or damaged tool used"
+                  },
+                  {
+                    "value": "UNSAFE_SPEED",
+                    "label": "Working or driving at unsafe speed"
+                  },
+                  {
+                    "value": "UNSAFE_POSITION",
+                    "label": "Unsafe position or posture"
+                  },
+                  {
+                    "value": "PROCEDURE_NOT_FOLLOWED",
+                    "label": "Procedure or permit not followed"
+                  },
+                  {
+                    "value": "WITHOUT_AUTHORITY",
+                    "label": "Operating without authority"
+                  },
+                  {
+                    "value": "HORSEPLAY",
+                    "label": "Horseplay or distraction"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "ppeMissing",
+                "label": "PPE Missing or Misused",
+                "masterCode": "PPE_TYPE",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "workStopped",
+                "label": "Work was stopped",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "coachingGiven",
+                "label": "On the spot coaching given",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "UNSAFE_CONDITION",
+        "title": "Unsafe Condition Details",
+        "description": "Opens when the observation is an unsafe condition.",
+        "displayOrder": 30,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "conditionCategory",
+                "label": "Category of Unsafe Condition",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "staticOptions": [
+                  {
+                    "value": "DEFECTIVE_EQUIPMENT",
+                    "label": "Defective equipment or tool"
+                  },
+                  {
+                    "value": "INADEQUATE_GUARDING",
+                    "label": "Missing or inadequate guarding"
+                  },
+                  {
+                    "value": "POOR_HOUSEKEEPING",
+                    "label": "Poor housekeeping"
+                  },
+                  {
+                    "value": "INADEQUATE_LIGHTING",
+                    "label": "Inadequate illumination"
+                  },
+                  {
+                    "value": "SLIPPERY_SURFACE",
+                    "label": "Slippery or uneven surface"
+                  },
+                  {
+                    "value": "BLOCKED_ACCESS",
+                    "label": "Congestion or blocked access and exits"
+                  },
+                  {
+                    "value": "INADEQUATE_VENTILATION",
+                    "label": "Inadequate ventilation"
+                  },
+                  {
+                    "value": "DAMAGED_ELECTRICAL",
+                    "label": "Damaged electrical fitting or cable"
+                  },
+                  {
+                    "value": "LEAK_SPILL",
+                    "label": "Leak or spill"
+                  },
+                  {
+                    "value": "MISSING_SIGNAGE",
+                    "label": "Missing signage or barricade"
+                  }
+                ]
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "equipmentTagNumber",
+                "label": "Equipment Tag Number",
+                "placeholder": "For example P-101A",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "maxLength": 50
+                }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "maintenanceNotified",
+                "label": "Maintenance already notified",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "RISK",
+        "title": "Risk Rating",
+        "description": "The closure deadline below is derived from the risk score.",
+        "displayOrder": 40,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "severityScore",
+                "label": "Potential Severity (1 - 5)",
+                "helpText": "1 Negligible, 2 Minor, 3 Moderate, 4 Major, 5 Catastrophic.",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": {
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "likelihoodScore",
+                "label": "Likelihood (1 - 5)",
+                "helpText": "1 Rare, 2 Unlikely, 3 Possible, 4 Likely, 5 Almost certain.",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": {
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "riskScore",
+                "label": "Risk Score",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "formula": "severityScore * likelihoodScore"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "closureDays",
+                "label": "Days Allowed to Close",
+                "helpText": "1 day above 15, 7 days above 8, otherwise 30 days.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "formula": "if(riskScore > 15, 1, if(riskScore > 8, 7, 30))"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ACTION",
+        "title": "Action & Closure",
+        "displayOrder": 50,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "actionTaken",
+                "label": "Action Taken",
+                "isRequired": true,
+                "columnSpan": 6,
+                "displayOrder": 10,
+                "staticOptions": [
+                  {
+                    "value": "CORRECTED_ON_SPOT",
+                    "label": "Corrected on the spot"
+                  },
+                  {
+                    "value": "ASSIGNED",
+                    "label": "Action assigned to an owner"
+                  },
+                  {
+                    "value": "REFERRED_EHS",
+                    "label": "Referred to EHS for review"
+                  },
+                  {
+                    "value": "NO_ACTION",
+                    "label": "No action required"
+                  }
+                ]
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "actionStatus",
+                "label": "Status",
+                "masterCode": "ACTION_STATUS",
+                "columnSpan": 6,
+                "displayOrder": 20
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "correctiveAction",
+                "label": "Corrective Action",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 2000
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "responsiblePerson",
+                "label": "Responsible Person",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "responsibleDepartment",
+                "label": "Responsible Department",
+                "masterCode": "DEPARTMENT",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "date",
+                "fieldName": "targetClosureDate",
+                "label": "Target Closure Date",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "verifiedBy",
+                "label": "Closure Verified By",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "date",
+                "fieldName": "actualClosureDate",
+                "label": "Actual Closure Date",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "textarea",
+                "fieldName": "closureRemarks",
+                "label": "Closure Remarks",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "maxLength": 1000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "HIDE_UNSAFE_ACT",
+        "name": "Hide the unsafe act section unless the card is an unsafe act",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "observationType",
+            "operator": "notEquals",
+            "value": "UNSAFE_ACT"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "UNSAFE_ACT",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_UNSAFE_ACT",
+        "name": "An unsafe act needs a category",
+        "priority": 20,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "observationType",
+            "operator": "equals",
+            "value": "UNSAFE_ACT"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "UNSAFE_ACT",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "actCategory",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "personEmploymentType",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "HIDE_UNSAFE_CONDITION",
+        "name": "Hide the unsafe condition section unless the card is an unsafe condition",
+        "priority": 30,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "observationType",
+            "operator": "notEquals",
+            "value": "UNSAFE_CONDITION"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "UNSAFE_CONDITION",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_UNSAFE_CONDITION",
+        "name": "An unsafe condition needs a category and a tag number",
+        "priority": 40,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "observationType",
+            "operator": "equals",
+            "value": "UNSAFE_CONDITION"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "UNSAFE_CONDITION",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "conditionCategory",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "equipmentTagNumber",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "POSITIVE_OBSERVATION",
+        "name": "A positive observation is not risk scored",
+        "description": "Demonstrates the optional action: it relaxes a field the designer marked required.",
+        "priority": 50,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "observationType",
+            "operator": "equals",
+            "value": "SAFE_BEHAVIOUR"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "severityScore",
+            "action": "optional"
+          },
+          {
+            "kind": "field",
+            "target": "likelihoodScore",
+            "action": "optional"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_ASSIGNED_ACTION",
+        "name": "An assigned action needs an owner and a date",
+        "priority": 60,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "actionTaken",
+            "operator": "equals",
+            "value": "ASSIGNED"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "correctiveAction",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "responsiblePerson",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "responsibleDepartment",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "targetClosureDate",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "HIGH_RISK_OBSERVATION",
+        "name": "A high risk observation cannot be left without an action",
+        "priority": 70,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "riskScore",
+            "operator": "greaterOrEqual",
+            "value": "16"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "hazardCategory",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "correctiveAction",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "responsiblePerson",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "targetClosureDate",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "CLOSURE_NEEDS_VERIFICATION",
+        "name": "A closed card needs a verifier",
+        "priority": 80,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "actionStatus",
+            "operator": "equals",
+            "value": "CLOSED"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "verifiedBy",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "actualClosureDate",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "closureRemarks",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "correctiveAction",
+            "action": "lock"
+          }
+        ]
+      }
+    ]
+  }
+}

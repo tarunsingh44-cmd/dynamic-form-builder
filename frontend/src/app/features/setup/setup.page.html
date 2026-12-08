@@ -1,0 +1,453 @@
+<div class="setup">
+  <mat-card class="setup__card" appearance="outlined">
+    @if (keyBusy() || testBusy() || installBusy()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+
+    <header class="setup__header">
+      <mat-icon class="setup__mark">settings_suggest</mat-icon>
+      <div>
+        <h1 class="setup__title">Set up {{ appName }}</h1>
+        <p class="setup__subtitle">
+          A new installation: choose the database and create the first administrator.
+        </p>
+      </div>
+    </header>
+
+    @if (loadFailed()) {
+      <div class="setup__notice setup__notice--danger" role="alert" data-block="load-failed">
+        <mat-icon>cloud_off</mat-icon>
+        <div>
+          <strong>The API cannot be reached.</strong>
+          <p>Start the API, then try again.</p>
+          <button mat-stroked-button type="button" (click)="load()">Try again</button>
+        </div>
+      </div>
+    } @else if (!status()) {
+      <div class="setup__loading"><mat-spinner diameter="32" /></div>
+    } @else {
+      <mat-stepper linear orientation="vertical" class="setup__stepper" #stepper>
+        <!-- 1. Setup key -->
+        <mat-step [completed]="!!key()" [editable]="!locked()" label="Setup key" data-setup-step="key">
+          <form class="setup__form" [formGroup]="keyForm" (ngSubmit)="verifyKey()" novalidate>
+            <p class="setup__text">
+              The API printed a one-time setup key in its console when it started. It is also
+              saved on the server in
+              <code class="setup__path">{{ status()?.setupKeyFile || 'App_Data/setup-key.txt' }}</code>.
+            </p>
+
+            <mat-form-field>
+              <mat-label>Setup key</mat-label>
+              <input
+                matInput
+                formControlName="key"
+                [type]="hideKey() ? 'password' : 'text'"
+                autocomplete="off"
+                spellcheck="false"
+                data-field="setupKey"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                [attr.aria-label]="hideKey() ? 'Show key' : 'Hide key'"
+                (click)="hideKey.set(!hideKey())"
+              >
+                <mat-icon>{{ hideKey() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              @if (keyForm.controls.key.touched && keyForm.controls.key.hasError('required')) {
+                <mat-error>Enter the setup key.</mat-error>
+              }
+            </mat-form-field>
+
+            @if (keyError()) {
+              <p class="setup__inline setup__inline--danger" role="alert" data-block="key-error">
+                <mat-icon>error_outline</mat-icon><span>{{ keyError() }}</span>
+              </p>
+            }
+
+            <div class="setup__actions">
+              <button mat-flat-button type="submit" [disabled]="keyBusy()" data-action="verify-key">
+                Continue
+              </button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- 2. Database -->
+        <mat-step
+          [completed]="!!testResult()?.ok"
+          [editable]="!locked()"
+          label="Database"
+          data-setup-step="database"
+        >
+          <div class="setup__providers" role="radiogroup" aria-label="Database">
+            @for (p of providers(); track p.code) {
+              <button
+                type="button"
+                class="setup__provider"
+                role="radio"
+                [class.setup__provider--active]="p.code === providerCode()"
+                [attr.aria-checked]="p.code === providerCode()"
+                [attr.data-provider]="p.code"
+                [disabled]="locked()"
+                (click)="selectProvider(p.code)"
+              >
+                <mat-icon>{{ p.code === providerCode() ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+                <span>
+                  <strong>{{ p.label }}</strong>
+                  <small>{{ p.description }}</small>
+                </span>
+              </button>
+            }
+          </div>
+
+          <form class="setup__grid" [formGroup]="dbForm" novalidate (ngSubmit)="testConnection()">
+            @for (field of visibleFields(); track field.key) {
+              @switch (field.type) {
+                @case ('select') {
+                  <mat-form-field class="setup__cell" subscriptSizing="dynamic">
+                    <mat-label>{{ field.label }}</mat-label>
+                    <mat-select [formControlName]="field.key" [attr.data-field]="field.key">
+                      @for (option of field.options ?? []; track option.value) {
+                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                      }
+                    </mat-select>
+                    @if (field.hint) {
+                      <mat-hint>{{ field.hint }}</mat-hint>
+                    }
+                    @if (errorFor(dbForm.get(field.key), field); as message) {
+                      <mat-error>{{ message }}</mat-error>
+                    }
+                  </mat-form-field>
+                }
+                @case ('checkbox') {
+                  <div class="setup__cell setup__cell--check">
+                    <mat-checkbox [formControlName]="field.key" [attr.data-field]="field.key">
+                      {{ field.label }}
+                    </mat-checkbox>
+                    @if (field.hint) {
+                      <small class="setup__hint">{{ field.hint }}</small>
+                    }
+                  </div>
+                }
+                @default {
+                  <mat-form-field
+                    class="setup__cell"
+                    subscriptSizing="dynamic"
+                    [class.setup__cell--wide]="field.type === 'text' && field.hint"
+                  >
+                    <mat-label>{{ field.label }}</mat-label>
+                    <input
+                      matInput
+                      [formControlName]="field.key"
+                      [type]="field.type === 'password' ? (hidePassword() ? 'password' : 'text') : field.type"
+                      [attr.data-field]="field.key"
+                      [attr.autocomplete]="field.type === 'password' ? 'new-password' : 'off'"
+                      spellcheck="false"
+                    />
+                    @if (field.type === 'password') {
+                      <button
+                        mat-icon-button
+                        matSuffix
+                        type="button"
+                        [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+                        (click)="hidePassword.set(!hidePassword())"
+                      >
+                        <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                      </button>
+                    }
+                    @if (field.hint) {
+                      <mat-hint>{{ field.hint }}</mat-hint>
+                    }
+                    @if (errorFor(dbForm.get(field.key), field); as message) {
+                      <mat-error>{{ message }}</mat-error>
+                    }
+                  </mat-form-field>
+                }
+              }
+            }
+          </form>
+
+          @if (testResult(); as result) {
+            <div
+              class="setup__notice"
+              [class.setup__notice--success]="result.ok"
+              [class.setup__notice--danger]="!result.ok"
+              role="status"
+              data-block="test-result"
+              [attr.data-ok]="result.ok"
+            >
+              <mat-icon>{{ result.ok ? 'check_circle' : 'error' }}</mat-icon>
+              <div>
+                <strong>{{ result.ok ? 'Connection works' : 'Connection failed' }}</strong>
+                <p>{{ result.message }}</p>
+                @if (result.serverVersion) {
+                  <small>Server version {{ result.serverVersion }}</small>
+                }
+              </div>
+            </div>
+          }
+
+          @if (testError()) {
+            <p class="setup__inline setup__inline--danger" role="alert" data-block="test-error">
+              <mat-icon>error_outline</mat-icon><span>{{ testError() }}</span>
+            </p>
+          }
+
+          <div class="setup__actions">
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="testConnection()"
+              [disabled]="testBusy() || !provider()"
+              data-action="test-connection"
+            >
+              <mat-icon>cable</mat-icon>
+              {{ testBusy() ? 'Testing…' : 'Test connection' }}
+            </button>
+            <button
+              mat-flat-button
+              type="button"
+              matStepperNext
+              [disabled]="!testResult()?.ok"
+              data-action="database-next"
+            >
+              Continue
+            </button>
+          </div>
+          @if (!testResult()?.ok) {
+            <small class="setup__hint">Test the connection to continue.</small>
+          }
+        </mat-step>
+
+        <!-- 3. Administrator -->
+        <mat-step
+          [stepControl]="adminForm"
+          [editable]="!locked()"
+          label="Administrator"
+          data-setup-step="administrator"
+        >
+          @if (testResult()?.hasEngineTables) {
+            <div class="setup__notice setup__notice--info" data-block="existing-installation">
+              <mat-icon>info</mat-icon>
+              <div>
+                <strong>This database already has users.</strong>
+                <p>
+                  If the user name below already exists it is kept as it is, and its password does
+                  not change. Otherwise it is created.
+                </p>
+              </div>
+            </div>
+          }
+
+          <form class="setup__grid" [formGroup]="adminForm" novalidate (ngSubmit)="confirmAdmin()">
+            <mat-form-field class="setup__cell">
+              <mat-label>User name</mat-label>
+              <input matInput formControlName="userName" autocomplete="off" data-field="adminUserName" />
+              @if (adminError('userName'); as message) {
+                <mat-error>{{ message }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="setup__cell">
+              <mat-label>Full name</mat-label>
+              <input matInput formControlName="fullName" autocomplete="off" data-field="adminFullName" />
+              @if (adminError('fullName'); as message) {
+                <mat-error>{{ message }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="setup__cell setup__cell--wide">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" autocomplete="off" data-field="adminEmail" />
+              @if (adminError('email'); as message) {
+                <mat-error>{{ message }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="setup__cell" subscriptSizing="dynamic">
+              <mat-label>Password</mat-label>
+              <input
+                matInput
+                formControlName="password"
+                [type]="hideAdminPassword() ? 'password' : 'text'"
+                autocomplete="new-password"
+                data-field="adminPassword"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                [attr.aria-label]="hideAdminPassword() ? 'Show password' : 'Hide password'"
+                (click)="hideAdminPassword.set(!hideAdminPassword())"
+              >
+                <mat-icon>{{ hideAdminPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              <mat-hint>8 or more characters, with upper and lower case letters and a digit.</mat-hint>
+              @if (adminError('password'); as message) {
+                <mat-error>{{ message }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="setup__cell">
+              <mat-label>Confirm password</mat-label>
+              <input
+                matInput
+                formControlName="confirm"
+                [type]="hideAdminPassword() ? 'password' : 'text'"
+                autocomplete="new-password"
+                data-field="adminConfirm"
+              />
+              @if (adminError('confirm'); as message) {
+                <mat-error>{{ message }}</mat-error>
+              }
+            </mat-form-field>
+
+            @if (adminForm.hasError('mismatch') && adminForm.controls.confirm.touched) {
+              <p class="setup__inline setup__inline--danger setup__cell--wide" data-block="password-mismatch">
+                <mat-icon>error_outline</mat-icon><span>The two passwords are not the same.</span>
+              </p>
+            }
+
+            <div class="setup__actions setup__cell--wide">
+              <button mat-button type="button" matStepperPrevious>Back</button>
+              <button mat-flat-button type="submit" data-action="admin-next">Continue</button>
+            </div>
+          </form>
+        </mat-step>
+
+        <!-- 4. Install -->
+        <mat-step label="Install" data-setup-step="install">
+          @if (!install()) {
+            <dl class="setup__summary" data-block="summary">
+              @for (row of summary(); track row.label) {
+                <div>
+                  <dt>{{ row.label }}</dt>
+                  <dd>{{ row.value }}</dd>
+                </div>
+              }
+            </dl>
+
+            <p class="setup__text">
+              Install creates the database if needed, creates the tables, adds the roles and the
+              administrator, and saves these settings with the password encrypted. Then the API
+              restarts on the new database.
+            </p>
+
+            @if (installError()) {
+              <p class="setup__inline setup__inline--danger" role="alert" data-block="install-error">
+                <mat-icon>error_outline</mat-icon><span>{{ installError() }}</span>
+              </p>
+            }
+
+            <div class="setup__actions">
+              <button mat-button type="button" matStepperPrevious [disabled]="installing()">Back</button>
+              <button
+                mat-flat-button
+                type="button"
+                (click)="startInstall()"
+                [disabled]="installing()"
+                data-action="install"
+              >
+                <mat-icon>rocket_launch</mat-icon>
+                {{ installBusy() ? 'Starting…' : 'Install' }}
+              </button>
+            </div>
+          } @else {
+            @if (install()?.target) {
+              <p class="setup__target">{{ install()?.target }}</p>
+            }
+
+            <ol class="setup__progress" data-block="install-progress" [attr.data-state]="install()?.state">
+              @for (step of install()?.steps ?? []; track step.key) {
+                <li
+                  class="setup__progress-step"
+                  [class]="'setup__progress-step--' + step.status"
+                  [attr.data-install-step]="step.key"
+                  [attr.data-status]="step.status"
+                >
+                  @if (step.status === 'running') {
+                    <mat-spinner diameter="20" />
+                  } @else {
+                    <mat-icon>{{ stepIcon(step.status) }}</mat-icon>
+                  }
+                  <div>
+                    <strong>{{ step.label }}</strong>
+                    @if (step.detail) {
+                      <p>{{ step.detail }}</p>
+                    }
+                  </div>
+                </li>
+              }
+            </ol>
+
+            @if (lostContact()) {
+              <p class="setup__inline setup__inline--warn" data-block="lost-contact">
+                <mat-icon>wifi_off</mat-icon>
+                <span>No answer from the API for a while. Still trying…</span>
+              </p>
+            }
+
+            @if (install()?.state === 'failed') {
+              <div class="setup__notice setup__notice--danger" role="alert" data-block="install-failed">
+                <mat-icon>error</mat-icon>
+                <div>
+                  <strong>Install stopped.</strong>
+                  <p>{{ install()?.error }}</p>
+                  <p>Fix the cause and try again. Steps that already finished are safe to run again.</p>
+                </div>
+              </div>
+              <div class="setup__actions">
+                <button mat-button type="button" (click)="install.set(null)" data-action="change-details">
+                  Change details
+                </button>
+                <button mat-flat-button type="button" (click)="tryAgain()" data-action="try-again">
+                  Try again
+                </button>
+              </div>
+            }
+
+            @if (succeeded()) {
+              <div class="setup__notice setup__notice--success" data-block="install-done">
+                <mat-icon>verified</mat-icon>
+                <div>
+                  <strong>Setup is complete.</strong>
+                  @switch (restart()) {
+                    @case ('ready') {
+                      <p>The API is running on the new database.</p>
+                    }
+                    @case ('slow') {
+                      <p>
+                        The API has not come back yet. Under IIS, a Windows service, systemd or Docker
+                        it starts again by itself; if you ran it with <code>dotnet run</code>, start it
+                        again now. This page carries on as soon as it answers.
+                      </p>
+                    }
+                    @default {
+                      <p>Waiting for the API to restart on the new database…</p>
+                    }
+                  }
+                </div>
+              </div>
+              <div class="setup__actions">
+                <button
+                  mat-flat-button
+                  type="button"
+                  (click)="goToSignIn()"
+                  [disabled]="restart() !== 'ready'"
+                  data-action="sign-in"
+                >
+                  @if (restart() !== 'ready') {
+                    <mat-spinner diameter="18" />
+                  }
+                  Go to sign in
+                </button>
+              </div>
+            }
+          }
+        </mat-step>
+      </mat-stepper>
+    }
+  </mat-card>
+</div>

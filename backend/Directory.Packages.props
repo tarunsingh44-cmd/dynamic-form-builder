@@ -1,0 +1,49 @@
+<Project>
+
+  <!--
+    Central Package Management: every NuGet version lives here and nowhere else.
+    Bump a version in one place and the whole solution moves.
+
+    Transitive pinning is intentionally OFF. With it on, a version listed here also
+    pins any package that merely appears somewhere in the dependency graph, which is
+    how a stray entry silently downgrades a transitive dependency.
+
+    Versions are pinned to ones that are certainly published for .NET 9. Move them
+    to the newest 9.0.x patch once restore works on your machine.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+    <EfCoreVersion>9.0.4</EfCoreVersion>
+    <AspNetCoreVersion>9.0.0</AspNetCoreVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="EF Core / PostgreSQL / SQL Server / Oracle">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(EfCoreVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(EfCoreVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(EfCoreVersion)" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+    <!-- Phase 12A: SQL Server, chosen with Database:Provider. Same EF Core version as above. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(EfCoreVersion)" />
+    <!--
+      Phase 12D: Oracle (Oracle's own EF Core provider, the EF Core 9 line). It brings
+      Oracle.ManagedDataAccess.Core, the ODP.NET driver, with it.
+    -->
+    <PackageVersion Include="Oracle.EntityFrameworkCore" Version="9.23.26301" />
+  </ItemGroup>
+
+  <ItemGroup Label="Identity / Auth">
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(AspNetCoreVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="$(AspNetCoreVersion)" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.2.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="Configuration binding">
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(AspNetCoreVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="API tooling">
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,70 @@
+// Phase 10 — the brand's first impression: navy to blue with a teal glow.
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(15, 157, 138, 0.35), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(42, 120, 214, 0.35), transparent 60%),
+    linear-gradient(135deg, #0f1e3d 0%, #173c7a 100%);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(4, 12, 32, 0.35);
+}
+
+.login__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 28px;
+}
+
+.login__mark {
+  display: grid !important;
+  place-items: center;
+  font-size: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--fe-brand) 0%, var(--fe-accent) 100%);
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.login__failure {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font-size: 13px;
+
+  mat-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.login__submit {
+  margin-top: 8px;
+  height: 46px;
+}

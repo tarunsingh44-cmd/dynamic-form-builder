@@ -1,0 +1,70 @@
+[
+  {
+    "code": "INCIDENT",
+    "name": "Incident Management",
+    "description": "Reporting, investigation and corrective action for every incident, near miss and accident.",
+    "icon": "report_problem",
+    "forms": [
+      "incident-report.json"
+    ]
+  },
+  {
+    "code": "OBSERVATION",
+    "name": "Safety Observations",
+    "description": "Behaviour based safety cards, unsafe act and unsafe condition reporting.",
+    "icon": "visibility",
+    "forms": [
+      "safety-observation.json"
+    ]
+  },
+  {
+    "code": "PERMIT",
+    "name": "Work Permits",
+    "description": "Permit to work for hot work, confined space entry, work at height and electrical isolation.",
+    "icon": "assignment_turned_in",
+    "forms": [
+      "work-permit.json"
+    ]
+  },
+  {
+    "code": "TRAINING",
+    "name": "Training & Competency",
+    "description": "Training sessions, attendance, assessment scores and refresher planning.",
+    "icon": "school",
+    "forms": [
+      "training-record.json"
+    ]
+  },
+  {
+    "code": "EHS_REPORT",
+    "name": "EHS Performance",
+    "description": "Monthly safety performance returns: man-hours, LTIFR, TRIFR and severity rate.",
+    "icon": "insights",
+    "forms": [
+      "monthly-ehs-report.json",
+      "safety-monthly-report.json"
+    ]
+  },
+  {
+    "code": "MIS",
+    "name": "MIS - Safety Monthly Report",
+    "description": "The monthly safety MIS: man power, accidents, inspections, observations, PHA, committees, permits, health, training, capex, legal, actions and other.",
+    "icon": "summarize",
+    "showFormsAsTabs": true,
+    "forms": [
+      "mis-man-power.json",
+      "mis-accident-incident.json",
+      "mis-plant-safety-inspection.json",
+      "mis-safety-observation.json",
+      "mis-process-hazard-analysis.json",
+      "mis-safety-committee.json",
+      "mis-work-permit.json",
+      "mis-health-ohc.json",
+      "mis-safety-training.json",
+      "mis-capex.json",
+      "mis-legal-mock-drill.json",
+      "mis-action-tracking.json",
+      "mis-other.json"
+    ]
+  }
+]

@@ -1,0 +1,453 @@
+{
+  "module": "MIS",
+  "code": "MIS_HEALTH_OHC",
+  "name": "Health & OHC",
+  "description": "Cases at the occupational health centre, periodic medical check-ups, counselling and product specific medical issues.",
+  "instructions": "Enter 0 where there were none.",
+  "displayOrder": 80,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "OCCUPATIONAL",
+        "title": "A. Occupational cases attended at OHC / first aid centre",
+        "description": null,
+        "displayOrder": 170,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 90,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "occDirect",
+                "label": "Direct employees – cases reported at OHC",
+                "columnSpan": 4,
+                "displayOrder": 60,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "occDirectPrev",
+                "label": "Direct employees – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 70,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "occDirectCum",
+                "label": "Direct employees – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 80,
+                "isReadOnly": true,
+                "formula": "occDirect + occDirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 130,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "occIndirect",
+                "label": "Indirect employees – cases reported at OHC",
+                "columnSpan": 4,
+                "displayOrder": 100,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "occIndirectPrev",
+                "label": "Indirect employees – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 110,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "occIndirectCum",
+                "label": "Indirect employees – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 120,
+                "isReadOnly": true,
+                "formula": "occIndirect + occIndirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 160,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "occTotal",
+                "label": "Total – this month",
+                "columnSpan": 6,
+                "displayOrder": 140,
+                "isReadOnly": true,
+                "formula": "occDirect + occIndirect"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "occTotalCum",
+                "label": "Total – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 150,
+                "isReadOnly": true,
+                "formula": "occDirectCum + occIndirectCum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "NON_OCCUPATIONAL",
+        "title": "B. Non-occupational cases attended at OHC / first aid centre",
+        "description": null,
+        "displayOrder": 290,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 210,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nonOccDirect",
+                "label": "Direct employees – cases reported at OHC",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nonOccDirectPrev",
+                "label": "Direct employees – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 190,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nonOccDirectCum",
+                "label": "Direct employees – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 200,
+                "isReadOnly": true,
+                "formula": "nonOccDirect + nonOccDirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 250,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nonOccIndirect",
+                "label": "Indirect employees – cases reported at OHC",
+                "columnSpan": 4,
+                "displayOrder": 220,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nonOccIndirectPrev",
+                "label": "Indirect employees – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 230,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nonOccIndirectCum",
+                "label": "Indirect employees – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 240,
+                "isReadOnly": true,
+                "formula": "nonOccIndirect + nonOccIndirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 280,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nonOccTotal",
+                "label": "Total – this month",
+                "columnSpan": 6,
+                "displayOrder": 260,
+                "isReadOnly": true,
+                "formula": "nonOccDirect + nonOccIndirect"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nonOccTotalCum",
+                "label": "Total – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 270,
+                "isReadOnly": true,
+                "formula": "nonOccDirectCum + nonOccIndirectCum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MEDICAL",
+        "title": "C. Periodic medical check-up for the month",
+        "description": null,
+        "displayOrder": 390,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 320,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "checkupPlannedDirect",
+                "label": "Planned – direct employees",
+                "columnSpan": 6,
+                "displayOrder": 300,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "checkupDoneDirect",
+                "label": "Completed – direct employees",
+                "columnSpan": 6,
+                "displayOrder": 310,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 350,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "checkupPlannedIndirect",
+                "label": "Planned – indirect employees",
+                "columnSpan": 6,
+                "displayOrder": 330,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "checkupDoneIndirect",
+                "label": "Completed – indirect employees",
+                "columnSpan": 6,
+                "displayOrder": 340,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 380,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "checkupPlannedTotal",
+                "label": "Total planned",
+                "columnSpan": 6,
+                "displayOrder": 360,
+                "isReadOnly": true,
+                "formula": "checkupPlannedDirect + checkupPlannedIndirect"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "checkupDoneTotal",
+                "label": "Total completed",
+                "columnSpan": 6,
+                "displayOrder": 370,
+                "isReadOnly": true,
+                "formula": "checkupDoneDirect + checkupDoneIndirect"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "COUNSELLING",
+        "title": "D. Counselling sessions",
+        "description": null,
+        "displayOrder": 430,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 420,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "counsellingPlanned",
+                "label": "Sessions planned based on trend data",
+                "columnSpan": 6,
+                "displayOrder": 400,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "counsellingConducted",
+                "label": "Sessions conducted based on trend data",
+                "columnSpan": 6,
+                "displayOrder": 410,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PRODUCT_ISSUES",
+        "title": "E. Product specific medical issues",
+        "description": null,
+        "displayOrder": 500,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 490,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "productIssues",
+                "label": "Medical issues by product",
+                "columnSpan": 12,
+                "displayOrder": 480,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add product"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "productName",
+                    "label": "Name of product",
+                    "columnSpan": 12,
+                    "displayOrder": 440,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "medicalIssue",
+                    "label": "Medical issue",
+                    "columnSpan": 12,
+                    "displayOrder": 450,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "issueReason",
+                    "label": "Reason for medical issue",
+                    "columnSpan": 12,
+                    "displayOrder": 460,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "casesReported",
+                    "label": "No. of cases reported",
+                    "columnSpan": 12,
+                    "displayOrder": 470,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

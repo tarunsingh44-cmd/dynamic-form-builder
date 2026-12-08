@@ -1,0 +1,149 @@
+{
+  "module": "MIS",
+  "code": "MIS_WORK_PERMIT",
+  "name": "Work Permit",
+  "description": "Work permits authorised for the month, by type, with the cumulative count.",
+  "instructions": "One row per permit type. Attach the permit register extract to the record.",
+  "displayOrder": 70,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PERMITS",
+        "title": "Work permits authorised for the month",
+        "description": null,
+        "displayOrder": 140,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 100,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "permitLog",
+                "label": "Permits by type",
+                "columnSpan": 12,
+                "displayOrder": 90,
+                "isRequired": true,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 20,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add permit type"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "permitType",
+                    "label": "Type of work permit",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "MIS_PERMIT_TYPE"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "permitsMonth",
+                    "label": "For month",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "permitsPrevCum",
+                    "label": "Previous cumulative",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "helpText": "The cumulative figure from last month’s report (0 in the first month of the year).",
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 130,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalPermitsMonth",
+                "label": "Total permits – for month",
+                "columnSpan": 6,
+                "displayOrder": 110,
+                "isReadOnly": true,
+                "formula": "sum(permitLog.permitsMonth)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPermitsCum",
+                "label": "Total permits – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 120,
+                "isReadOnly": true,
+                "formula": "sum(permitLog.permitsMonth) + sum(permitLog.permitsPrevCum)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

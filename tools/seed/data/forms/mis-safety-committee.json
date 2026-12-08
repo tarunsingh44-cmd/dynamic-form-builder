@@ -1,0 +1,244 @@
+{
+  "module": "MIS",
+  "code": "MIS_SAFETY_COMMITTEE",
+  "name": "Safety Committee Meetings",
+  "description": "Safety committee and council meetings: when they met, when they are next due, and their recommendations.",
+  "instructions": "One row per meeting. Attach the minutes of meeting to the record.",
+  "displayOrder": 60,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MEETINGS",
+        "title": "Safety committee meetings",
+        "description": null,
+        "displayOrder": 250,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 160,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "committeeMeetings",
+                "label": "Meetings",
+                "columnSpan": 12,
+                "displayOrder": 150,
+                "isRequired": true,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add meeting"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "department",
+                    "label": "Department",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "DEPARTMENT"
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "meetingType",
+                    "label": "Description",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "masterCode": "COMMITTEE_TYPE"
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "frequency",
+                    "label": "Frequency",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "masterCode": "MEETING_FREQUENCY"
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "meetingDate",
+                    "label": "Current meeting date",
+                    "columnSpan": 12,
+                    "displayOrder": 90
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "nextDueDate",
+                    "label": "Next due date",
+                    "columnSpan": 12,
+                    "displayOrder": 100
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "meetingStatus",
+                    "label": "Meeting status",
+                    "columnSpan": 12,
+                    "displayOrder": 110,
+                    "masterCode": "MEETING_STATUS"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "recommendations",
+                    "label": "No. of recommendations",
+                    "columnSpan": 12,
+                    "displayOrder": 120,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "preCumulative",
+                    "label": "Previous cumulative",
+                    "columnSpan": 12,
+                    "displayOrder": 130,
+                    "helpText": "The cumulative figure from last month’s report (0 in the first month of the year).",
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "complied",
+                    "label": "Complied",
+                    "columnSpan": 12,
+                    "displayOrder": 140,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 200,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalRecommendations",
+                "label": "Recommendations this month",
+                "columnSpan": 4,
+                "displayOrder": 170,
+                "isReadOnly": true,
+                "formula": "sum(committeeMeetings.recommendations)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPreCumulative",
+                "label": "Previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isReadOnly": true,
+                "formula": "sum(committeeMeetings.preCumulative)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalCumulative",
+                "label": "Cumulative",
+                "columnSpan": 4,
+                "displayOrder": 190,
+                "isReadOnly": true,
+                "formula": "totalRecommendations + totalPreCumulative"
+              }
+            ]
+          },
+          {
+            "displayOrder": 240,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalComplied",
+                "label": "Complied",
+                "columnSpan": 4,
+                "displayOrder": 210,
+                "isReadOnly": true,
+                "formula": "sum(committeeMeetings.complied)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPending",
+                "label": "Pending",
+                "columnSpan": 4,
+                "displayOrder": 220,
+                "isReadOnly": true,
+                "formula": "totalCumulative - totalComplied"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "compliancePct",
+                "label": "Compliance %",
+                "columnSpan": 4,
+                "displayOrder": 230,
+                "isReadOnly": true,
+                "formula": "round(if(totalCumulative > 0, totalComplied * 100 / totalCumulative, 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

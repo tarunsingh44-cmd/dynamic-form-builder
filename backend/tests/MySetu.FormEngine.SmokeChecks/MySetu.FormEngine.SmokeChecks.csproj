@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MySetu.FormEngine.SmokeChecks</RootNamespace>
+    <AssemblyName>MySetu.FormEngine.SmokeChecks</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!--
+    A test runner with ZERO NuGet dependencies, on purpose: it runs on a build agent
+    with no package feed, and it exercises the pieces where a silent mistake would be
+    expensive: the snake_case namer that decides every column name, the Result and
+    paging contracts every endpoint shares, and the seeded permission map.
+
+    Run it from the backend folder with "dotnet run" against this project path.
+    The exit code is non-zero when any check fails, so CI can gate on it.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MySetu.FormEngine.Domain\MySetu.FormEngine.Domain.csproj" />
+    <ProjectReference Include="..\..\src\MySetu.FormEngine.Application\MySetu.FormEngine.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Linked, not referenced: pulling in Infrastructure would drag EF Core along. -->
+    <Compile Include="..\..\src\MySetu.FormEngine.Infrastructure\Persistence\Conventions\SnakeCaseNamer.cs"
+             Link="Linked\SnakeCaseNamer.cs" />
+    <!-- Phase 12A: provider choice and the SQL Server dialect rules — also EF-free. -->
+    <Compile Include="..\..\src\MySetu.FormEngine.Infrastructure\Persistence\DatabaseProviders.cs"
+             Link="Linked\DatabaseProviders.cs" />
+    <Compile Include="..\..\src\MySetu.FormEngine.Infrastructure\Persistence\Conventions\SqlServerDialect.cs"
+             Link="Linked\SqlServerDialect.cs" />
+    <!-- Phase 12D: the Oracle dialect rules and the compatibility call, both EF-free. -->
+    <Compile Include="..\..\src\MySetu.FormEngine.Infrastructure\Persistence\Conventions\OracleDialect.cs"
+             Link="Linked\OracleDialect.cs" />
+    <Compile Include="..\..\src\MySetu.FormEngine.Infrastructure\Persistence\OracleCompatibility.cs"
+             Link="Linked\OracleCompatibility.cs" />
+    <!-- Phase 12C: migration id -> date and readable name. -->
+    <Compile Include="..\..\src\MySetu.FormEngine.Infrastructure\Setup\MigrationNames.cs"
+             Link="Linked\MigrationNames.cs" />
+  </ItemGroup>
+
+</Project>

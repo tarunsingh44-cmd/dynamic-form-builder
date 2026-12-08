@@ -1,0 +1,1001 @@
+{
+  "module": "INCIDENT",
+  "code": "INCIDENT_REPORT",
+  "name": "Incident & Accident Report",
+  "description": "Single report for every near miss, injury, property damage and environmental incident.",
+  "instructions": "Report within 24 hours of the event. Fill the incident details first - the form opens the sections it needs based on what you choose. Fields marked read-only are calculated by the system.",
+  "displayOrder": 10,
+  "publish": true,
+  "structure": {
+    "sections": [
+      {
+        "code": "DETAILS",
+        "title": "Incident Details",
+        "description": "What happened, where and when.",
+        "displayOrder": 10,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "date",
+                "fieldName": "incidentDate",
+                "label": "Date of Incident",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "incidentTime",
+                "label": "Time of Incident",
+                "placeholder": "HH:MM",
+                "helpText": "24 hour clock, for example 14:35.",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "minLength": 4,
+                  "maxLength": 5
+                }
+              },
+              {
+                "componentType": "date",
+                "fieldName": "reportedDate",
+                "label": "Date Reported",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "department",
+                "label": "Department",
+                "masterCode": "DEPARTMENT",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "area",
+                "label": "Plant Area",
+                "masterCode": "AREA",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "subArea",
+                "label": "Sub Area",
+                "masterCode": "SUB_AREA",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "dependsOn": "area"
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "shift",
+                "label": "Shift",
+                "masterCode": "SHIFT",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "incidentType",
+                "label": "Incident Type",
+                "masterCode": "INCIDENT_TYPE",
+                "helpText": "This choice decides which sections of the report open below.",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "employmentType",
+                "label": "Employment Type of Person Involved",
+                "masterCode": "EMPLOYMENT_TYPE",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "incidentTitle",
+                "label": "Incident Title",
+                "placeholder": "One line summary",
+                "isRequired": true,
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "minLength": 5,
+                  "maxLength": 200
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 50,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "incidentDescription",
+                "label": "Description of the Incident",
+                "placeholder": "Describe the sequence of events, the equipment or material involved and the people present.",
+                "isRequired": true,
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "minLength": 20,
+                  "maxLength": 4000
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 60,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "immediateActionTaken",
+                "label": "Immediate Action Taken",
+                "placeholder": "What was done at once to make the area safe.",
+                "isRequired": true,
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "minLength": 10,
+                  "maxLength": 2000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PERSON",
+        "title": "Injured Person Details",
+        "description": "Completed only when the incident involved an injury or an occupational illness.",
+        "displayOrder": 20,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "injuredPersonName",
+                "label": "Name of Injured Person",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "employeeCode",
+                "label": "Employee or Gate Pass Number",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "maxLength": 30
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "injuredPersonAge",
+                "label": "Age",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "minimum": 14,
+                  "maximum": 75
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "injuryType",
+                "label": "Nature of Injury",
+                "masterCode": "INJURY_TYPE",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "bodyPartAffected",
+                "label": "Body Part Affected",
+                "masterCode": "BODY_PART",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "medicalAttention",
+                "label": "Medical Attention Given",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "staticOptions": [
+                  {
+                    "value": "NONE",
+                    "label": "None required"
+                  },
+                  {
+                    "value": "FIRST_AID_SITE",
+                    "label": "First aid at the workplace"
+                  },
+                  {
+                    "value": "OHC",
+                    "label": "Occupational Health Centre"
+                  },
+                  {
+                    "value": "HOSPITAL_OPD",
+                    "label": "Hospital - outpatient"
+                  },
+                  {
+                    "value": "HOSPITAL_ADMITTED",
+                    "label": "Hospital - admitted"
+                  },
+                  {
+                    "value": "REFERRED",
+                    "label": "Referred to specialist"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "hospitalName",
+                "label": "Hospital or Clinic Name",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 200
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLost",
+                "label": "Days Lost",
+                "helpText": "Scheduled working days lost, excluding the day of the incident.",
+                "defaultValue": "0",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "minimum": 0,
+                  "maximum": 365
+                }
+              },
+              {
+                "componentType": "date",
+                "fieldName": "returnToWorkDate",
+                "label": "Return to Work Date",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "RISK",
+        "title": "Risk Assessment",
+        "description": "Score the incident on the 5 x 5 matrix. The risk score and the escalation flag are calculated.",
+        "displayOrder": 30,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "severityScore",
+                "label": "Severity (1 - 5)",
+                "helpText": "1 Negligible, 2 Minor, 3 Moderate, 4 Major, 5 Catastrophic.",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": {
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "likelihoodScore",
+                "label": "Likelihood of Recurrence (1 - 5)",
+                "helpText": "1 Rare, 2 Unlikely, 3 Possible, 4 Likely, 5 Almost certain.",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": {
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "riskScore",
+                "label": "Risk Score",
+                "helpText": "Severity multiplied by likelihood. 1 to 8 low, 9 to 15 medium, 16 and above high.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "formula": "severityScore * likelihoodScore"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "escalationRequired",
+                "label": "Escalation Required",
+                "helpText": "1 means the risk score is above 15 and the Plant Head must be informed within 24 hours.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "formula": "if(riskScore > 15, 1, 0)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "INVESTIGATION",
+        "title": "Investigation & Corrective Action",
+        "description": "Root cause and the actions that stop it happening again.",
+        "displayOrder": 40,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "investigationRequired",
+                "label": "Formal investigation required",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "investigationLeadName",
+                "label": "Investigation Lead",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "rootCauseCategory",
+                "label": "Root Cause Category",
+                "masterCode": "ROOT_CAUSE_CATEGORY",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "rootCauseDescription",
+                "label": "Root Cause Analysis",
+                "placeholder": "Why did it happen? Keep asking why until the answer is a system, not a person.",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 2000
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "capaPlan",
+                "label": "Corrective & Preventive Actions",
+                "helpText": "One row per action. The cost column totals under the grid.",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 25,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add action"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "actionDescription",
+                    "label": "Action",
+                    "columnSpan": 12,
+                    "displayOrder": 10,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "actionType",
+                    "label": "Type",
+                    "columnSpan": 12,
+                    "displayOrder": 20,
+                    "staticOptions": [
+                      {
+                        "value": "CORRECTIVE",
+                        "label": "Corrective"
+                      },
+                      {
+                        "value": "PREVENTIVE",
+                        "label": "Preventive"
+                      }
+                    ]
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "actionOwner",
+                    "label": "Owner",
+                    "columnSpan": 12,
+                    "displayOrder": 30,
+                    "validation": {
+                      "maxLength": 150
+                    }
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "actionTargetDate",
+                    "label": "Target Date",
+                    "columnSpan": 12,
+                    "displayOrder": 40
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "actionStatus",
+                    "label": "Status",
+                    "masterCode": "ACTION_STATUS",
+                    "columnSpan": 12,
+                    "displayOrder": 50
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "actionCost",
+                    "label": "Estimated Cost",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 2
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "plannedActionCount",
+                "label": "Actions Planned",
+                "helpText": "Counts the action rows that carry an estimated cost.",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "formula": "count(capaPlan.actionCost)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "totalActionCost",
+                "label": "Total Estimated Cost",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "decimalPlaces": 2
+                },
+                "formula": "sum(capaPlan.actionCost)"
+              },
+              {
+                "componentType": "date",
+                "fieldName": "investigationClosureDate",
+                "label": "Target Closure Date",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "NOTIFY",
+        "title": "Statutory Notification",
+        "description": "Opens automatically for high risk incidents and for the classes that must be reported to the authority.",
+        "displayOrder": 50,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "reportableToAuthority",
+                "label": "Reportable to the statutory authority",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "authorityName",
+                "label": "Authority Notified",
+                "placeholder": "Directorate of Industrial Safety and Health, Pollution Control Board, ...",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "maxLength": 200
+                }
+              },
+              {
+                "componentType": "date",
+                "fieldName": "notificationDate",
+                "label": "Date Notified",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "statutoryFormNumber",
+                "label": "Statutory Form / Reference Number",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 50
+                }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "notifiedByName",
+                "label": "Notified By",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "plantHeadInformed",
+                "label": "Plant Head informed",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "HIDE_INJURY_DETAILS",
+        "name": "Hide the injured person section when nobody was hurt",
+        "description": "Sections are visible by design, so the rule that makes one conditional is the one that hides it.",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "FIRST_AID"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "MEDICAL_TREATMENT"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "RESTRICTED_WORK"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "LOST_TIME_INJURY"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "FATALITY"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "OCCUPATIONAL_ILLNESS"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "PERSON",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_INJURY_DETAILS",
+        "name": "Injury classes must name the person and the injury",
+        "priority": 20,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "incidentType",
+            "operator": "isOneOf",
+            "values": [
+              "FIRST_AID",
+              "MEDICAL_TREATMENT",
+              "RESTRICTED_WORK",
+              "LOST_TIME_INJURY",
+              "FATALITY",
+              "OCCUPATIONAL_ILLNESS"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "PERSON",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "injuredPersonName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "employmentType",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "injuryType",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "bodyPartAffected",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "medicalAttention",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_LOST_TIME_DETAIL",
+        "name": "Lost time and restricted work need days lost",
+        "priority": 30,
+        "isActive": true,
+        "condition": {
+          "any": [
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "equals",
+                "value": "LOST_TIME_INJURY"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "equals",
+                "value": "RESTRICTED_WORK"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "daysLost",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "returnToWorkDate",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "hospitalName",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_INVESTIGATION",
+        "name": "A formal investigation needs a lead and a root cause",
+        "priority": 40,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "investigationRequired",
+            "operator": "equals",
+            "value": "true"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "investigationLeadName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "rootCauseCategory",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "rootCauseDescription",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "investigationClosureDate",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "INVESTIGATE_HIGH_RISK",
+        "name": "A high risk score forces an investigation",
+        "description": "Reads the calculated risk score, which the engine works out before any rule runs.",
+        "priority": 50,
+        "isActive": true,
+        "condition": {
+          "any": [
+            {
+              "condition": {
+                "field": "riskScore",
+                "operator": "greaterThan",
+                "value": "15"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "equals",
+                "value": "FATALITY"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "investigationLeadName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "rootCauseCategory",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "rootCauseDescription",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "HIDE_STATUTORY_NOTIFICATION",
+        "name": "Hide statutory notification for ordinary incidents",
+        "priority": 60,
+        "isActive": true,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "escalationRequired",
+                "operator": "notEquals",
+                "value": "1"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "FATALITY"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "FIRE_EXPLOSION"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "CHEMICAL_SPILL"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "ENVIRONMENTAL"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "notEquals",
+                "value": "DANGEROUS_OCCURRENCE"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "NOTIFY",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_STATUTORY_NOTIFICATION",
+        "name": "High risk and reportable classes must be notified",
+        "priority": 70,
+        "isActive": true,
+        "condition": {
+          "any": [
+            {
+              "condition": {
+                "field": "escalationRequired",
+                "operator": "equals",
+                "value": "1"
+              }
+            },
+            {
+              "condition": {
+                "field": "incidentType",
+                "operator": "isOneOf",
+                "values": [
+                  "FATALITY",
+                  "FIRE_EXPLOSION",
+                  "CHEMICAL_SPILL",
+                  "ENVIRONMENTAL",
+                  "DANGEROUS_OCCURRENCE"
+                ]
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "NOTIFY",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "plantHeadInformed",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "LOCK_AFTER_NOTIFICATION",
+        "name": "Once the authority is notified the classification is fixed",
+        "description": "Demonstrates lock: the report stays readable but the classification can no longer be edited.",
+        "priority": 80,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "reportableToAuthority",
+            "operator": "equals",
+            "value": "true"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "authorityName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "notificationDate",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "statutoryFormNumber",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "notifiedByName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "incidentType",
+            "action": "lock"
+          },
+          {
+            "kind": "field",
+            "target": "incidentDate",
+            "action": "lock"
+          }
+        ]
+      }
+    ]
+  }
+}

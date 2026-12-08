@@ -1,0 +1,223 @@
+{
+  "module": "MIS",
+  "code": "MIS_PROCESS_HAZARD_ANALYSIS",
+  "name": "Process Hazard Analysis",
+  "description": "Plant / area wise process hazard analysis and the documentation of new products and processes.",
+  "instructions": "Report every PHA done this month (HAZOP, product risk assessment, JSA, PSSR or any other technique) with a description. Attaching the supporting document to the record is mandatory.",
+  "displayOrder": 50,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PHA",
+        "title": "Process hazard analysis",
+        "description": "Plant / area wise PHA, e.g. HAZOP, product risk assessment, JSA, PSSR or any other risk assessment technique, with description.",
+        "displayOrder": 110,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 100,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "phaLog",
+                "label": "Studies this month",
+                "columnSpan": 12,
+                "displayOrder": 90,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add study"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "department",
+                    "label": "Department",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "DEPARTMENT"
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "phaType",
+                    "label": "Type of PHA",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "masterCode": "PHA_TYPE"
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "phaDescription",
+                    "label": "Description",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PROCESS_DOCS",
+        "title": "Process documentation file details",
+        "description": "New products / processes the site has taken up this month.",
+        "displayOrder": 230,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 220,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "processDocs",
+                "label": "New products / processes",
+                "columnSpan": 12,
+                "displayOrder": 210,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add product"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "productName",
+                    "label": "Name of new product / process",
+                    "columnSpan": 12,
+                    "displayOrder": 120,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "firstBatchDate",
+                    "label": "Date of first batch charging",
+                    "columnSpan": 12,
+                    "displayOrder": 130
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "ehsInformedDate",
+                    "label": "Date PDL / R&D / Production informed EHS",
+                    "columnSpan": 12,
+                    "displayOrder": 140
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "guidelinesFollowed",
+                    "label": "Guidelines followed and checklist filed",
+                    "columnSpan": 12,
+                    "displayOrder": 150,
+                    "masterCode": "YES_NO"
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "riskAssessmentDone",
+                    "label": "Risk assessment done and report prepared",
+                    "columnSpan": 12,
+                    "displayOrder": 160,
+                    "masterCode": "YES_NO"
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "unitHeadClearanceDate",
+                    "label": "Date of unit / site head clearance",
+                    "columnSpan": 12,
+                    "displayOrder": 170
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "hazardsIdentified",
+                    "label": "Hazards identified during risk assessment",
+                    "columnSpan": 12,
+                    "displayOrder": 180,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "oelValue",
+                    "label": "OEL value of product",
+                    "columnSpan": 12,
+                    "displayOrder": 190,
+                    "validation": {
+                      "maxLength": 100
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "powderSafetyDetails",
+                    "label": "Powder safety study details (MIE, DSC, DET, powder resistivity, fall hammer etc.)",
+                    "columnSpan": 12,
+                    "displayOrder": 200,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

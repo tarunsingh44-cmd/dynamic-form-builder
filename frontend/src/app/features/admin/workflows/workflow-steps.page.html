@@ -1,0 +1,414 @@
+@if (loading()) {
+  <div class="wfb__loading"><mat-spinner diameter="32" /></div>
+} @else if (loadFailed()) {
+  <p class="wfb__error">That workflow could not be loaded.</p>
+} @else if (workflow(); as route) {
+  <header class="wfb__head">
+    <a class="wfb__back" routerLink="/admin/workflows" matTooltip="Back to workflows">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+
+    <div class="wfb__titles">
+      <h1 class="fe-page-title">{{ route.name }}</h1>
+      <p class="fe-page-subtitle">
+        <code>{{ route.code }}</code>
+        · {{ route.moduleName }} / {{ route.formName }}
+        · {{ steps().length }} step{{ steps().length === 1 ? '' : 's' }}
+        · {{ route.status === 'published' ? 'Published' : 'Draft' }}
+        @if (dirty()) {
+          · <span class="wfb__dirty">unsaved changes</span>
+        }
+      </p>
+    </div>
+
+    <div class="wfb__actions">
+      @if (editable()) {
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="save()"
+          [disabled]="saving()"
+          data-action="save-steps"
+        >
+          <mat-icon>save</mat-icon>
+          Save steps
+        </button>
+      }
+
+      @if (route.canPublish) {
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="publish()"
+          [disabled]="saving() || dirty()"
+          [matTooltip]="
+            dirty() ? 'Save your changes first.' : 'Start using this route for new submissions.'
+          "
+          data-action="publish-workflow"
+        >
+          <mat-icon>publish</mat-icon>
+          Publish
+        </button>
+      }
+
+      @if (route.canRevertToDraft) {
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="revert()"
+          [disabled]="saving()"
+          data-action="revert-workflow"
+        >
+          <mat-icon>undo</mat-icon>
+          Back to draft
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (!editable()) {
+    <p class="wfb__notice">
+      <mat-icon>lock</mat-icon>
+      <span>
+        This route is published, so its steps are read-only. Move it back to draft to
+        change them — submissions already in progress keep the route they started on.
+      </span>
+    </p>
+  }
+
+  @if (generalErrors().length > 0) {
+    <div class="wfb__banner" role="alert">
+      <mat-icon>error_outline</mat-icon>
+      <ul>
+        @for (message of generalErrors(); track message) {
+          <li>{{ message }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div class="wfb__layout">
+    <mat-card appearance="outlined" class="wfb__list">
+      <div class="wfb__list-head">
+        <h2 class="wfb__panel-title">
+          <mat-icon>account_tree</mat-icon>
+          Steps, in order
+        </h2>
+
+        @if (editable()) {
+          <button mat-button type="button" (click)="addStep()" data-action="add-step">
+            <mat-icon>add</mat-icon>
+            Add step
+          </button>
+        }
+      </div>
+
+      @if (steps().length === 0) {
+        <p class="wfb__muted">
+          No steps yet. A route with no steps cannot be published — add the first
+          approver.
+        </p>
+      } @else {
+        <ol
+          class="wfb__steps"
+          cdkDropList
+          [cdkDropListDisabled]="!editable()"
+          (cdkDropListDropped)="onDrop($event)"
+        >
+          @for (item of steps(); track item.uid; let i = $index) {
+            <li
+              cdkDrag
+              class="wfb__step"
+              [class.wfb__step--on]="selected() === item.uid"
+              [class.wfb__step--bad]="stepHasError(i)"
+              (click)="selected.set(item.uid)"
+              [attr.data-step]="i + 1"
+            >
+              @if (editable()) {
+                <mat-icon class="wfb__grip" cdkDragHandle>drag_indicator</mat-icon>
+              }
+
+              <span class="wfb__seq">{{ i + 1 }}</span>
+
+              <div class="wfb__step-text">
+                <p class="wfb__step-name">{{ item.name || 'Untitled step' }}</p>
+                <p class="wfb__step-meta">{{ describe(item) }}</p>
+              </div>
+
+              @if (editable()) {
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltip="Remove this step"
+                  (click)="removeStep(item.uid, $event)"
+                >
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              }
+            </li>
+          }
+        </ol>
+      }
+    </mat-card>
+
+    <mat-card appearance="outlined" class="wfb__editor">
+      @if (step(); as current) {
+        <h2 class="wfb__panel-title">
+          <mat-icon>tune</mat-icon>
+          Step {{ stepIndex() + 1 }}
+        </h2>
+
+        <mat-form-field appearance="outline" class="wfb__field">
+          <mat-label>Name</mat-label>
+          <input
+            matInput
+            [ngModel]="current.name"
+            (ngModelChange)="patch(current.uid, { name: $event })"
+            [disabled]="!editable()"
+            maxlength="150"
+            data-field="step-name"
+          />
+        </mat-form-field>
+        @for (message of errorsFor(stepIndex(), 'name'); track message) {
+          <p class="wfb__inline-error">{{ message }}</p>
+        }
+
+        <mat-form-field appearance="outline" class="wfb__field">
+          <mat-label>Who approves</mat-label>
+          <mat-select
+            [ngModel]="current.approverKind"
+            (ngModelChange)="onKindChanged(current.uid, $event)"
+            [disabled]="!editable()"
+            data-field="approver-kind"
+          >
+            @for (kind of approverKinds; track kind) {
+              <mat-option [value]="kind">{{ approverKindLabels[kind] }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>{{ approverKindHints[current.approverKind] }}</mat-hint>
+        </mat-form-field>
+
+        @if (current.approverKind === 'role') {
+          <mat-form-field appearance="outline" class="wfb__field">
+            <mat-label>Role</mat-label>
+            <mat-select
+              [ngModel]="current.approverRoleId"
+              (ngModelChange)="patch(current.uid, { approverRoleId: $event })"
+              [disabled]="!editable()"
+              data-field="approver-role"
+            >
+              @for (role of roles(); track role.id) {
+                <mat-option [value]="role.id">{{ role.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @for (message of errorsFor(stepIndex(), 'approverRoleId'); track message) {
+            <p class="wfb__inline-error">{{ message }}</p>
+          }
+        }
+
+        @if (current.approverKind === 'user') {
+          <mat-form-field appearance="outline" class="wfb__field">
+            <mat-label>Person</mat-label>
+            <mat-select
+              [ngModel]="current.approverUserId"
+              (ngModelChange)="patch(current.uid, { approverUserId: $event })"
+              [disabled]="!editable()"
+              data-field="approver-user"
+            >
+              @for (user of users(); track user.id) {
+                <mat-option [value]="user.id">
+                  {{ user.name }}
+                  @if (user.detail) {
+                    <span class="wfb__muted"> · {{ user.detail }}</span>
+                  }
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @for (message of errorsFor(stepIndex(), 'approverUserId'); track message) {
+            <p class="wfb__inline-error">{{ message }}</p>
+          }
+        }
+
+        @if (current.approverKind === 'fieldUser') {
+          <mat-form-field appearance="outline" class="wfb__field">
+            <mat-label>Person field on the form</mat-label>
+            <mat-select
+              [ngModel]="current.approverFieldName"
+              (ngModelChange)="patch(current.uid, { approverFieldName: $event })"
+              [disabled]="!editable()"
+              data-field="approver-field"
+            >
+              @for (field of personFields(); track field.name) {
+                <mat-option [value]="field.name">{{ field.label }}</mat-option>
+              }
+            </mat-select>
+            @if (personFields().length === 0) {
+              <mat-hint>This form has no Person field outside a table. Add one in the form builder.</mat-hint>
+            }
+          </mat-form-field>
+          @for (message of errorsFor(stepIndex(), 'approverFieldName'); track message) {
+            <p class="wfb__inline-error">{{ message }}</p>
+          }
+        }
+
+        @for (message of errorsFor(stepIndex(), 'approverKind'); track message) {
+          <p class="wfb__inline-error">{{ message }}</p>
+        }
+
+        <mat-form-field appearance="outline" class="wfb__field wfb__field--half">
+          <mat-label>Time allowed (working days)</mat-label>
+          <input
+            matInput
+            type="number"
+            min="1"
+            max="365"
+            [ngModel]="current.slaDays"
+            (ngModelChange)="patch(current.uid, { slaDays: $event === null || $event === '' ? null : +$event })"
+            [disabled]="!editable()"
+            data-field="sla-days"
+          />
+          <mat-hint>Leave empty for no deadline. Weekends are not counted.</mat-hint>
+        </mat-form-field>
+        @for (message of errorsFor(stepIndex(), 'slaDays'); track message) {
+          <p class="wfb__inline-error">{{ message }}</p>
+        }
+
+        <mat-form-field appearance="outline" class="wfb__field">
+          <mat-label>Instructions for the approver</mat-label>
+          <textarea
+            matInput
+            rows="2"
+            [ngModel]="current.instructions"
+            (ngModelChange)="patch(current.uid, { instructions: $event })"
+            [disabled]="!editable()"
+            maxlength="1000"
+          ></textarea>
+        </mat-form-field>
+
+        <mat-checkbox
+          [ngModel]="current.allowSelfApproval"
+          (ngModelChange)="patch(current.uid, { allowSelfApproval: $event })"
+          [disabled]="!editable()"
+          data-field="allow-self-approval"
+        >
+          Let the person who filed it approve this step
+        </mat-checkbox>
+        <p class="wfb__hint">
+          Off by default, and it should usually stay off: the whole point of an
+          approval is that somebody else looks at it. Turn it on only where the same
+          person genuinely signs off their own work.
+        </p>
+
+        <mat-divider class="wfb__divider" />
+
+        <div class="wfb__list-head">
+          <h3 class="wfb__panel-title wfb__panel-title--sub">
+            <mat-icon>rule</mat-icon>
+            When this step applies
+          </h3>
+
+          @if (editable()) {
+            <button
+              mat-button
+              type="button"
+              (click)="addCondition(current.uid)"
+              data-action="add-condition"
+            >
+              <mat-icon>add</mat-icon>
+              Add condition
+            </button>
+          }
+        </div>
+
+        @if (current.conditions.length === 0) {
+          <p class="wfb__muted">
+            Always. Add a condition to make the step apply only to some submissions —
+            a plant head who signs off high-risk incidents but not near misses, for
+            example.
+          </p>
+        } @else {
+          <p class="wfb__hint">All of these must hold for the step to apply.</p>
+
+          @for (line of current.conditions; track $index; let c = $index) {
+            <div class="wfb__condition">
+              <mat-form-field appearance="outline" class="wfb__cond-field">
+                <mat-label>Field</mat-label>
+                <mat-select
+                  [ngModel]="line.field"
+                  (ngModelChange)="patchCondition(current.uid, c, { field: $event })"
+                  [disabled]="!editable()"
+                  data-field="condition-field"
+                >
+                  @for (option of conditionFields(); track option.name) {
+                    <mat-option [value]="option.name">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="wfb__cond-op">
+                <mat-label>Test</mat-label>
+                <mat-select
+                  [ngModel]="line.operator"
+                  (ngModelChange)="patchCondition(current.uid, c, { operator: $event })"
+                  [disabled]="!editable()"
+                  data-field="condition-operator"
+                >
+                  @for (op of operators; track op) {
+                    <mat-option [value]="op">{{ operatorLabels[op] }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              @if (needsValue(line.operator)) {
+                <mat-form-field appearance="outline" class="wfb__cond-value">
+                  <mat-label>Value</mat-label>
+                  <input
+                    matInput
+                    [ngModel]="line.value"
+                    (ngModelChange)="patchCondition(current.uid, c, { value: $event })"
+                    [disabled]="!editable()"
+                    data-field="condition-value"
+                  />
+                </mat-form-field>
+              } @else if (needsValues(line.operator)) {
+                <mat-form-field appearance="outline" class="wfb__cond-value">
+                  <mat-label>Any of</mat-label>
+                  <input
+                    matInput
+                    [ngModel]="line.values"
+                    (ngModelChange)="patchCondition(current.uid, c, { values: $event })"
+                    [disabled]="!editable()"
+                    placeholder="HIGH, CRITICAL"
+                  />
+                </mat-form-field>
+              }
+
+              @if (editable()) {
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltip="Remove this condition"
+                  (click)="removeCondition(current.uid, c)"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              }
+            </div>
+          }
+        }
+
+        @for (message of errorsFor(stepIndex(), 'condition'); track message) {
+          <p class="wfb__inline-error">{{ message }}</p>
+        }
+      } @else {
+        <p class="wfb__muted">
+          Select a step on the left, or add one. Steps run one after another, top to
+          bottom; drag to reorder.
+        </p>
+      }
+    </mat-card>
+  </div>
+}

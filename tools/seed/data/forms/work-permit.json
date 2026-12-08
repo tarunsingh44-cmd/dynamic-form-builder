@@ -1,0 +1,1193 @@
+{
+  "module": "PERMIT",
+  "code": "WORK_PERMIT",
+  "name": "Work Permit Request",
+  "description": "One permit form for cold work, hot work, confined space entry, work at height and electrical isolation.",
+  "instructions": "Raise the permit before work starts. Choosing the permit type opens the precautions that apply to it. Once the Safety Officer approves, the scope of work is locked.",
+  "displayOrder": 10,
+  "publish": true,
+  "structure": {
+    "sections": [
+      {
+        "code": "REQUEST",
+        "title": "Permit Request",
+        "description": "Who is doing what, where and for how long.",
+        "displayOrder": 10,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "permitNumber",
+                "label": "Permit Number",
+                "placeholder": "For example WP-2026-0148",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 50
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "permitType",
+                "label": "Permit Type",
+                "masterCode": "WORK_PERMIT_TYPE",
+                "helpText": "The type chosen opens the matching precaution section below.",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "date",
+                "fieldName": "permitDate",
+                "label": "Permit Date",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "validFromTime",
+                "label": "Valid From",
+                "placeholder": "HH:MM",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "minLength": 4,
+                  "maxLength": 5
+                }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "validToTime",
+                "label": "Valid To",
+                "placeholder": "HH:MM",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "minLength": 4,
+                  "maxLength": 5
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "shift",
+                "label": "Shift",
+                "masterCode": "SHIFT",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "requestedBy",
+                "label": "Requested By",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "department",
+                "label": "Executing Department",
+                "masterCode": "DEPARTMENT",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "contractorName",
+                "label": "Contractor / Agency",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "maxLength": 200
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "area",
+                "label": "Plant Area",
+                "masterCode": "AREA",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "subArea",
+                "label": "Sub Area",
+                "masterCode": "SUB_AREA",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "dependsOn": "area"
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "equipmentTagNumber",
+                "label": "Equipment Tag Number",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "maxLength": 50
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 50,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "workDescription",
+                "label": "Description of Work",
+                "isRequired": true,
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "minLength": 15,
+                  "maxLength": 2000
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 60,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "numberOfWorkers",
+                "label": "Number of Workers",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "estimatedHours",
+                "label": "Estimated Duration (hours)",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "minimum": 0.5,
+                  "maximum": 24,
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "totalManHours",
+                "label": "Total Man-hours",
+                "helpText": "Workers multiplied by duration. Above 40 the Safety Officer must sign.",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "decimalPlaces": 2
+                },
+                "formula": "numberOfWorkers * estimatedHours"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PRECAUTIONS",
+        "title": "PPE & General Precautions",
+        "description": "Tick everything that is in place before work starts.",
+        "displayOrder": 20,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "helmetWorn",
+                "label": "Safety helmet",
+                "columnSpan": 3,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "safetyShoesWorn",
+                "label": "Safety shoes",
+                "columnSpan": 3,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "safetyGogglesWorn",
+                "label": "Safety goggles",
+                "columnSpan": 3,
+                "displayOrder": 30
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "handGlovesWorn",
+                "label": "Hand gloves",
+                "columnSpan": 3,
+                "displayOrder": 40
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "faceShieldWorn",
+                "label": "Face shield",
+                "columnSpan": 3,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "safetyHarnessWorn",
+                "label": "Full body harness",
+                "columnSpan": 3,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "respiratorWorn",
+                "label": "Respirator or SCBA",
+                "columnSpan": 3,
+                "displayOrder": 30
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "earProtectionWorn",
+                "label": "Ear protection",
+                "columnSpan": 3,
+                "displayOrder": 40
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "ppeItemCount",
+                "label": "PPE Items Confirmed",
+                "helpText": "Counts the boxes ticked above. A checkbox reads as 1 or 0 inside a formula.",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "formula": "helmetWorn + safetyShoesWorn + safetyGogglesWorn + handGlovesWorn + faceShieldWorn + safetyHarnessWorn + respiratorWorn + earProtectionWorn"
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "emergencyContactNumber",
+                "label": "Emergency Contact Number",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "maxLength": 20
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "primaryHazard",
+                "label": "Primary Hazard",
+                "masterCode": "HAZARD_CATEGORY",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "areaBarricaded",
+                "label": "Area barricaded and signage displayed",
+                "columnSpan": 3,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "energyIsolated",
+                "label": "Energy isolated and tagged (LOTO)",
+                "columnSpan": 3,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "toolsInspected",
+                "label": "Tools and tackles inspected",
+                "columnSpan": 3,
+                "displayOrder": 30
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "msdsAvailable",
+                "label": "MSDS available at the work point",
+                "columnSpan": 3,
+                "displayOrder": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "HOT_WORK",
+        "title": "Hot Work Precautions",
+        "description": "Opens for hot work permits.",
+        "displayOrder": 30,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "fireWatchName",
+                "label": "Fire Watch Assigned To",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "fireExtinguisherType",
+                "label": "Fire Extinguisher at Work Point",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "staticOptions": [
+                  {
+                    "value": "DCP_9KG",
+                    "label": "DCP 9 kg"
+                  },
+                  {
+                    "value": "CO2_4_5KG",
+                    "label": "CO2 4.5 kg"
+                  },
+                  {
+                    "value": "FOAM",
+                    "label": "Foam"
+                  },
+                  {
+                    "value": "WATER_HOSE",
+                    "label": "Water hose reel"
+                  },
+                  {
+                    "value": "MULTIPLE",
+                    "label": "More than one type"
+                  }
+                ]
+              },
+              {
+                "componentType": "number",
+                "fieldName": "combustiblesClearedRadius",
+                "label": "Combustibles Cleared (metres)",
+                "helpText": "11 metres is the site standard for open flame work.",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "minimum": 0,
+                  "maximum": 50
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "sparkContainmentUsed",
+                "label": "Spark containment or fire blanket in place",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "number",
+                "fieldName": "postWorkWatchMinutes",
+                "label": "Post Work Fire Watch (minutes)",
+                "defaultValue": "60",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "minimum": 0,
+                  "maximum": 240
+                }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "gasFreeCertificateNumber",
+                "label": "Gas Free Certificate Number",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "maxLength": 50
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "CONFINED_SPACE",
+        "title": "Confined Space Entry",
+        "description": "Opens for confined space permits. Record every gas test taken before and during entry.",
+        "displayOrder": 40,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "gasTestLog",
+                "label": "Gas Test Log",
+                "helpText": "Oxygen must stay between 19.5 and 23.5 per cent. LEL must read zero before entry.",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 12,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add gas test"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "gasTestTime",
+                    "label": "Time",
+                    "columnSpan": 12,
+                    "displayOrder": 10,
+                    "validation": {
+                      "minLength": 4,
+                      "maxLength": 5
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "oxygenPercent",
+                    "label": "O2 %",
+                    "columnSpan": 12,
+                    "displayOrder": 20,
+                    "validation": {
+                      "minimum": 0,
+                      "maximum": 30,
+                      "decimalPlaces": 1
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "lelPercent",
+                    "label": "LEL %",
+                    "columnSpan": 12,
+                    "displayOrder": 30,
+                    "validation": {
+                      "minimum": 0,
+                      "maximum": 100,
+                      "decimalPlaces": 1
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "h2sPpm",
+                    "label": "H2S ppm",
+                    "columnSpan": 12,
+                    "displayOrder": 40,
+                    "validation": {
+                      "minimum": 0,
+                      "maximum": 500,
+                      "decimalPlaces": 1
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "coPpm",
+                    "label": "CO ppm",
+                    "columnSpan": 12,
+                    "displayOrder": 50,
+                    "validation": {
+                      "minimum": 0,
+                      "maximum": 500,
+                      "decimalPlaces": 1
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "gasTestedBy",
+                    "label": "Tested By",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "validation": {
+                      "maxLength": 100
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "gasTestCount",
+                "label": "Gas Tests Recorded",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "formula": "count(gasTestLog.oxygenPercent)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "lowestOxygenPercent",
+                "label": "Lowest O2 Reading",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": {
+                  "decimalPlaces": 1
+                },
+                "formula": "min(gasTestLog.oxygenPercent)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "highestLelPercent",
+                "label": "Highest LEL Reading",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "decimalPlaces": 1
+                },
+                "formula": "max(gasTestLog.lelPercent)"
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "standbyPersonName",
+                "label": "Standby Person at Manhole",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "rescueEquipmentAvailable",
+                "label": "Rescue tripod and harness available",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "entryLogMaintained",
+                "label": "Entry and exit log maintained",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "HEIGHT",
+        "title": "Work at Height",
+        "description": "Opens for work at height and fragile roof permits.",
+        "displayOrder": 50,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "workingHeightMetres",
+                "label": "Working Height (metres)",
+                "helpText": "At 2 metres and above a full body harness and anchor point are mandatory.",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "minimum": 0,
+                  "maximum": 120,
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "accessMethod",
+                "label": "Means of Access",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "staticOptions": [
+                  {
+                    "value": "FIXED_SCAFFOLD",
+                    "label": "Fixed scaffold"
+                  },
+                  {
+                    "value": "MOBILE_SCAFFOLD",
+                    "label": "Mobile scaffold tower"
+                  },
+                  {
+                    "value": "LADDER",
+                    "label": "Ladder"
+                  },
+                  {
+                    "value": "MEWP",
+                    "label": "MEWP - boom or scissor lift"
+                  },
+                  {
+                    "value": "ROPE_ACCESS",
+                    "label": "Rope access"
+                  },
+                  {
+                    "value": "PERMANENT_PLATFORM",
+                    "label": "Permanent platform"
+                  }
+                ]
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "scaffoldTagColour",
+                "label": "Scaffold Tag",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "staticOptions": [
+                  {
+                    "value": "GREEN",
+                    "label": "Green - safe to use"
+                  },
+                  {
+                    "value": "YELLOW",
+                    "label": "Yellow - use with restriction"
+                  },
+                  {
+                    "value": "RED",
+                    "label": "Red - do not use"
+                  },
+                  {
+                    "value": "NOT_APPLICABLE",
+                    "label": "Not applicable"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "fallArrestType",
+                "label": "Fall Protection Used",
+                "columnSpan": 6,
+                "displayOrder": 10,
+                "staticOptions": [
+                  {
+                    "value": "HARNESS_DOUBLE_LANYARD",
+                    "label": "Full body harness with double lanyard"
+                  },
+                  {
+                    "value": "RETRACTABLE_LIFELINE",
+                    "label": "Retractable lifeline"
+                  },
+                  {
+                    "value": "SAFETY_NET",
+                    "label": "Safety net"
+                  },
+                  {
+                    "value": "GUARDRAIL",
+                    "label": "Guardrail or edge protection"
+                  }
+                ]
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "anchorPointVerified",
+                "label": "Anchor point inspected and certified",
+                "columnSpan": 6,
+                "displayOrder": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "APPROVAL",
+        "title": "Authorisation & Closure",
+        "displayOrder": 60,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "issuedByName",
+                "label": "Permit Issued By",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "safetyOfficerApproved",
+                "label": "Safety Officer approved",
+                "helpText": "Ticking this locks the scope of work.",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "safetyOfficerName",
+                "label": "Safety Officer",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": {
+                  "maxLength": 150
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "permitClosedBy",
+                "label": "Permit Closed By",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 150
+                }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "areaHandedBackClean",
+                "label": "Area cleaned and handed back",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "date",
+                "fieldName": "permitClosureDate",
+                "label": "Closure Date",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "permitRemarks",
+                "label": "Remarks",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": {
+                  "maxLength": 1000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "HIDE_HOT_WORK",
+        "name": "Hide hot work precautions unless this is a hot work permit",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "permitType",
+            "operator": "notEquals",
+            "value": "HOT_WORK"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "HOT_WORK",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_HOT_WORK",
+        "name": "Hot work needs a fire watch and a cleared radius",
+        "priority": 20,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "permitType",
+            "operator": "equals",
+            "value": "HOT_WORK"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "HOT_WORK",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "fireWatchName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "fireExtinguisherType",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "combustiblesClearedRadius",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "postWorkWatchMinutes",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "faceShieldWorn",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "HIDE_CONFINED_SPACE",
+        "name": "Hide confined space entry unless this is a confined space permit",
+        "priority": 30,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "permitType",
+            "operator": "notEquals",
+            "value": "CONFINED_SPACE"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "CONFINED_SPACE",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_CONFINED_SPACE",
+        "name": "Confined space entry needs a standby person and rescue equipment",
+        "priority": 40,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "permitType",
+            "operator": "equals",
+            "value": "CONFINED_SPACE"
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "CONFINED_SPACE",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "gasTestLog",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "standbyPersonName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "rescueEquipmentAvailable",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "entryLogMaintained",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "respiratorWorn",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "HIDE_HEIGHT",
+        "name": "Hide work at height unless the permit is for height or roof work",
+        "priority": 50,
+        "isActive": true,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "permitType",
+                "operator": "notEquals",
+                "value": "WORK_AT_HEIGHT"
+              }
+            },
+            {
+              "condition": {
+                "field": "permitType",
+                "operator": "notEquals",
+                "value": "ROOF_WORK"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "HEIGHT",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_HEIGHT",
+        "name": "Work at height needs a height and a means of access",
+        "priority": 60,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "permitType",
+            "operator": "isOneOf",
+            "values": [
+              "WORK_AT_HEIGHT",
+              "ROOF_WORK"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "section",
+            "target": "HEIGHT",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "workingHeightMetres",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "accessMethod",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "HARNESS_ABOVE_TWO_METRES",
+        "name": "Two metres and above makes fall protection mandatory",
+        "description": "A nested condition: the permit type AND the height entered.",
+        "priority": 70,
+        "isActive": true,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "permitType",
+                "operator": "isOneOf",
+                "values": [
+                  "WORK_AT_HEIGHT",
+                  "ROOF_WORK"
+                ]
+              }
+            },
+            {
+              "condition": {
+                "field": "workingHeightMetres",
+                "operator": "greaterOrEqual",
+                "value": "2"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "safetyHarnessWorn",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "anchorPointVerified",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "fallArrestType",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "REQUIRE_LOTO",
+        "name": "Electrical work needs isolation confirmed",
+        "priority": 80,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "permitType",
+            "operator": "equals",
+            "value": "ELECTRICAL_LOTO"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "energyIsolated",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "emergencyContactNumber",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "LARGE_JOB_SAFETY_APPROVAL",
+        "name": "A large job needs the Safety Officer",
+        "description": "Reads the calculated total man-hours, which the engine works out before any rule runs.",
+        "priority": 90,
+        "isActive": true,
+        "condition": {
+          "any": [
+            {
+              "condition": {
+                "field": "totalManHours",
+                "operator": "greaterThan",
+                "value": "40"
+              }
+            },
+            {
+              "condition": {
+                "field": "numberOfWorkers",
+                "operator": "greaterThan",
+                "value": "10"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "safetyOfficerApproved",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "safetyOfficerName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "primaryHazard",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "LOCK_AFTER_APPROVAL",
+        "name": "Approved permits cannot have their scope changed",
+        "priority": 100,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "safetyOfficerApproved",
+            "operator": "equals",
+            "value": "true"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "safetyOfficerName",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "permitType",
+            "action": "lock"
+          },
+          {
+            "kind": "field",
+            "target": "workDescription",
+            "action": "lock"
+          },
+          {
+            "kind": "field",
+            "target": "numberOfWorkers",
+            "action": "lock"
+          },
+          {
+            "kind": "field",
+            "target": "estimatedHours",
+            "action": "lock"
+          }
+        ]
+      }
+    ]
+  }
+}

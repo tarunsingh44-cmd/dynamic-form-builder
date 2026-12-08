@@ -1,0 +1,318 @@
+<header class="db-head">
+  <div>
+    <h1 class="fe-page-title">Database</h1>
+    <p class="fe-page-subtitle">
+      Which database this installation runs on, the updates it has, and where it connects.
+    </p>
+  </div>
+
+  <button mat-stroked-button type="button" (click)="load()" [disabled]="loading()" data-action="refresh">
+    <mat-icon>refresh</mat-icon>
+    Refresh
+  </button>
+</header>
+
+@if (loading() && !status()) {
+  <div class="db-loading"><mat-spinner diameter="32" /></div>
+} @else if (loadError(); as message) {
+  <mat-card appearance="outlined" class="db-card">
+    <div class="db-notice" data-tone="danger" role="alert" data-block="load-error">
+      <mat-icon>error</mat-icon>
+      <div>
+        <strong>The database details could not be loaded</strong>
+        <p>{{ message }}</p>
+        <button mat-stroked-button type="button" (click)="load()">Try again</button>
+      </div>
+    </div>
+  </mat-card>
+} @else if (status(); as s) {
+  <div class="db-grid">
+    <!-- ------------------------------------------------------------ connection -->
+    <mat-card appearance="outlined" class="db-card" data-card="connection">
+      <div class="db-card__head">
+        <div class="db-card__title">
+          <mat-icon>storage</mat-icon>
+          <h2>Connection</h2>
+        </div>
+        <span class="fe-chip" [attr.data-tone]="s.connected ? 'success' : 'danger'" data-field="connected">
+          {{ s.connected ? 'Connected' : 'Not connected' }}
+        </span>
+      </div>
+
+      @if (!s.connected) {
+        <div class="db-notice" data-tone="danger" role="alert" data-block="not-connected">
+          <mat-icon>error</mat-icon>
+          <div>
+            <strong>The API cannot use its database</strong>
+            <p>{{ s.connectionMessage }}</p>
+            @if (canManage() && s.source.canChange) {
+              <small>If the database has moved or its password has changed, use Change connection below.</small>
+            }
+          </div>
+        </div>
+      }
+
+      <dl class="db-facts">
+        <div>
+          <dt>Database type</dt>
+          <dd data-field="provider">{{ s.providerLabel }}</dd>
+        </div>
+        <div>
+          <dt>Server</dt>
+          <dd data-field="server">{{ s.server || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Database</dt>
+          <dd data-field="database">{{ s.database || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Signs in as</dt>
+          <dd data-field="login">{{ s.login || '—' }}</dd>
+        </div>
+        @if (s.serverVersion) {
+          <div>
+            <dt>Server version</dt>
+            <dd data-field="version">{{ s.serverVersion }}</dd>
+          </div>
+        }
+        <div class="db-facts__wide">
+          <dt>Settings come from</dt>
+          <dd data-field="source">
+            {{ s.source.description }}
+            @if (s.source.file) {
+              <code class="db-path">{{ s.source.file }}</code>
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <p class="db-note">The password is never shown here and never leaves the server.</p>
+
+      @if (testVerdict(); as verdict) {
+        <div class="db-notice" [attr.data-tone]="verdict.tone" role="status" data-block="test-result">
+          <mat-icon>{{ verdict.tone === 'success' ? 'check_circle' : verdict.tone === 'warn' ? 'warning' : 'error' }}</mat-icon>
+          <div>
+            <strong>{{ verdict.title }}</strong>
+            <p>{{ verdict.text }}</p>
+          </div>
+        </div>
+      }
+
+      <div class="db-actions">
+        <button mat-stroked-button type="button" (click)="testCurrent()" [disabled]="testBusy()" data-action="test">
+          @if (testBusy()) {
+            <mat-spinner diameter="16" class="db-btn-spinner" />
+          } @else {
+            <mat-icon>network_check</mat-icon>
+          }
+          Test connection
+        </button>
+
+        @if (canManage()) {
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="changeConnection()"
+            [disabled]="!s.source.canChange || running()"
+            data-action="change"
+          >
+            <mat-icon>edit</mat-icon>
+            Change connection
+          </button>
+        }
+      </div>
+
+      @if (canManage() && !s.source.canChange && s.source.reason) {
+        <p class="db-note db-note--warn" data-block="cannot-change">
+          <mat-icon>info</mat-icon>
+          <span>{{ s.source.reason }}</span>
+        </p>
+      }
+    </mat-card>
+
+    <!-- --------------------------------------------------------------- updates -->
+    <mat-card appearance="outlined" class="db-card" data-card="updates">
+      <div class="db-card__head">
+        <div class="db-card__title">
+          <mat-icon>system_update_alt</mat-icon>
+          <h2>Database updates</h2>
+        </div>
+        @if (s.connected && !s.migrationsError) {
+          <span
+            class="fe-chip"
+            [attr.data-tone]="s.pending.length ? 'warn' : 'success'"
+            data-field="update-state"
+          >
+            {{ s.pending.length ? s.pending.length + ' waiting' : 'Up to date' }}
+          </span>
+        }
+      </div>
+
+      @if (!s.connected) {
+        <p class="db-note">The updates can be checked once the database can be reached.</p>
+      } @else if (s.migrationsError) {
+        <div class="db-notice" data-tone="danger" role="alert" data-block="migrations-error">
+          <mat-icon>error</mat-icon>
+          <div>
+            <strong>The update history could not be read</strong>
+            <p>{{ s.migrationsError }}</p>
+          </div>
+        </div>
+      } @else {
+        <p class="db-counts">
+          <span><strong data-field="applied-count">{{ s.applied.length }}</strong> applied</span>
+          <span><strong data-field="pending-count">{{ s.pending.length }}</strong> waiting</span>
+        </p>
+
+        @if (job(); as j) {
+          @if (j.state === 'running') {
+            <div class="db-progress" role="status" data-block="migration-progress">
+              <p>
+                Applying update {{ j.done + 1 }} of {{ j.total }}
+                @if (j.current) {
+                  — <strong>{{ nameOf(j.current) }}</strong>
+                }
+              </p>
+              <mat-progress-bar mode="determinate" [value]="progress()" />
+              <small>Started by {{ j.startedBy }}. Do not stop the API until this finishes.</small>
+            </div>
+          } @else if (j.state === 'succeeded' && finishedHere()) {
+            <div class="db-notice" data-tone="success" role="status" data-block="migration-done">
+              <mat-icon>check_circle</mat-icon>
+              <div>
+                <strong>{{ j.total }} update{{ j.total === 1 ? '' : 's' }} applied</strong>
+                <p>The database is up to date with this version of the application.</p>
+              </div>
+            </div>
+          }
+        }
+
+        @if (failedRun(); as j) {
+          <div class="db-notice" data-tone="danger" role="alert" data-block="migration-failed">
+            <mat-icon>error</mat-icon>
+            <div>
+              <strong>The updates stopped</strong>
+              <p>
+                {{ j.done }} of {{ j.total }} applied before this error
+                @if (j.current) {
+                  in <strong>{{ nameOf(j.current) }}</strong>
+                }:
+              </p>
+              <p class="db-error-text">{{ j.error }}</p>
+              <small>
+                Nothing after it was applied. Fix the cause (the API log has the details), then apply
+                again — it carries on from where it stopped.
+              </small>
+            </div>
+          </div>
+        }
+
+        @if (s.pending.length) {
+          <h3 class="db-subhead">Waiting to be applied</h3>
+          <ol class="db-list" data-list="pending">
+            @for (m of s.pending; track m.id) {
+              <li>
+                <span class="db-list__name">{{ m.name }}</span>
+                <small>
+                  @if (m.createdUtc) {
+                    {{ m.createdUtc | date: 'd MMM y' }} ·
+                  }
+                  <code>{{ m.id }}</code>
+                </small>
+              </li>
+            }
+          </ol>
+
+          <p class="db-note" data-block="startup-note">
+            <mat-icon>schedule</mat-icon>
+            @if (s.applyMigrationsOnStartup) {
+              <span>
+                They are also applied automatically the next time the API starts
+                (<code>Seed:ApplyMigrationsOnStartup</code> is on).
+              </span>
+            } @else {
+              <span>
+                Automatic updates at start-up are off (<code>Seed:ApplyMigrationsOnStartup</code> is
+                false), so they are applied only from here or by your deployment pipeline.
+              </span>
+            }
+          </p>
+
+          @if (canManage()) {
+            <div class="db-apply">
+              <mat-checkbox
+                [checked]="backupConfirmed()"
+                (change)="backupConfirmed.set($event.checked); backupError.set(null)"
+                [disabled]="running() || applyBusy()"
+                data-field="backupConfirmed"
+              >
+                I have a current backup of this database
+              </mat-checkbox>
+
+              @if (backupError(); as message) {
+                <p class="db-inline-error" role="alert" data-block="backup-error">
+                  <mat-icon>error_outline</mat-icon><span>{{ message }}</span>
+                </p>
+              }
+
+              @if (applyError(); as message) {
+                <p class="db-inline-error" role="alert" data-block="apply-error">
+                  <mat-icon>error_outline</mat-icon><span>{{ message }}</span>
+                </p>
+              }
+
+              <div class="db-actions">
+                <button
+                  mat-flat-button
+                  color="primary"
+                  type="button"
+                  (click)="apply()"
+                  [disabled]="running() || applyBusy()"
+                  data-action="apply"
+                >
+                  @if (applyBusy() || running()) {
+                    <mat-spinner diameter="16" class="db-btn-spinner" />
+                  } @else {
+                    <mat-icon>play_arrow</mat-icon>
+                  }
+                  Apply {{ s.pending.length }} update{{ s.pending.length === 1 ? '' : 's' }}
+                </button>
+              </div>
+            </div>
+          } @else {
+            <p class="db-note">Only someone allowed to manage the database can apply them.</p>
+          }
+        } @else {
+          <p class="db-note" data-block="up-to-date">
+            <mat-icon>check</mat-icon>
+            <span>This database has every update this version of the application needs.</span>
+          </p>
+        }
+
+        @if (applied().length) {
+          <h3 class="db-subhead">Applied</h3>
+          <ol class="db-list db-list--applied" data-list="applied">
+            @for (m of appliedShown(); track m.id) {
+              <li>
+                <span class="db-list__name">{{ m.name }}</span>
+                <small>
+                  @if (m.createdUtc) {
+                    {{ m.createdUtc | date: 'd MMM y' }} ·
+                  }
+                  <code>{{ m.id }}</code>
+                </small>
+              </li>
+            }
+          </ol>
+
+          @if (appliedHidden() > 0) {
+            <button mat-button type="button" (click)="showAllApplied.set(!showAllApplied())" data-action="toggle-applied">
+              {{ showAllApplied() ? 'Show the latest only' : 'Show all ' + applied().length }}
+            </button>
+          }
+        }
+      }
+    </mat-card>
+  </div>
+}

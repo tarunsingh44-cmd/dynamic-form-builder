@@ -1,0 +1,118 @@
+<h2 mat-dialog-title>{{ data.mode === 'create' ? 'New user' : 'Edit ' + data.user?.fullName }}</h2>
+
+@if (busy()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="ua-form" (ngSubmit)="save()" id="user-form">
+    @if (formError(); as message) {
+      <p class="ua-banner" role="alert">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ message }}</span>
+      </p>
+    }
+
+    <div class="ua-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="userName" autocomplete="off" data-field="userName" />
+        @if (data.mode === 'edit') {
+          <mat-hint>Usernames never change — they are what people sign in with.</mat-hint>
+        }
+        <mat-error>{{ error('userName') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Full name</mat-label>
+        <input matInput formControlName="fullName" data-field="fullName" />
+        <mat-error>{{ error('fullName') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" data-field="email" />
+        <mat-error>{{ error('email') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Employee code</mat-label>
+        <input matInput formControlName="employeeCode" data-field="employeeCode" />
+        <mat-error>{{ error('employeeCode') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <input matInput formControlName="department" data-field="department" />
+        <mat-error>{{ error('department') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Designation</mat-label>
+        <input matInput formControlName="designation" data-field="designation" />
+        <mat-error>{{ error('designation') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="ua-full">
+      <mat-label>Roles</mat-label>
+      <mat-select formControlName="roles" multiple data-field="roles">
+        @for (role of data.roles; track role) {
+          <mat-option [value]="role">{{ role }}</mat-option>
+        }
+      </mat-select>
+      <mat-hint>What they may do, and which approval steps land on them.</mat-hint>
+      <mat-error>{{ error('roles') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="ua-full">
+      <mat-label>Reporting manager</mat-label>
+      <mat-select formControlName="managerId" data-field="managerId">
+        <mat-option [value]="null">— None —</mat-option>
+        @for (manager of managerOptions; track manager.id) {
+          <mat-option [value]="manager.id">{{ manager.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-hint>Who a "reporting manager" approval step sends this person's submissions to.</mat-hint>
+      <mat-error>{{ error('managerId') }}</mat-error>
+    </mat-form-field>
+
+    @if (data.mode === 'create') {
+      <mat-form-field appearance="outline" class="ua-full">
+        <mat-label>Temporary password</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          autocomplete="new-password"
+          data-field="password"
+        />
+        <mat-hint>They must change it the first time they sign in.</mat-hint>
+        <mat-error>{{ error('password') }}</mat-error>
+      </mat-form-field>
+    } @else {
+      <mat-slide-toggle formControlName="isActive" data-field="isActive">
+        Active
+      </mat-slide-toggle>
+      @if (data.user?.isCurrentUser) {
+        <p class="ua-note">You cannot deactivate your own account.</p>
+      } @else if (error('isActive'); as message) {
+        <p class="ua-inline-error">{{ message }}</p>
+      }
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close [disabled]="busy()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="submit"
+    form="user-form"
+    [disabled]="busy()"
+    data-action="save-user"
+  >
+    Save
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,344 @@
+// Phase 12B — same first impression as the sign-in page, with room for a stepper.
+.setup {
+  display: grid;
+  place-items: start center;
+  min-height: 100vh;
+  padding: 40px 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(15, 157, 138, 0.35), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(42, 120, 214, 0.35), transparent 60%),
+    linear-gradient(135deg, #0f1e3d 0%, #173c7a 100%);
+}
+
+.setup__card {
+  width: 100%;
+  max-width: 760px;
+  overflow: hidden;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(4, 12, 32, 0.35);
+}
+
+.setup__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 24px 8px;
+}
+
+.setup__mark {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--fe-brand) 0%, var(--fe-accent) 100%);
+}
+
+.setup__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--fe-text-strong);
+}
+
+.setup__subtitle {
+  margin: 2px 0 0;
+  color: var(--fe-text-muted);
+  font-size: 14px;
+}
+
+.setup__loading {
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
+}
+
+.setup__stepper {
+  background: transparent;
+  padding-bottom: 12px;
+}
+
+.setup__form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.setup__text {
+  margin: 0 0 14px;
+  color: var(--fe-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.setup__path {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--fe-neutral-bg);
+  color: var(--fe-text-strong);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.setup__providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.setup__provider {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--fe-border);
+  border-radius: 12px;
+  background: var(--fe-surface);
+  color: var(--fe-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+
+  mat-icon {
+    flex: 0 0 auto;
+    color: var(--fe-text-muted);
+  }
+
+  strong {
+    display: block;
+    color: var(--fe-text-strong);
+  }
+
+  small {
+    color: var(--fe-text-muted);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--fe-brand);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+}
+
+.setup__provider--active {
+  border-color: var(--fe-brand);
+  background: var(--fe-brand-soft);
+
+  mat-icon {
+    color: var(--fe-brand);
+  }
+}
+
+.setup__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 10px;
+}
+
+.setup__cell--wide {
+  grid-column: 1 / -1;
+}
+
+.setup__cell--check {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 16px;
+}
+
+.setup__hint {
+  display: block;
+  color: var(--fe-text-muted);
+  font-size: 12px;
+  margin: 2px 0 0 4px;
+}
+
+.setup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+
+  mat-spinner {
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+}
+
+.setup__inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+
+  mat-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.setup__inline--danger {
+  background: var(--fe-danger-bg);
+  color: var(--fe-danger-fg);
+}
+
+.setup__inline--warn {
+  background: var(--fe-warn-bg);
+  color: var(--fe-warn-fg);
+}
+
+.setup__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+
+  mat-icon {
+    flex: 0 0 auto;
+  }
+
+  p {
+    margin: 4px 0 0;
+    line-height: 1.45;
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    opacity: 0.8;
+  }
+
+  button {
+    margin-top: 10px;
+  }
+}
+
+.setup__notice--success {
+  background: var(--fe-success-bg);
+  color: var(--fe-success-fg);
+}
+
+.setup__notice--danger {
+  background: var(--fe-danger-bg);
+  color: var(--fe-danger-fg);
+}
+
+.setup__notice--info {
+  background: var(--fe-info-bg);
+  color: var(--fe-info-fg);
+}
+
+.setup__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--fe-border);
+  border-radius: 12px;
+
+  dt {
+    color: var(--fe-text-muted);
+    font-size: 12px;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    color: var(--fe-text-strong);
+    font-weight: 500;
+    word-break: break-word;
+  }
+}
+
+.setup__target {
+  margin: 0 0 10px;
+  color: var(--fe-text-muted);
+  font-size: 13px;
+}
+
+.setup__progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.setup__progress-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  mat-icon,
+  mat-spinner {
+    flex: 0 0 auto;
+  }
+
+  // A 20px spinner in the same 24px column as the icons, so the text lines up.
+  mat-spinner {
+    margin: 2px;
+  }
+
+  mat-icon {
+    color: var(--fe-text-muted);
+  }
+
+  strong {
+    color: var(--fe-text-strong);
+    font-weight: 500;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--fe-text-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+}
+
+.setup__progress-step--done mat-icon {
+  color: var(--fe-success-fg);
+}
+
+.setup__progress-step--failed {
+  mat-icon,
+  p {
+    color: var(--fe-danger-fg);
+  }
+}
+
+@media (max-width: 600px) {
+  .setup {
+    padding: 16px 12px;
+  }
+
+  .setup__grid,
+  .setup__summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Phase 12D: Oracle's EF Core migrations, and nothing else.
+
+    Migrations are written in one database's SQL, so each database keeps its own set:
+    PostgreSQL's in the Infrastructure project, SQL Server's and Oracle's in their own
+    projects. The API references this project so the assembly ships with it, and
+    Database:Provider = Oracle points EF Core at it.
+
+    The command that generates them is in README.md beside this file.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>MySetu.FormEngine.Migrations.Oracle</RootNamespace>
+    <AssemblyName>MySetu.FormEngine.Migrations.Oracle</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MySetu.FormEngine.Infrastructure\MySetu.FormEngine.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

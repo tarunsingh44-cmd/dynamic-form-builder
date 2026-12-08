@@ -1,0 +1,221 @@
+@if (items().length > 0) {
+  @if (mine(); as task) {
+    <mat-card appearance="outlined" class="apv__decide" data-panel="decision">
+      <h2 class="apv__title">
+        <mat-icon>how_to_reg</mat-icon>
+        Your decision — {{ task.sequence }}. {{ task.stepName }}
+      </h2>
+
+      @if (task.instructions) {
+        <p class="apv__instructions">{{ task.instructions }}</p>
+      }
+
+      @if (task.canDecideAsOverride) {
+        <p class="apv__notice apv__notice--override" data-state="override">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>
+            This step is waiting on {{ task.approverLabel || 'somebody else' }}, not on you. You can
+            decide it because you hold the override; it will be recorded as an override.
+          </span>
+        </p>
+      } @else if (task.isUnassigned) {
+        <p class="apv__notice">
+          <mat-icon>person_off</mat-icon>
+          <span>
+            Nobody could be worked out for this step, so it is open to anyone who may
+            approve. Deciding it here records your name against it.
+          </span>
+        </p>
+      }
+
+      @if (task.dueAtUtc) {
+        <p class="apv__due" [class.apv__due--late]="task.isOverdue">
+          <mat-icon>{{ task.isOverdue ? 'error_outline' : 'event' }}</mat-icon>
+          {{ task.isOverdue ? 'Overdue since' : 'Due' }} {{ day(task.dueAtUtc) }}
+        </p>
+      }
+
+      <mat-form-field appearance="outline" class="apv__comment">
+        <mat-label>Comment</mat-label>
+        <textarea
+          matInput
+          rows="3"
+          [ngModel]="comment()"
+          (ngModelChange)="comment.set($event)"
+          maxlength="2000"
+          placeholder="Optional when approving. Required when sending back."
+          data-field="decision-comment"
+        ></textarea>
+      </mat-form-field>
+
+      @if (reassigning()) {
+        <div class="apv__reassign">
+          <mat-form-field appearance="outline" class="apv__reassign-field">
+            <mat-label>Pass to</mat-label>
+            <mat-select
+              [ngModel]="reassignTo()"
+              (ngModelChange)="reassignTo.set($event)"
+              data-field="reassign-to"
+            >
+              @for (person of people(); track person.id) {
+                <mat-option [value]="person.id">
+                  {{ person.name }}
+                  @if (person.detail) {
+                    <span class="apv__muted"> · {{ person.detail }}</span>
+                  }
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="reassign()"
+            [disabled]="busy() || !reassignTo()"
+            data-action="confirm-reassign"
+          >
+            Pass it on
+          </button>
+
+          <button mat-button type="button" (click)="reassigning.set(false)" [disabled]="busy()">
+            Cancel
+          </button>
+        </div>
+      } @else {
+        <div class="apv__buttons">
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="approve()"
+            [disabled]="busy()"
+            data-action="approve"
+          >
+            <mat-icon>task_alt</mat-icon>
+            Approve
+          </button>
+
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="reject()"
+            [disabled]="busy()"
+            matTooltip="Returns it to the author to correct. It keeps its reference number."
+            data-action="send-back"
+          >
+            <mat-icon>undo</mat-icon>
+            Send back
+          </button>
+
+          <button
+            mat-button
+            type="button"
+            (click)="startReassign()"
+            [disabled]="busy()"
+            matTooltip="Hand this step to somebody else."
+            data-action="reassign"
+          >
+            <mat-icon>swap_horiz</mat-icon>
+            Reassign
+          </button>
+        </div>
+      }
+    </mat-card>
+  }
+
+  <mat-card appearance="outlined" class="apv__panel">
+    <h2 class="apv__title">
+      <mat-icon>account_tree</mat-icon>
+      Approval
+      @if (currentRound() > 1) {
+        <span class="apv__round">round {{ currentRound() }}</span>
+      }
+    </h2>
+
+    <ol class="apv__steps" data-panel="approval-progress">
+      @for (task of current(); track task.id) {
+        <li class="apv__step" [attr.data-status]="task.status">
+          <span class="apv__dot" [attr.data-tone]="meta[task.status].tone">
+            <mat-icon>{{ meta[task.status].icon }}</mat-icon>
+          </span>
+
+          <div class="apv__step-body">
+            <p class="apv__step-name">
+              {{ task.sequence }}. {{ task.stepName }}
+              <span class="apv__state" [attr.data-tone]="meta[task.status].tone">
+                {{ meta[task.status].label }}
+              </span>
+            </p>
+
+            <p class="apv__step-who">
+              @if (task.decidedByName) {
+                {{ task.decidedByName }} · {{ moment(task.decidedAtUtc) }}
+                @if (task.decidedAsOverride) {
+                  <span class="apv__override" data-decided-override>override</span>
+                }
+              } @else if (task.isUnassigned) {
+                Anyone who may approve
+              } @else {
+                {{ task.approverLabel || '—' }}
+                @if (task.dueAtUtc && task.status === 'pending') {
+                  · due {{ day(task.dueAtUtc) }}
+                }
+              }
+            </p>
+
+            @if (task.isOverdue) {
+              <p class="apv__late">
+                <mat-icon>error_outline</mat-icon>
+                Past its deadline
+              </p>
+            }
+
+            @if (task.comment) {
+              <p class="apv__step-comment">"{{ task.comment }}"</p>
+            }
+
+            @if (task.skipReason) {
+              <p class="apv__step-skip">{{ task.skipReason }}</p>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+
+    @if (earlierRounds().length > 0) {
+      <details class="apv__history">
+        <summary>Earlier rounds ({{ earlierRounds().length }} step(s))</summary>
+
+        <ol class="apv__steps">
+          @for (task of earlierRounds(); track task.id) {
+            <li class="apv__step">
+              <span class="apv__dot" [attr.data-tone]="meta[task.status].tone">
+                <mat-icon>{{ meta[task.status].icon }}</mat-icon>
+              </span>
+
+              <div class="apv__step-body">
+                <p class="apv__step-name">
+                  Round {{ task.round }} · {{ task.sequence }}. {{ task.stepName }}
+                  <span class="apv__state" [attr.data-tone]="meta[task.status].tone">
+                    {{ meta[task.status].label }}
+                  </span>
+                </p>
+                <p class="apv__step-who">
+                  {{ task.decidedByName || task.approverLabel || '—' }}
+                  @if (task.decidedAtUtc) {
+                    · {{ moment(task.decidedAtUtc) }}
+                  }
+                </p>
+                @if (task.comment) {
+                  <p class="apv__step-comment">"{{ task.comment }}"</p>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </details>
+    }
+  </mat-card>
+}

@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.dyn-table {
+  border: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.35));
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dyn-table__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.2));
+}
+
+.dyn-table__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dyn-table__star {
+  color: var(--mat-sys-error, #b3261e);
+  margin-left: 2px;
+}
+
+.dyn-table__help {
+  font-size: 11.5px;
+  opacity: 0.7;
+}
+
+/* A table with six columns on a phone scrolls sideways rather than crushing. */
+.dyn-table__scroll {
+  overflow-x: auto;
+}
+
+.dyn-table__grid {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: 8px 8px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 4px 8px;
+    vertical-align: top;
+  }
+
+  tbody tr + tr td {
+    border-top: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.14));
+  }
+}
+
+.dyn-table__index {
+  width: 34px;
+  padding-top: 20px !important;
+  font-size: 11.5px;
+  opacity: 0.5;
+  text-align: right;
+}
+
+.dyn-table__actions {
+  width: 44px;
+  text-align: center;
+}
+
+.dyn-table__empty {
+  padding: 18px 8px !important;
+  font-size: 12.5px;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.dyn-table__grid tfoot td {
+  border-top: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.3));
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.dyn-table__total {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dyn-table__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.2));
+}
+
+.dyn-table__count {
+  margin-left: auto;
+  font-size: 11.5px;
+  opacity: 0.6;
+}
+
+.dyn-table__error {
+  margin: 0;
+  padding: 0 12px 10px;
+  font-size: 12px;
+  color: var(--mat-sys-error, #b3261e);
+}
+
+/*
+ * Cells are tight: the outline appearance and its subscript are built for a form
+ * column, not for a grid row, and six of them stacked make the table twice as tall
+ * as it needs to be.
+ */
+.dyn-table__grid ::ng-deep .mat-mdc-form-field {
+  width: 100%;
+  font-size: 13px;
+}
+
+.dyn-table__grid ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  font-size: 10.5px;
+}

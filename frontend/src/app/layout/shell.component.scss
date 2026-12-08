@@ -1,0 +1,188 @@
+.shell {
+  height: 100vh;
+}
+
+.shell__drawer {
+  width: 264px;
+  border-right: none;
+  transition: width 160ms ease;
+
+  // Phase 10 — the navy navigation rail.
+  --mat-sidenav-container-background-color: var(--fe-nav-bg);
+  background: linear-gradient(180deg, var(--fe-nav-bg) 0%, var(--fe-nav-bg-end) 100%);
+  color: var(--fe-nav-text);
+  --mat-list-list-item-label-text-color: var(--fe-nav-text);
+  --mat-list-list-item-leading-icon-color: var(--fe-nav-muted);
+  --mat-list-list-item-hover-label-text-color: #ffffff;
+  --mat-list-list-item-hover-leading-icon-color: #ffffff;
+  --mat-list-list-item-focus-label-text-color: #ffffff;
+  --mdc-list-list-item-label-text-color: var(--fe-nav-text);
+  --mdc-list-list-item-leading-icon-color: var(--fe-nav-muted);
+  --mdc-list-list-item-hover-label-text-color: #ffffff;
+  --mdc-list-list-item-hover-leading-icon-color: #ffffff;
+  --mat-divider-color: rgba(255, 255, 255, 0.08);
+
+  &--collapsed {
+    width: 72px;
+  }
+}
+
+.shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+
+.shell__brand-mark {
+  flex: 0 0 auto;
+  display: grid !important;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--fe-brand) 0%, var(--fe-accent) 100%);
+}
+
+.shell__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shell__brand-name {
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shell__brand-tenant {
+  font-size: 12px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shell__nav {
+  padding-block: 8px;
+}
+
+.shell__nav-title {
+  margin: 16px 20px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fe-nav-muted);
+}
+
+.shell__nav-list a.mat-mdc-list-item {
+  margin: 1px 10px;
+  width: auto;
+  border-radius: 10px;
+
+  &:hover {
+    background: var(--fe-nav-hover);
+  }
+}
+
+.shell__nav-list {
+  padding-top: 0;
+}
+
+.shell__nav-empty {
+  padding: 16px;
+  opacity: 0.7;
+}
+
+/* Active route: a lit row with a teal marker. */
+a.shell__nav-item--active {
+  background: var(--fe-nav-active) !important;
+  box-shadow: inset 3px 0 0 0 var(--fe-accent);
+
+  .mat-mdc-list-item-icon,
+  .mdc-list-item__primary-text {
+    color: #ffffff !important;
+  }
+}
+
+.shell__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--fe-border);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(1.4) blur(8px);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.shell__spacer {
+  flex: 1 1 auto;
+}
+
+.shell__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shell__avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--fe-brand) 0%, var(--fe-accent) 100%);
+  color: #ffffff;
+}
+
+.shell__account-name {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell__menu-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  max-width: 260px;
+
+  small {
+    opacity: 0.7;
+  }
+}
+
+.shell__main {
+  flex: 1 1 auto;
+  padding: 28px 32px;
+  overflow: auto;
+  background: var(--fe-page);
+}
+
+@media (max-width: 599px) {
+  .shell__account-name {
+    display: none;
+  }
+
+  .shell__main {
+    padding: 16px;
+  }
+}

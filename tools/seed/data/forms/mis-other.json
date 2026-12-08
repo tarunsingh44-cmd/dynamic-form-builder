@@ -1,0 +1,200 @@
+{
+  "module": "MIS",
+  "code": "MIS_OTHER",
+  "name": "Other",
+  "description": "Industrial hygiene, initiatives taken and construction guideline details.",
+  "instructions": "Anything else management should know this month.",
+  "displayOrder": 130,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "HYGIENE",
+        "title": "Industrial hygiene",
+        "description": null,
+        "displayOrder": 80,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 70,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "industrialHygiene",
+                "label": "Industrial hygiene",
+                "columnSpan": 12,
+                "displayOrder": 60,
+                "helpText": "Monitoring done, results and actions.",
+                "validation": {
+                  "maxLength": 4000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "INITIATIVES",
+        "title": "Initiatives taken",
+        "description": null,
+        "displayOrder": 130,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 120,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "initiatives",
+                "label": "Initiatives",
+                "columnSpan": 12,
+                "displayOrder": 110,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add initiative"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "initiative",
+                    "label": "Initiative",
+                    "columnSpan": 12,
+                    "displayOrder": 90,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "initiativeDescription",
+                    "label": "Description",
+                    "columnSpan": 12,
+                    "displayOrder": 100,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "CONSTRUCTION",
+        "title": "Construction guideline details",
+        "description": null,
+        "displayOrder": 200,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 190,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "constructionGuidelines",
+                "label": "Construction guidelines",
+                "columnSpan": 12,
+                "displayOrder": 180,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add guideline"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "guidelineNumber",
+                    "label": "No. of construction guideline",
+                    "columnSpan": 12,
+                    "displayOrder": 140,
+                    "validation": {
+                      "maxLength": 50
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "guidelineDescription",
+                    "label": "Description of construction guideline",
+                    "columnSpan": 12,
+                    "displayOrder": 150,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "guidelineStatus",
+                    "label": "Status",
+                    "columnSpan": 12,
+                    "displayOrder": 160,
+                    "masterCode": "GUIDELINE_STATUS"
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "approvalDate",
+                    "label": "Date of approval",
+                    "columnSpan": 12,
+                    "displayOrder": 170
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>MySetu.FormEngine.Api</RootNamespace>
+    <AssemblyName>MySetu.FormEngine.Api</AssemblyName>
+    <UserSecretsId>mysetu-formengine-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MySetu.FormEngine.Infrastructure\MySetu.FormEngine.Infrastructure.csproj" />
+    <ProjectReference Include="..\MySetu.FormEngine.Application\MySetu.FormEngine.Application.csproj" />
+    <!-- Phase 12A: SQL Server migrations; Phase 12D: Oracle migrations. Referenced so the
+         assemblies ship with the API and EF Core finds them for Database:Provider. -->
+    <ProjectReference Include="..\MySetu.FormEngine.Migrations.SqlServer\MySetu.FormEngine.Migrations.SqlServer.csproj" />
+    <ProjectReference Include="..\MySetu.FormEngine.Migrations.Oracle\MySetu.FormEngine.Migrations.Oracle.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\" />
+  </ItemGroup>
+
+</Project>

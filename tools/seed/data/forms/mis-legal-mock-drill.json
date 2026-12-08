@@ -1,0 +1,202 @@
+{
+  "module": "MIS",
+  "code": "MIS_LEGAL_MOCK_DRILL",
+  "name": "Legal Correspondence & Mock Drills",
+  "description": "Mock drills conducted this month and legal / statutory correspondence.",
+  "instructions": "Attach the mock drill report and the correspondence to the record.",
+  "displayOrder": 110,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MOCK_DRILL",
+        "title": "A) Mock drill",
+        "description": null,
+        "displayOrder": 150,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 120,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "mockDrills",
+                "label": "Mock drills",
+                "columnSpan": 12,
+                "displayOrder": 110,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 20,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add mock drill"
+                },
+                "columns": [
+                  {
+                    "componentType": "date",
+                    "fieldName": "drillDate",
+                    "label": "Date of mock drill conducted in current month",
+                    "columnSpan": 12,
+                    "displayOrder": 60
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "drillScenario",
+                    "label": "Details of scenario for mock drill",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "previousDrillDate",
+                    "label": "Date of previous mock drill",
+                    "columnSpan": 12,
+                    "displayOrder": 80
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "drillsThisYear",
+                    "label": "Number of mock drills carried out in the year",
+                    "columnSpan": 12,
+                    "displayOrder": 90,
+                    "validation": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "evacuationRemarks",
+                    "label": "Remarks (employee evacuation %)",
+                    "columnSpan": 12,
+                    "displayOrder": 100,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 140,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "drillsThisMonth",
+                "label": "Mock drills this month",
+                "columnSpan": 4,
+                "displayOrder": 130,
+                "isReadOnly": true,
+                "formula": "count(mockDrills.drillsThisYear)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "LEGAL",
+        "title": "B) Legal / statutory correspondence",
+        "description": null,
+        "displayOrder": 210,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 200,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "legalCorrespondence",
+                "label": "Correspondence",
+                "columnSpan": 12,
+                "displayOrder": 190,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add correspondence"
+                },
+                "columns": [
+                  {
+                    "componentType": "date",
+                    "fieldName": "correspondenceDate",
+                    "label": "Date",
+                    "columnSpan": 12,
+                    "displayOrder": 160
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "correspondenceDetails",
+                    "label": "Details of legal / statutory correspondence",
+                    "columnSpan": 12,
+                    "displayOrder": 170,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "validUpto",
+                    "label": "Valid up to",
+                    "columnSpan": 12,
+                    "displayOrder": 180
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

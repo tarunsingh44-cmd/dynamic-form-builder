@@ -1,0 +1,214 @@
+{
+  "module": "MIS",
+  "code": "MIS_SAFETY_OBSERVATION",
+  "name": "Safety Observation",
+  "description": "Recommendations from audits, safety rounds, OHC audits, FMO rounds, walkthroughs and safety studies.",
+  "instructions": "One row per department and source. Totals, cumulative and pending are calculated under the table.",
+  "displayOrder": 40,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "OBSERVATIONS",
+        "title": "Safety observations / audits / studies",
+        "description": "No. of recommendations from systems such as audit, safety round, OHC audit, FMO rounds, walkthrough and safety studies.",
+        "displayOrder": 210,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 120,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "observationLog",
+                "label": "Recommendations by department",
+                "columnSpan": 12,
+                "displayOrder": 110,
+                "isRequired": true,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 50,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add row"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "department",
+                    "label": "Department",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "DEPARTMENT"
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "observationSource",
+                    "label": "Description",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "masterCode": "OBSERVATION_SOURCE"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "recommendations",
+                    "label": "No. of recommendations",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "preCumulative",
+                    "label": "Previous cumulative",
+                    "columnSpan": 12,
+                    "displayOrder": 90,
+                    "helpText": "The cumulative figure from last month’s report (0 in the first month of the year).",
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "complied",
+                    "label": "Complied",
+                    "columnSpan": 12,
+                    "displayOrder": 100,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 160,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalRecommendations",
+                "label": "Recommendations this month",
+                "columnSpan": 4,
+                "displayOrder": 130,
+                "isReadOnly": true,
+                "formula": "sum(observationLog.recommendations)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPreCumulative",
+                "label": "Previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 140,
+                "isReadOnly": true,
+                "formula": "sum(observationLog.preCumulative)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalCumulative",
+                "label": "Cumulative",
+                "columnSpan": 4,
+                "displayOrder": 150,
+                "isReadOnly": true,
+                "formula": "totalRecommendations + totalPreCumulative"
+              }
+            ]
+          },
+          {
+            "displayOrder": 200,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalComplied",
+                "label": "Complied",
+                "columnSpan": 4,
+                "displayOrder": 170,
+                "isReadOnly": true,
+                "formula": "sum(observationLog.complied)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPending",
+                "label": "Pending",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isReadOnly": true,
+                "formula": "totalCumulative - totalComplied"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "compliancePct",
+                "label": "Compliance %",
+                "columnSpan": 4,
+                "displayOrder": 190,
+                "isReadOnly": true,
+                "formula": "round(if(totalCumulative > 0, totalComplied * 100 / totalCumulative, 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

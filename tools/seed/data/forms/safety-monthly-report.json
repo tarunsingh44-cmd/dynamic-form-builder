@@ -1,0 +1,1825 @@
+{
+  "module": "EHS_REPORT",
+  "code": "SAFETY_MONTHLY_REPORT",
+  "name": "Safety Monthly Report",
+  "description": "The legacy Safety Monthly Report, rebuilt as configuration: thirteen tabs, from man power to action tracking.",
+  "instructions": "Work through the tabs left to right. Man Power comes first because every rate in the report — LTIFR, TRIFR, severity — is calculated from its man-hours. A red number on a tab means something on it needs attention.",
+  "displayOrder": 20,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": true,
+    "sections": [
+      {
+        "code": "MANPOWER",
+        "title": "Man Power",
+        "description": "The reporting period, and the people and hours every rate in this report is calculated from.",
+        "displayOrder": 150,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 50,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "staticOptions": [
+                  {
+                    "value": "01",
+                    "label": "January"
+                  },
+                  {
+                    "value": "02",
+                    "label": "February"
+                  },
+                  {
+                    "value": "03",
+                    "label": "March"
+                  },
+                  {
+                    "value": "04",
+                    "label": "April"
+                  },
+                  {
+                    "value": "05",
+                    "label": "May"
+                  },
+                  {
+                    "value": "06",
+                    "label": "June"
+                  },
+                  {
+                    "value": "07",
+                    "label": "July"
+                  },
+                  {
+                    "value": "08",
+                    "label": "August"
+                  },
+                  {
+                    "value": "09",
+                    "label": "September"
+                  },
+                  {
+                    "value": "10",
+                    "label": "October"
+                  },
+                  {
+                    "value": "11",
+                    "label": "November"
+                  },
+                  {
+                    "value": "12",
+                    "label": "December"
+                  }
+                ],
+                "isRequired": true
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": {
+                  "minimum": 2020,
+                  "maximum": 2100
+                },
+                "isRequired": true
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "department",
+                "label": "Plant / Department",
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "masterCode": "DEPARTMENT",
+                "isRequired": true
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "preparedBy",
+                "label": "Prepared by",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": {
+                  "maxLength": 150
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 100,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "manpowerLog",
+                "label": "Head-count and man-hours by category",
+                "columnSpan": 12,
+                "displayOrder": 90,
+                "table": {
+                  "minRows": 3,
+                  "maxRows": 10,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add category"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "employmentCategory",
+                    "label": "Category",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "EMPLOYMENT_TYPE"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "headcount",
+                    "label": "Head-count",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "manHours",
+                    "label": "Man-hours worked",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ],
+                "isRequired": true,
+                "helpText": "One row per category — permanent, contract, trainees. The totals feed every rate in the report."
+              }
+            ]
+          },
+          {
+            "displayOrder": 140,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalHeadcount",
+                "label": "Total head-count",
+                "columnSpan": 3,
+                "displayOrder": 110,
+                "isReadOnly": true,
+                "formula": "sum(manpowerLog.headcount)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalManHours",
+                "label": "Total man-hours this month",
+                "columnSpan": 3,
+                "displayOrder": 120,
+                "isReadOnly": true,
+                "formula": "sum(manpowerLog.manHours)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "safeManHours",
+                "label": "Safe man-hours since the last LTI",
+                "columnSpan": 6,
+                "displayOrder": 130,
+                "validation": {
+                  "minimum": 0
+                },
+                "helpText": "Carried forward from last month's report, plus this month if there was no lost-time injury."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ACCIDENT",
+        "title": "Accident / Incident",
+        "description": "Every count is required — enter 0 where there were none, so a blank is never mistaken for a zero.",
+        "displayOrder": 330,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 200,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "fatalities",
+                "label": "Fatalities",
+                "columnSpan": 3,
+                "displayOrder": 160,
+                "validation": {
+                  "minimum": 0
+                },
+                "isRequired": true
+              },
+              {
+                "componentType": "number",
+                "fieldName": "lostTimeInjuries",
+                "label": "Lost-time injuries",
+                "columnSpan": 3,
+                "displayOrder": 170,
+                "validation": {
+                  "minimum": 0
+                },
+                "isRequired": true
+              },
+              {
+                "componentType": "number",
+                "fieldName": "medicalTreatmentCases",
+                "label": "Medical treatment cases",
+                "columnSpan": 3,
+                "displayOrder": 180,
+                "validation": {
+                  "minimum": 0
+                },
+                "isRequired": true
+              },
+              {
+                "componentType": "number",
+                "fieldName": "firstAidCases",
+                "label": "First-aid cases",
+                "columnSpan": 3,
+                "displayOrder": 190,
+                "validation": {
+                  "minimum": 0
+                },
+                "isRequired": true
+              }
+            ]
+          },
+          {
+            "displayOrder": 250,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nearMisses",
+                "label": "Near misses",
+                "columnSpan": 3,
+                "displayOrder": 210,
+                "validation": {
+                  "minimum": 0
+                },
+                "isRequired": true
+              },
+              {
+                "componentType": "number",
+                "fieldName": "propertyDamageCases",
+                "label": "Property damage",
+                "columnSpan": 3,
+                "displayOrder": 220,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "fireIncidents",
+                "label": "Fire incidents",
+                "columnSpan": 3,
+                "displayOrder": 230,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLost",
+                "label": "Man-days lost",
+                "columnSpan": 3,
+                "displayOrder": 240,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 300,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "ltifr",
+                "label": "LTIFR",
+                "columnSpan": 3,
+                "displayOrder": 260,
+                "isReadOnly": true,
+                "formula": "round(lostTimeInjuries * 1000000 / totalManHours, 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                },
+                "helpText": "Lost-time injuries per million man-hours."
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trifr",
+                "label": "TRIFR",
+                "columnSpan": 3,
+                "displayOrder": 270,
+                "isReadOnly": true,
+                "formula": "round((fatalities + lostTimeInjuries + medicalTreatmentCases) * 1000000 / totalManHours, 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                },
+                "helpText": "Recordable injuries per million man-hours."
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "severityRate",
+                "label": "Severity rate",
+                "columnSpan": 3,
+                "displayOrder": 280,
+                "isReadOnly": true,
+                "formula": "round(daysLost * 1000000 / totalManHours, 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                },
+                "helpText": "Man-days lost per million man-hours."
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalRecordables",
+                "label": "Total recordable injuries",
+                "columnSpan": 3,
+                "displayOrder": 290,
+                "isReadOnly": true,
+                "formula": "fatalities + lostTimeInjuries + medicalTreatmentCases"
+              }
+            ]
+          },
+          {
+            "displayOrder": 320,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "incidentSummary",
+                "label": "Summary of serious incidents",
+                "columnSpan": 12,
+                "displayOrder": 310,
+                "validation": {
+                  "maxLength": 2000
+                },
+                "helpText": "Required when there was a fatality or a lost-time injury. Reference numbers from the incident register help."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "INSPECTION",
+        "title": "Plant Safety Inspection",
+        "description": "Planned inspections of the plant, and how many of their findings have been closed.",
+        "displayOrder": 460,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 400,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "inspectionLog",
+                "label": "Inspections carried out",
+                "columnSpan": 12,
+                "displayOrder": 390,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 40,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add inspection"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "inspectionArea",
+                    "label": "Area",
+                    "columnSpan": 12,
+                    "displayOrder": 340,
+                    "masterCode": "AREA"
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "inspectionDate",
+                    "label": "Date",
+                    "columnSpan": 12,
+                    "displayOrder": 350
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "inspectedBy",
+                    "label": "Inspected by",
+                    "columnSpan": 12,
+                    "displayOrder": 360,
+                    "validation": {
+                      "maxLength": 150
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "findingsRaised",
+                    "label": "Findings",
+                    "columnSpan": 12,
+                    "displayOrder": 370,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "findingsClosed",
+                    "label": "Closed",
+                    "columnSpan": 12,
+                    "displayOrder": 380,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 450,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "inspectionsDone",
+                "label": "Inspections",
+                "columnSpan": 3,
+                "displayOrder": 410,
+                "isReadOnly": true,
+                "formula": "count(inspectionLog.findingsRaised)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "inspectionFindings",
+                "label": "Findings raised",
+                "columnSpan": 3,
+                "displayOrder": 420,
+                "isReadOnly": true,
+                "formula": "sum(inspectionLog.findingsRaised)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "inspectionFindingsClosed",
+                "label": "Findings closed",
+                "columnSpan": 3,
+                "displayOrder": 430,
+                "isReadOnly": true,
+                "formula": "sum(inspectionLog.findingsClosed)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "inspectionClosurePct",
+                "label": "Closure %",
+                "columnSpan": 3,
+                "displayOrder": 440,
+                "isReadOnly": true,
+                "formula": "round(if(inspectionFindings > 0, inspectionFindingsClosed * 100 / inspectionFindings, 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "OBSERVATION",
+        "title": "Safety Observation",
+        "description": "Behaviour-based safety cards raised this month.",
+        "displayOrder": 570,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 510,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "unsafeActs",
+                "label": "Unsafe acts",
+                "columnSpan": 3,
+                "displayOrder": 470,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "unsafeConditions",
+                "label": "Unsafe conditions",
+                "columnSpan": 3,
+                "displayOrder": 480,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "positiveObservations",
+                "label": "Positive observations",
+                "columnSpan": 3,
+                "displayOrder": 490,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "observationsClosed",
+                "label": "Closed this month",
+                "columnSpan": 3,
+                "displayOrder": 500,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 560,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "observationsTotal",
+                "label": "Unsafe observations",
+                "columnSpan": 3,
+                "displayOrder": 520,
+                "isReadOnly": true,
+                "formula": "unsafeActs + unsafeConditions"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "observationsOpen",
+                "label": "Still open",
+                "columnSpan": 3,
+                "displayOrder": 530,
+                "isReadOnly": true,
+                "formula": "unsafeActs + unsafeConditions - observationsClosed"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "observationClosurePct",
+                "label": "Closure %",
+                "columnSpan": 3,
+                "displayOrder": 540,
+                "isReadOnly": true,
+                "formula": "round(if(unsafeActs + unsafeConditions > 0, observationsClosed * 100 / (unsafeActs + unsafeConditions), 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "topHazardTheme",
+                "label": "Most common hazard",
+                "columnSpan": 3,
+                "displayOrder": 550,
+                "masterCode": "HAZARD_CATEGORY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PHA",
+        "title": "PHA",
+        "description": "Process hazard analysis studies — HAZOP, HIRA, What-If — and their recommendations.",
+        "displayOrder": 680,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 640,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "phaStudies",
+                "label": "Studies",
+                "columnSpan": 12,
+                "displayOrder": 630,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 20,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add study"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "studyType",
+                    "label": "Study",
+                    "columnSpan": 12,
+                    "displayOrder": 580,
+                    "staticOptions": [
+                      {
+                        "value": "HAZOP",
+                        "label": "HAZOP"
+                      },
+                      {
+                        "value": "HIRA",
+                        "label": "HIRA"
+                      },
+                      {
+                        "value": "WHAT_IF",
+                        "label": "What-If"
+                      },
+                      {
+                        "value": "JSA",
+                        "label": "JSA"
+                      },
+                      {
+                        "value": "LOPA",
+                        "label": "LOPA"
+                      }
+                    ]
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "studyUnit",
+                    "label": "Unit / system",
+                    "columnSpan": 12,
+                    "displayOrder": 590,
+                    "validation": {
+                      "maxLength": 150
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "studyRecommendations",
+                    "label": "Recommendations",
+                    "columnSpan": 12,
+                    "displayOrder": 600,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "studyRecommendationsClosed",
+                    "label": "Closed",
+                    "columnSpan": 12,
+                    "displayOrder": 610,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "studyStatus",
+                    "label": "Status",
+                    "columnSpan": 12,
+                    "displayOrder": 620,
+                    "staticOptions": [
+                      {
+                        "value": "PLANNED",
+                        "label": "Planned"
+                      },
+                      {
+                        "value": "IN_PROGRESS",
+                        "label": "In progress"
+                      },
+                      {
+                        "value": "COMPLETED",
+                        "label": "Completed"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 670,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "phaRecommendations",
+                "label": "Recommendations",
+                "columnSpan": 3,
+                "displayOrder": 650,
+                "isReadOnly": true,
+                "formula": "sum(phaStudies.studyRecommendations)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "phaOpenRecommendations",
+                "label": "Still open",
+                "columnSpan": 3,
+                "displayOrder": 660,
+                "isReadOnly": true,
+                "formula": "sum(phaStudies.studyRecommendations) - sum(phaStudies.studyRecommendationsClosed)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "COMMITTEE",
+        "title": "Safety Committee Meetings",
+        "description": "The statutory safety committee: when it met, who attended, what it decided.",
+        "displayOrder": 800,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 700,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "committeeMet",
+                "label": "The safety committee met this month",
+                "columnSpan": 6,
+                "displayOrder": 690
+              }
+            ]
+          },
+          {
+            "displayOrder": 770,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "committeeMeetings",
+                "label": "Meetings",
+                "columnSpan": 12,
+                "displayOrder": 760,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 10,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add meeting"
+                },
+                "columns": [
+                  {
+                    "componentType": "date",
+                    "fieldName": "meetingDate",
+                    "label": "Date",
+                    "columnSpan": 12,
+                    "displayOrder": 710
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "chairedBy",
+                    "label": "Chaired by",
+                    "columnSpan": 12,
+                    "displayOrder": 720,
+                    "validation": {
+                      "maxLength": 150
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "attendees",
+                    "label": "Attendees",
+                    "columnSpan": 12,
+                    "displayOrder": 730,
+                    "validation": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "pointsDiscussed",
+                    "label": "Points discussed",
+                    "columnSpan": 12,
+                    "displayOrder": 740,
+                    "validation": {
+                      "minimum": 0
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "actionPointsRaised",
+                    "label": "Action points",
+                    "columnSpan": 12,
+                    "displayOrder": 750,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 790,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "noMeetingReason",
+                "label": "Why the committee did not meet",
+                "columnSpan": 12,
+                "displayOrder": 780,
+                "validation": {
+                  "maxLength": 1000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PERMIT",
+        "title": "Work Permit",
+        "description": "Permits to work issued, closed and breached, by type.",
+        "displayOrder": 910,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 860,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "permitStats",
+                "label": "Permits by type",
+                "columnSpan": 12,
+                "displayOrder": 850,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 15,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add permit type"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "permitType",
+                    "label": "Permit type",
+                    "columnSpan": 12,
+                    "displayOrder": 810,
+                    "masterCode": "WORK_PERMIT_TYPE"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "permitsIssued",
+                    "label": "Issued",
+                    "columnSpan": 12,
+                    "displayOrder": 820,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "permitsClosed",
+                    "label": "Closed",
+                    "columnSpan": 12,
+                    "displayOrder": 830,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "permitViolations",
+                    "label": "Violations",
+                    "columnSpan": 12,
+                    "displayOrder": 840,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 900,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalPermitsIssued",
+                "label": "Permits issued",
+                "columnSpan": 3,
+                "displayOrder": 870,
+                "isReadOnly": true,
+                "formula": "sum(permitStats.permitsIssued)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPermitViolations",
+                "label": "Violations",
+                "columnSpan": 3,
+                "displayOrder": 880,
+                "isReadOnly": true,
+                "formula": "sum(permitStats.permitViolations)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "permitCompliancePct",
+                "label": "Compliance %",
+                "columnSpan": 3,
+                "displayOrder": 890,
+                "isReadOnly": true,
+                "formula": "round(if(totalPermitsIssued > 0, (totalPermitsIssued - totalPermitViolations) * 100 / totalPermitsIssued, 100), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "HEALTH",
+        "title": "Health & OHC",
+        "description": "Occupational health centre activity and medical surveillance.",
+        "displayOrder": 1020,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 960,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "preEmploymentExams",
+                "label": "Pre-employment medicals",
+                "columnSpan": 3,
+                "displayOrder": 920,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "periodicExams",
+                "label": "Periodic medicals",
+                "columnSpan": 3,
+                "displayOrder": 930,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "ohcVisits",
+                "label": "OHC visits",
+                "columnSpan": 3,
+                "displayOrder": 940,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "occupationalIllness",
+                "label": "Occupational illness cases",
+                "columnSpan": 3,
+                "displayOrder": 950,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 990,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "firstAidBoxesChecked",
+                "label": "First-aid boxes checked",
+                "columnSpan": 3,
+                "displayOrder": 970,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "ambulanceChecked",
+                "label": "Ambulance and emergency kit checked",
+                "columnSpan": 9,
+                "displayOrder": 980
+              }
+            ]
+          },
+          {
+            "displayOrder": 1010,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "healthRemarks",
+                "label": "Health remarks",
+                "columnSpan": 12,
+                "displayOrder": 1000,
+                "validation": {
+                  "maxLength": 2000
+                },
+                "helpText": "Required when an occupational illness was recorded."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TRAINING",
+        "title": "Safety Training",
+        "description": "Safety training delivered this month.",
+        "displayOrder": 1140,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 1080,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "trainingSessions",
+                "label": "Sessions",
+                "columnSpan": 12,
+                "displayOrder": 1070,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 40,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add session"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "trainingTopic",
+                    "label": "Training",
+                    "columnSpan": 12,
+                    "displayOrder": 1030,
+                    "masterCode": "TRAINING_TYPE"
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "sessionDate",
+                    "label": "Date",
+                    "columnSpan": 12,
+                    "displayOrder": 1040
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "participants",
+                    "label": "Participants",
+                    "columnSpan": 12,
+                    "displayOrder": 1050,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "sessionHours",
+                    "label": "Hours",
+                    "columnSpan": 12,
+                    "displayOrder": 1060,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 1
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 1130,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "trainingSessionCount",
+                "label": "Sessions",
+                "columnSpan": 3,
+                "displayOrder": 1090,
+                "isReadOnly": true,
+                "formula": "count(trainingSessions.participants)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "trainingParticipants",
+                "label": "Participants",
+                "columnSpan": 3,
+                "displayOrder": 1100,
+                "isReadOnly": true,
+                "formula": "sum(trainingSessions.participants)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingHours",
+                "label": "Training hours",
+                "columnSpan": 3,
+                "displayOrder": 1110,
+                "isReadOnly": true,
+                "formula": "sum(trainingSessions.sessionHours)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingManHours",
+                "label": "Training man-hours",
+                "columnSpan": 3,
+                "displayOrder": 1120,
+                "isReadOnly": true,
+                "formula": "round(sum(trainingSessions.participants) * avg(trainingSessions.sessionHours), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                },
+                "helpText": "Participants multiplied by the average session length."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "CAPEX",
+        "title": "Capex",
+        "description": "Safety capital expenditure against budget.",
+        "displayOrder": 1250,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 1200,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "capexItems",
+                "label": "Safety capex",
+                "columnSpan": 12,
+                "displayOrder": 1190,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add project"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "capexProject",
+                    "label": "Project",
+                    "columnSpan": 12,
+                    "displayOrder": 1150,
+                    "validation": {
+                      "maxLength": 200
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "capexBudget",
+                    "label": "Budget",
+                    "columnSpan": 12,
+                    "displayOrder": 1160,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 2
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "capexSpent",
+                    "label": "Spent to date",
+                    "columnSpan": 12,
+                    "displayOrder": 1170,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 2
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "capexStatus",
+                    "label": "Status",
+                    "columnSpan": 12,
+                    "displayOrder": 1180,
+                    "staticOptions": [
+                      {
+                        "value": "PLANNED",
+                        "label": "Planned"
+                      },
+                      {
+                        "value": "IN_PROGRESS",
+                        "label": "In progress"
+                      },
+                      {
+                        "value": "COMPLETED",
+                        "label": "Completed"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 1240,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "capexBudgetTotal",
+                "label": "Total budget",
+                "columnSpan": 3,
+                "displayOrder": 1210,
+                "isReadOnly": true,
+                "formula": "sum(capexItems.capexBudget)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "capexSpentTotal",
+                "label": "Total spent",
+                "columnSpan": 3,
+                "displayOrder": 1220,
+                "isReadOnly": true,
+                "formula": "sum(capexItems.capexSpent)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "capexUtilisationPct",
+                "label": "Utilisation %",
+                "columnSpan": 3,
+                "displayOrder": 1230,
+                "isReadOnly": true,
+                "formula": "round(if(capexBudgetTotal > 0, capexSpentTotal * 100 / capexBudgetTotal, 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "LEGAL",
+        "title": "Legal / Mock Drills",
+        "description": "Statutory compliance, and the emergency drills held this month.",
+        "displayOrder": 1420,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 1300,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "licencesDue",
+                "label": "Licences due for renewal",
+                "columnSpan": 3,
+                "displayOrder": 1260,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "licencesRenewed",
+                "label": "Renewed",
+                "columnSpan": 3,
+                "displayOrder": 1270,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "legalCompliancePct",
+                "label": "Compliance %",
+                "columnSpan": 3,
+                "displayOrder": 1280,
+                "isReadOnly": true,
+                "formula": "round(if(licencesDue > 0, licencesRenewed * 100 / licencesDue, 100), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "legalNotices",
+                "label": "Notices from authorities",
+                "columnSpan": 3,
+                "displayOrder": 1290,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 1320,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "legalNoticeDetails",
+                "label": "Details of notices received",
+                "columnSpan": 12,
+                "displayOrder": 1310,
+                "validation": {
+                  "maxLength": 2000
+                },
+                "isHidden": true,
+                "helpText": "Shown and required when a notice was received."
+              }
+            ]
+          },
+          {
+            "displayOrder": 1380,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "mockDrills",
+                "label": "Mock drills",
+                "columnSpan": 12,
+                "displayOrder": 1370,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 12,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add drill"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "drillScenario",
+                    "label": "Scenario",
+                    "columnSpan": 12,
+                    "displayOrder": 1330,
+                    "staticOptions": [
+                      {
+                        "value": "FIRE",
+                        "label": "Fire"
+                      },
+                      {
+                        "value": "CHEMICAL_SPILL",
+                        "label": "Chemical spill"
+                      },
+                      {
+                        "value": "GAS_LEAK",
+                        "label": "Gas leak"
+                      },
+                      {
+                        "value": "EVACUATION",
+                        "label": "Evacuation"
+                      },
+                      {
+                        "value": "MEDICAL",
+                        "label": "Medical emergency"
+                      }
+                    ]
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "drillDate",
+                    "label": "Date",
+                    "columnSpan": 12,
+                    "displayOrder": 1340
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "responseMinutes",
+                    "label": "Response time (min)",
+                    "columnSpan": 12,
+                    "displayOrder": 1350,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 1
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "drillObservations",
+                    "label": "Observations",
+                    "columnSpan": 12,
+                    "displayOrder": 1360,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 1410,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "drillsHeld",
+                "label": "Drills held",
+                "columnSpan": 3,
+                "displayOrder": 1390,
+                "isReadOnly": true,
+                "formula": "count(mockDrills.responseMinutes)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "averageResponseMinutes",
+                "label": "Average response (min)",
+                "columnSpan": 3,
+                "displayOrder": 1400,
+                "isReadOnly": true,
+                "formula": "round(avg(mockDrills.responseMinutes), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ACTIONS",
+        "title": "Centralized Action Tracking",
+        "description": "Every open action from incidents, inspections, audits, PHA and the committee, in one list.",
+        "displayOrder": 1540,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 1490,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "actionItems",
+                "label": "Actions",
+                "columnSpan": 12,
+                "displayOrder": 1480,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 100,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add action"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "actionDescription",
+                    "label": "Action",
+                    "columnSpan": 12,
+                    "displayOrder": 1430,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "actionSource",
+                    "label": "Raised from",
+                    "columnSpan": 12,
+                    "displayOrder": 1440,
+                    "staticOptions": [
+                      {
+                        "value": "INCIDENT",
+                        "label": "Incident"
+                      },
+                      {
+                        "value": "INSPECTION",
+                        "label": "Inspection"
+                      },
+                      {
+                        "value": "AUDIT",
+                        "label": "Audit"
+                      },
+                      {
+                        "value": "OBSERVATION",
+                        "label": "Observation"
+                      },
+                      {
+                        "value": "PHA",
+                        "label": "PHA"
+                      },
+                      {
+                        "value": "COMMITTEE",
+                        "label": "Safety committee"
+                      }
+                    ]
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "actionOwner",
+                    "label": "Owner",
+                    "columnSpan": 12,
+                    "displayOrder": 1450,
+                    "validation": {
+                      "maxLength": 150
+                    }
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "actionTargetDate",
+                    "label": "Target date",
+                    "columnSpan": 12,
+                    "displayOrder": 1460
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "actionStatus",
+                    "label": "Status",
+                    "columnSpan": 12,
+                    "displayOrder": 1470,
+                    "masterCode": "ACTION_STATUS"
+                  },
+                  {
+                    "componentType": "checkbox",
+                    "fieldName": "actionIsOpen",
+                    "label": "Still open",
+                    "columnSpan": 12,
+                    "displayOrder": 1620
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 1530,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "actionsClosedThisMonth",
+                "label": "Closed this month",
+                "columnSpan": 3,
+                "displayOrder": 1500,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "actionsOverdue",
+                "label": "Past their target date",
+                "columnSpan": 3,
+                "displayOrder": 1510,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "actionsListed",
+                "label": "Actions still open",
+                "columnSpan": 3,
+                "displayOrder": 1520,
+                "isReadOnly": true,
+                "formula": "sum(actionItems.actionIsOpen)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "OTHER",
+        "title": "Other",
+        "description": "Anything the report does not ask for that management should know.",
+        "displayOrder": 1610,
+        "isCollapsible": false,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 1560,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "monthHighlights",
+                "label": "Highlights of the month",
+                "columnSpan": 12,
+                "displayOrder": 1550,
+                "validation": {
+                  "maxLength": 2000
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 1580,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "supportNeeded",
+                "label": "Concerns and support needed",
+                "columnSpan": 12,
+                "displayOrder": 1570,
+                "validation": {
+                  "maxLength": 2000
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 1600,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "otherRemarks",
+                "label": "Other remarks",
+                "columnSpan": 12,
+                "displayOrder": 1590,
+                "validation": {
+                  "maxLength": 2000
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "SERIOUS_INCIDENT_SUMMARY",
+        "name": "A fatality or lost-time injury needs a summary",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "any": [
+            {
+              "condition": {
+                "field": "fatalities",
+                "operator": "greaterThan",
+                "value": "0"
+              }
+            },
+            {
+              "condition": {
+                "field": "lostTimeInjuries",
+                "operator": "greaterThan",
+                "value": "0"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "incidentSummary",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "COMMITTEE_MET",
+        "name": "When the committee met, record the meetings",
+        "priority": 20,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "committeeMet",
+            "operator": "equals",
+            "value": "true"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "committeeMeetings",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "committeeMeetings",
+            "action": "require"
+          },
+          {
+            "kind": "field",
+            "target": "noMeetingReason",
+            "action": "hide"
+          }
+        ]
+      },
+      {
+        "code": "COMMITTEE_DID_NOT_MEET",
+        "name": "When it did not meet, say why",
+        "description": "Rules do not apply an opposite when their condition is false, so the other branch is its own rule.",
+        "priority": 30,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "committeeMet",
+            "operator": "notEquals",
+            "value": "true"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "committeeMeetings",
+            "action": "hide"
+          },
+          {
+            "kind": "field",
+            "target": "noMeetingReason",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "noMeetingReason",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "ILLNESS_REMARKS",
+        "name": "An occupational illness needs remarks",
+        "priority": 40,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "occupationalIllness",
+            "operator": "greaterThan",
+            "value": "0"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "healthRemarks",
+            "action": "require"
+          }
+        ]
+      },
+      {
+        "code": "LEGAL_NOTICE_DETAILS",
+        "name": "A notice from an authority needs details",
+        "priority": 50,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "legalNotices",
+            "operator": "greaterThan",
+            "value": "0"
+          }
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "legalNoticeDetails",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "legalNoticeDetails",
+            "action": "require"
+          }
+        ]
+      }
+    ]
+  }
+}

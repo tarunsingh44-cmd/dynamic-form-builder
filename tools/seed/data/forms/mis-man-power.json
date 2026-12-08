@@ -1,0 +1,485 @@
+{
+  "module": "MIS",
+  "code": "MIS_MAN_POWER",
+  "name": "Man Power",
+  "description": "Manpower, man-hours worked, man-days lost and the cumulative safety rates.",
+  "instructions": "Fill this tab first: every rate in the monthly report is worked out from its man-hours. Cumulative = previous cumulative + this month. Rates are per 1,000,000 man-hours worked.",
+  "displayOrder": 10,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MANPOWER",
+        "title": "Manpower",
+        "description": "Head-count on the last day of the month.",
+        "displayOrder": 130,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 90,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "manpowerDirect",
+                "label": "Direct",
+                "columnSpan": 4,
+                "displayOrder": 60,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manpowerIndirect",
+                "label": "Indirect",
+                "columnSpan": 4,
+                "displayOrder": 70,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manpowerTotal",
+                "label": "Total manpower",
+                "columnSpan": 4,
+                "displayOrder": 80,
+                "isReadOnly": true,
+                "formula": "manpowerDirect + manpowerIndirect"
+              }
+            ]
+          },
+          {
+            "displayOrder": 120,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "approvedManpowerLicence",
+                "label": "Approved manpower as per factory licence",
+                "columnSpan": 6,
+                "displayOrder": 100,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "safetyPersonnel",
+                "label": "Safety personnel",
+                "columnSpan": 6,
+                "displayOrder": 110,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MANHOURS",
+        "title": "Man-hours worked",
+        "description": "For the month, previous cumulative and cumulative.",
+        "displayOrder": 260,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 170,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "manHoursDirect",
+                "label": "Direct – for the month",
+                "columnSpan": 4,
+                "displayOrder": 140,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manHoursDirectPrev",
+                "label": "Direct – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 150,
+                "helpText": "The cumulative figure from last month’s report (0 in the first month of the year).",
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manHoursDirectCum",
+                "label": "Direct – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 160,
+                "isReadOnly": true,
+                "formula": "manHoursDirect + manHoursDirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 210,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "manHoursIndirect",
+                "label": "Indirect – for the month",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manHoursIndirectPrev",
+                "label": "Indirect – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 190,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manHoursIndirectCum",
+                "label": "Indirect – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 200,
+                "isReadOnly": true,
+                "formula": "manHoursIndirect + manHoursIndirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 250,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "manHoursTotal",
+                "label": "Total – for the month",
+                "columnSpan": 4,
+                "displayOrder": 220,
+                "isReadOnly": true,
+                "formula": "manHoursDirect + manHoursIndirect"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manHoursTotalPrev",
+                "label": "Total – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 230,
+                "isReadOnly": true,
+                "formula": "manHoursDirectPrev + manHoursIndirectPrev"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "manHoursTotalCum",
+                "label": "Total – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 240,
+                "isReadOnly": true,
+                "formula": "manHoursDirectCum + manHoursIndirectCum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MANDAYS",
+        "title": "Man-days lost (lost time)",
+        "description": "Enter 0 where no days were lost.",
+        "displayOrder": 390,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 300,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "daysLostDirect",
+                "label": "Direct employees – for the month",
+                "columnSpan": 4,
+                "displayOrder": 270,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLostDirectPrev",
+                "label": "Direct employees – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 280,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLostDirectCum",
+                "label": "Direct employees – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 290,
+                "isReadOnly": true,
+                "formula": "daysLostDirect + daysLostDirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 340,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "daysLostIndirect",
+                "label": "Indirect employees – for the month",
+                "columnSpan": 4,
+                "displayOrder": 310,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLostIndirectPrev",
+                "label": "Indirect employees – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 320,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLostIndirectCum",
+                "label": "Indirect employees – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 330,
+                "isReadOnly": true,
+                "formula": "daysLostIndirect + daysLostIndirectPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 380,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "daysLostTotal",
+                "label": "Total – for the month",
+                "columnSpan": 4,
+                "displayOrder": 350,
+                "isReadOnly": true,
+                "formula": "daysLostDirect + daysLostIndirect"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLostTotalPrev",
+                "label": "Total – previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 360,
+                "isReadOnly": true,
+                "formula": "daysLostDirectPrev + daysLostIndirectPrev"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "daysLostTotalCum",
+                "label": "Total – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 370,
+                "isReadOnly": true,
+                "formula": "daysLostDirectCum + daysLostIndirectCum"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "RATES",
+        "title": "Cumulative calculations",
+        "description": "Enter the cumulative counts from this month’s Accident / Incident and Safety Training reports; the rates are calculated from the cumulative man-hours above.",
+        "displayOrder": 530,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 430,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "accidentsCum",
+                "label": "Reportable accidents – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 400,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "incidentsCum",
+                "label": "Incidents – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 410,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nearMissesCum",
+                "label": "Near misses – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 420,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 450,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingHoursCum",
+                "label": "Training hours – cumulative",
+                "columnSpan": 4,
+                "displayOrder": 440,
+                "validation": {
+                  "minimum": 0,
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 490,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "severityRate",
+                "label": "Severity rate (SR)",
+                "columnSpan": 4,
+                "displayOrder": 460,
+                "isReadOnly": true,
+                "helpText": "Man-days lost × 1,000,000 ÷ man-hours worked.",
+                "formula": "round(if(manHoursTotalCum > 0, daysLostTotalCum * 1000000 / manHoursTotalCum, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "accidentFrequencyRate",
+                "label": "Accident frequency rate (AFR)",
+                "columnSpan": 4,
+                "displayOrder": 470,
+                "isReadOnly": true,
+                "formula": "round(if(manHoursTotalCum > 0, accidentsCum * 1000000 / manHoursTotalCum, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "incidentFrequencyRate",
+                "label": "Incident frequency rate (IFR)",
+                "columnSpan": 4,
+                "displayOrder": 480,
+                "isReadOnly": true,
+                "formula": "round(if(manHoursTotalCum > 0, incidentsCum * 1000000 / manHoursTotalCum, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 520,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "nearMissFrequencyRate",
+                "label": "Near miss frequency rate (NMFR)",
+                "columnSpan": 4,
+                "displayOrder": 500,
+                "isReadOnly": true,
+                "formula": "round(if(manHoursTotalCum > 0, nearMissesCum * 1000000 / manHoursTotalCum, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingIndex",
+                "label": "Training index",
+                "columnSpan": 4,
+                "displayOrder": 510,
+                "isReadOnly": true,
+                "helpText": "Training hours × 100 ÷ man-hours worked.",
+                "formula": "round(if(manHoursTotalCum > 0, trainingHoursCum * 100 / manHoursTotalCum, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

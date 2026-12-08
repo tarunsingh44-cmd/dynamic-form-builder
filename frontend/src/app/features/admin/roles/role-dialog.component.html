@@ -1,0 +1,97 @@
+<h2 mat-dialog-title>
+  @if (data.mode === 'create') {
+    New role
+  } @else if (readOnly) {
+    {{ data.role?.name }}
+  } @else {
+    Edit {{ data.role?.name }}
+  }
+</h2>
+
+@if (busy()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="ua-form" (ngSubmit)="save()" id="role-form">
+    @if (locked) {
+      <p class="ro-locked">
+        <mat-icon>lock</mat-icon>
+        <span>
+          Administrator always holds every permission and cannot be changed. It is the
+          one role nobody can accidentally lock everybody out of.
+        </span>
+      </p>
+    }
+
+    @if (formError(); as message) {
+      <p class="ua-banner" role="alert">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ message }}</span>
+      </p>
+    }
+
+    <mat-form-field appearance="outline" class="ua-full">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" data-field="roleName" />
+      @if (builtIn && !locked) {
+        <mat-hint>A built-in role keeps its name. What it may do can still be changed.</mat-hint>
+      } @else if (!builtIn) {
+        <mat-hint>What people call the job — "Fleet Manager", "Plant Head", "HOD Maintenance".</mat-hint>
+      }
+      <mat-error>{{ error('name') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="ua-full">
+      <mat-label>Description</mat-label>
+      <textarea matInput rows="2" formControlName="description" data-field="roleDescription"></textarea>
+      <mat-error>{{ error('description') }}</mat-error>
+    </mat-form-field>
+
+    <p class="ro-count">
+      {{ selected().size }} of {{ data.catalog.length }} permissions
+      @if (!readOnly) {
+        · a greyed-out permission is one you do not hold yourself, so you cannot give it out
+      }
+    </p>
+
+    @for (group of groups(); track group.name) {
+      <section class="ro-group">
+        <h3 class="ro-group-title">{{ group.name }}</h3>
+
+        @for (permission of group.items; track permission.code) {
+          <div class="ro-permission" [class.ro-permission--off]="!isChangeable(permission.code)">
+            <mat-checkbox
+              [checked]="isChecked(permission.code)"
+              [disabled]="!isChangeable(permission.code)"
+              (change)="toggle(permission.code, $event.checked)"
+              [attr.data-permission]="permission.code"
+            >
+              <span class="ro-label">{{ permission.label }}</span>
+              <code class="ro-code">{{ permission.code }}</code>
+            </mat-checkbox>
+            <p class="ro-description">{{ permission.description }}</p>
+          </div>
+        }
+      </section>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close [disabled]="busy()">
+    {{ readOnly ? 'Close' : 'Cancel' }}
+  </button>
+  @if (!readOnly) {
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      form="role-form"
+      [disabled]="busy()"
+      data-action="save-role"
+    >
+      Save
+    </button>
+  }
+</mat-dialog-actions>

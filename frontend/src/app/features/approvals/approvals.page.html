@@ -1,0 +1,159 @@
+<header class="apr__head">
+  <div>
+    <h1 class="fe-page-title">Pending approvals</h1>
+    <p class="fe-page-subtitle">
+      Everything waiting on you, across every module. Soonest deadline first.
+    </p>
+  </div>
+
+  @if (canOverride) {
+    <mat-button-toggle-group
+      [value]="scope()"
+      (change)="scope.set($event.value); applyFilters()"
+      aria-label="Which approvals"
+      data-field="inbox-scope"
+    >
+      <mat-button-toggle value="mine" data-scope="mine">Mine</mat-button-toggle>
+      <mat-button-toggle value="all" data-scope="all">
+        <mat-icon>admin_panel_settings</mat-icon>
+        All pending
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  }
+</header>
+
+@if (scope() === 'all') {
+  <p class="apr__override-note" data-state="override-view">
+    <mat-icon>info</mat-icon>
+    Every pending step in the system. Steps marked <strong>override</strong> are not on your desk;
+    deciding one is recorded as an override. Your own submissions are never listed.
+  </p>
+}
+
+<mat-card appearance="outlined" class="apr__filters">
+  <div class="apr__filters-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="apr__search">
+      <mat-label>Search</mat-label>
+      <input
+        matInput
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        (keyup.enter)="applyFilters()"
+        placeholder="Reference or title"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-checkbox
+      [ngModel]="overdueOnly()"
+      (ngModelChange)="overdueOnly.set($event); applyFilters()"
+      data-field="overdue-only"
+    >
+      Overdue only
+    </mat-checkbox>
+
+    <button mat-flat-button color="primary" type="button" (click)="applyFilters()">
+      <mat-icon>filter_alt</mat-icon>
+      Apply
+    </button>
+  </div>
+</mat-card>
+
+@if (loading()) {
+  <div class="apr__loading"><mat-spinner diameter="32" /></div>
+} @else if (rows().length === 0) {
+  <div class="apr__empty" data-state="inbox-empty">
+    <mat-icon>task_alt</mat-icon>
+    <p>Nothing is waiting on you. Anything sent for your approval will appear here.</p>
+  </div>
+} @else {
+  <mat-card appearance="outlined" class="apr__table-card">
+    <table mat-table [dataSource]="rows()" class="apr__table">
+      <ng-container matColumnDef="reference">
+        <th mat-header-cell *matHeaderCellDef>Reference</th>
+        <td mat-cell *matCellDef="let row">
+          <code class="apr__ref">{{ row.referenceNumber }}</code>
+          @if (row.round > 1) {
+            <span class="apr__round" matTooltip="This came back for correction and was resent.">
+              round {{ row.round }}
+            </span>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="form">
+        <th mat-header-cell *matHeaderCellDef>Form</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="apr__form">{{ row.formName }}</span>
+          <span class="apr__module">{{ row.moduleName }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="step">
+        <th mat-header-cell *matHeaderCellDef>Step</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.sequence }}. {{ row.stepName }}
+          @if (row.isYours === false) {
+            <span class="apr__override" matTooltip="Not on your desk — deciding it is an override." data-override>
+              override
+            </span>
+          }
+          @if (row.isUnassigned) {
+            <mat-icon
+              class="apr__warn-icon"
+              matTooltip="Nobody could be worked out for this step, so it is open to anyone who may approve."
+            >person_off</mat-icon>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="who">
+        <th mat-header-cell *matHeaderCellDef>Filed by</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="apr__form">{{ row.submittedByName }}</span>
+          <span class="apr__module">{{ submitted(row) }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="due">
+        <th mat-header-cell *matHeaderCellDef>Due</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="apr__chip" [attr.data-tone]="row.isOverdue ? 'danger' : 'neutral'">
+            <mat-icon>{{ row.isOverdue ? 'error_outline' : 'event' }}</mat-icon>
+            {{ due(row) }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef aria-label="Actions"></th>
+        <td mat-cell *matCellDef="let row">
+          <a
+            mat-stroked-button
+            [routerLink]="['/submissions', row.submissionId]"
+            (click)="$event.stopPropagation()"
+          >
+            Review
+          </a>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: columns"
+        class="apr__row"
+        [class.apr__row--late]="row.isOverdue"
+        (click)="open(row)"
+      ></tr>
+    </table>
+
+    <mat-paginator
+      [length]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="page() - 1"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPage($event)"
+    />
+  </mat-card>
+}

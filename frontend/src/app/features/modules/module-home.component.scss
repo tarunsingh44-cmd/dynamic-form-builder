@@ -1,0 +1,58 @@
+.module__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.module__icon {
+  flex: 0 0 auto;
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--mat-sys-primary);
+}
+
+.module__grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  align-items: start;
+}
+
+.module__card {
+  height: 100%;
+}
+
+.module__desc {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.module__loading {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.module__empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    max-width: 48ch;
+    opacity: 0.75;
+  }
+}

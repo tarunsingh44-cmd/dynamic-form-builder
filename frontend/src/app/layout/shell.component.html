@@ -1,0 +1,106 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    #sidenav
+    class="shell__drawer"
+    [class.shell__drawer--collapsed]="collapsed() && !isHandset()"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()"
+  >
+    <div class="shell__brand">
+      <mat-icon class="shell__brand-mark">hub</mat-icon>
+      @if (!collapsed() || isHandset()) {
+        <div class="shell__brand-text">
+          <span class="shell__brand-name">{{ appName() }}</span>
+          @if (tenantName()) {
+            <span class="shell__brand-tenant">{{ tenantName() }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <mat-divider />
+
+    <nav class="shell__nav">
+      @for (section of sections(); track section.title) {
+        @if (!collapsed() || isHandset()) {
+          <h3 class="shell__nav-title">{{ section.title }}</h3>
+        }
+
+        <mat-nav-list class="shell__nav-list">
+          @for (item of section.items; track item.route) {
+            <a
+              mat-list-item
+              [routerLink]="item.route"
+              routerLinkActive="shell__nav-item--active"
+              [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+              [matTooltip]="collapsed() && !isHandset() ? item.label : ''"
+              matTooltipPosition="right"
+              (click)="closeIfHandset()"
+            >
+              <mat-icon
+                matListItemIcon
+                [matBadge]="badgeFor(item.route)"
+                [matBadgeHidden]="badgeFor(item.route) === null"
+                matBadgeSize="small"
+                matBadgeColor="warn"
+              >{{ item.icon }}</mat-icon>
+              @if (!collapsed() || isHandset()) {
+                <span matListItemTitle>{{ item.label }}</span>
+              }
+            </a>
+          }
+        </mat-nav-list>
+      } @empty {
+        <p class="shell__nav-empty">No sections available for your account.</p>
+      }
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="shell__content">
+    <mat-toolbar class="shell__toolbar">
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Toggle navigation"
+        (click)="toggleSidenav()"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="shell__spacer"></span>
+
+      <button
+        mat-button
+        type="button"
+        class="shell__account"
+        [matMenuTriggerFor]="accountMenu"
+        aria-label="Account menu"
+      >
+        <span class="shell__avatar">{{ initials() }}</span>
+        <span class="shell__account-name">{{ auth.user()?.fullName }}</span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+
+      <mat-menu #accountMenu="matMenu">
+        <div class="shell__menu-header">
+          <strong>{{ auth.user()?.fullName }}</strong>
+          <small>{{ auth.user()?.email }}</small>
+          <small>{{ auth.user()?.roles?.join(', ') }}</small>
+        </div>
+        <mat-divider />
+        <a mat-menu-item routerLink="/change-password">
+          <mat-icon>password</mat-icon>
+          <span>Change password</span>
+        </a>
+        <button mat-menu-item type="button" (click)="signOut()">
+          <mat-icon>logout</mat-icon>
+          <span>Sign out</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <main class="shell__main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

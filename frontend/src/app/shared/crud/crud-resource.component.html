@@ -1,0 +1,189 @@
+<section class="crud">
+  @if (config.backLink) {
+    <a class="crud__back" [routerLink]="config.backLink.commands">
+      <mat-icon>arrow_back</mat-icon>
+      <span>{{ config.backLink.label }}</span>
+    </a>
+  }
+
+  <header class="crud__head">
+    <div class="crud__heading">
+      <h1 class="fe-page-title">{{ config.title }}</h1>
+      @if (config.subtitle) {
+        <p class="fe-page-subtitle">{{ config.subtitle }}</p>
+      }
+    </div>
+
+    @if (canWrite) {
+      <button mat-flat-button color="primary" type="button" (click)="create()">
+        <mat-icon>add</mat-icon>
+        New {{ config.itemLabel }}
+      </button>
+    }
+  </header>
+
+  <div class="crud__toolbar">
+    <mat-form-field appearance="outline" class="crud__search" subscriptSizing="dynamic">
+      <mat-label>Search</mat-label>
+      <input
+        matInput
+        type="search"
+        [placeholder]="config.searchPlaceholder ?? ''"
+        (input)="onSearch($any($event.target).value)"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Reload"
+      matTooltip="Reload"
+      (click)="load()"
+    >
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  @if (loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <div class="fe-table-scroll crud__table-wrap">
+    <table mat-table [dataSource]="rows()" class="crud__table">
+      @for (column of config.columns; track column.key) {
+        <ng-container [matColumnDef]="column.key">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            [class.crud__cell--end]="column.align === 'end'"
+            [class.crud__cell--secondary]="column.secondary"
+            [class.crud__th--sortable]="column.sortable"
+            (click)="toggleSort(column)"
+          >
+            <span class="crud__th-inner">
+              {{ column.header }}
+              @if (column.sortable && sortKey === column.key) {
+                <mat-icon class="crud__sort-icon">
+                  {{ sortDesc ? 'arrow_downward' : 'arrow_upward' }}
+                </mat-icon>
+              }
+            </span>
+          </th>
+
+          <td
+            mat-cell
+            *matCellDef="let row"
+            [class.crud__cell--end]="column.align === 'end'"
+            [class.crud__cell--secondary]="column.secondary"
+          >
+            @switch (column.type) {
+              @case ('code') {
+                <code class="crud__code">{{ cellValue(column, row) }}</code>
+              }
+
+              @case ('boolean') {
+                @if (cellValue(column, row)) {
+                  <mat-icon class="crud__bool crud__bool--yes">check_circle</mat-icon>
+                } @else {
+                  <mat-icon class="crud__bool crud__bool--no">remove_circle_outline</mat-icon>
+                }
+              }
+
+              @case ('status') {
+                <span class="crud__chip" [attr.data-tone]="toneFor(column, row)">
+                  {{ cellValue(column, row) }}
+                </span>
+              }
+
+              @case ('date') {
+                {{ $any(cellValue(column, row)) | date: 'dd MMM yyyy, HH:mm' }}
+              }
+
+              @default {
+                {{ cellValue(column, row) }}
+              }
+            }
+          </td>
+        </ng-container>
+      }
+
+      <ng-container matColumnDef="__actions">
+        <th mat-header-cell *matHeaderCellDef class="crud__cell--end"></th>
+        <td mat-cell *matCellDef="let row" class="crud__cell--end">
+          @if (hasRowMenu(row)) {
+            <button
+              mat-icon-button
+              type="button"
+              aria-label="Actions"
+              [matMenuTriggerFor]="rowMenu"
+              (click)="$event.stopPropagation()"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #rowMenu="matMenu">
+              @if (canEditRow(row)) {
+                <button mat-menu-item type="button" (click)="edit(row)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+              }
+
+              @for (action of visibleActions(row); track action.id) {
+                <button mat-menu-item type="button" (click)="runAction(action, row)">
+                  <mat-icon>{{ action.icon }}</mat-icon>
+                  <span>{{ action.label }}</span>
+                </button>
+              }
+
+              @if (canDeleteRow(row)) {
+                <button mat-menu-item type="button" (click)="remove(row)">
+                  <mat-icon>delete_outline</mat-icon>
+                  <span>Delete</span>
+                </button>
+              }
+            </mat-menu>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        [class.crud__row--clickable]="!!config.rowLink"
+        (click)="openRow(row)"
+      ></tr>
+    </table>
+  </div>
+
+  @if (!loading() && rows().length === 0) {
+    <div class="crud__empty">
+      <mat-icon>{{ loadFailed() ? 'cloud_off' : 'inbox' }}</mat-icon>
+      <p>
+        @if (loadFailed()) {
+          Could not load this list. Check that the API is running, then reload.
+        } @else if (search) {
+          Nothing matches "{{ search }}".
+        } @else {
+          {{ config.emptyMessage ?? 'Nothing here yet.' }}
+        }
+      </p>
+      @if (!loadFailed() && !search && canWrite) {
+        <button mat-stroked-button type="button" (click)="create()">
+          Create the first {{ config.itemLabel }}
+        </button>
+      }
+    </div>
+  }
+
+  <mat-paginator
+    [length]="total()"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[10, 25, 50, 100]"
+    (page)="onPage($event)"
+    showFirstLastButtons
+  />
+</section>

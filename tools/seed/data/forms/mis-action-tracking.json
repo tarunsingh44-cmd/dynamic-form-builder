@@ -1,0 +1,206 @@
+{
+  "module": "MIS",
+  "code": "MIS_ACTION_TRACKING",
+  "name": "Centralized Action Tracking Sheet",
+  "description": "Recommendations from corporate audits, council meetings, legal gap analysis and other sources, with compliance.",
+  "instructions": "One row per source. Totals, cumulative, pending and compliance % are calculated under the table.",
+  "displayOrder": 120,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ACTIONS",
+        "title": "Centralized action tracking sheet",
+        "description": null,
+        "displayOrder": 200,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 110,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "actionSources",
+                "label": "Recommendations by source",
+                "columnSpan": 12,
+                "displayOrder": 100,
+                "isRequired": true,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 30,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add source"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "actionSource",
+                    "label": "Description",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "ACTION_SOURCE"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "recommendations",
+                    "label": "No. of recommendations",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "preCumulative",
+                    "label": "Previous cumulative",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "helpText": "The cumulative figure from last month’s report (0 in the first month of the year).",
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "complied",
+                    "label": "Complied",
+                    "columnSpan": 12,
+                    "displayOrder": 90,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 150,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalRecommendations",
+                "label": "Recommendations this month",
+                "columnSpan": 4,
+                "displayOrder": 120,
+                "isReadOnly": true,
+                "formula": "sum(actionSources.recommendations)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPreCumulative",
+                "label": "Previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 130,
+                "isReadOnly": true,
+                "formula": "sum(actionSources.preCumulative)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalCumulative",
+                "label": "Cumulative",
+                "columnSpan": 4,
+                "displayOrder": 140,
+                "isReadOnly": true,
+                "formula": "totalRecommendations + totalPreCumulative"
+              }
+            ]
+          },
+          {
+            "displayOrder": 190,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalComplied",
+                "label": "Complied",
+                "columnSpan": 4,
+                "displayOrder": 160,
+                "isReadOnly": true,
+                "formula": "sum(actionSources.complied)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalPending",
+                "label": "Pending",
+                "columnSpan": 4,
+                "displayOrder": 170,
+                "isReadOnly": true,
+                "formula": "totalCumulative - totalComplied"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "compliancePct",
+                "label": "Compliance %",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isReadOnly": true,
+                "formula": "round(if(totalCumulative > 0, totalComplied * 100 / totalCumulative, 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

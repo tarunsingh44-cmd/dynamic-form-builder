@@ -1,0 +1,60 @@
+.crud-form {
+  padding-top: 8px;
+  min-width: min(520px, 78vw);
+}
+
+.crud-form__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.crud-form__cell {
+  flex: 1 1 100%;
+  min-width: 0;
+  /* Dynamic subscripts size themselves, so the gap lives on the cell instead. */
+  margin-bottom: 18px;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  &--half {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+
+.crud-form__hint {
+  margin: -4px 0 16px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.crud-form__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font-size: 13px;
+
+  mat-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 599px) {
+  .crud-form {
+    min-width: 0;
+  }
+
+  .crud-form__cell--half {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,41 @@
+## .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+.vscode/
+*.swp
+TestResults/
+
+## Never commit secrets — use dotnet user-secrets or environment variables
+## Phase 12B: what the Setup page saves (encrypted database settings, setup key, key ring)
+**/App_Data/
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+.env
+.env.*
+!.env.example
+
+## Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+## Per-tenant runtime config is deployed, not committed.
+## The committed default is frontend/public/app-config.json; tenant copies are not.
+frontend/public/app-config.*.json
+
+## Uploads written by the attachment service (Phase 7)
+backend/src/MySetu.FormEngine.Api/wwwroot/uploads/*
+!backend/src/MySetu.FormEngine.Api/wwwroot/uploads/.gitkeep
+
+## OS
+.DS_Store
+Thumbs.db

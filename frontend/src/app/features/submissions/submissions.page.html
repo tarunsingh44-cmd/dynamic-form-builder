@@ -1,0 +1,192 @@
+<header class="subs__head">
+  <div>
+    <h1 class="fe-page-title">Submissions</h1>
+    <p class="fe-page-subtitle">
+      Everything you have filled in, across every module.
+    </p>
+  </div>
+</header>
+
+<mat-card appearance="outlined" class="subs__filters">
+  <div class="subs__filters-row">
+  @if (canSeeAll()) {
+    <div class="subs__scope">
+      <button
+        mat-stroked-button
+        type="button"
+        [class.subs__scope--on]="mine()"
+        (click)="setScope(true)"
+      >
+        <mat-icon>person</mat-icon>
+        Mine
+      </button>
+      <button
+        mat-stroked-button
+        type="button"
+        [class.subs__scope--on]="!mine()"
+        (click)="setScope(false)"
+        matTooltip="Everyone's submitted records. Drafts stay private to their author."
+      >
+        <mat-icon>groups</mat-icon>
+        Everyone's
+      </button>
+    </div>
+  }
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="subs__search">
+    <mat-label>Search</mat-label>
+    <input
+      matInput
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+      (keyup.enter)="applyFilters()"
+      placeholder="Reference or title"
+    />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Module</mat-label>
+    <mat-select [ngModel]="moduleId()" (ngModelChange)="moduleId.set($event); applyFilters()">
+      <mat-option value="">All modules</mat-option>
+      @for (module of navigation(); track module.id) {
+        <mat-option [value]="module.id">{{ module.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Status</mat-label>
+    <mat-select [ngModel]="status()" (ngModelChange)="status.set($event); applyFilters()">
+      @for (option of statuses; track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+    <button mat-flat-button color="primary" type="button" (click)="applyFilters()">
+      <mat-icon>filter_alt</mat-icon>
+      Apply
+    </button>
+  </div>
+</mat-card>
+
+@if (loading()) {
+  <div class="subs__loading"><mat-spinner diameter="32" /></div>
+} @else if (rows().length === 0) {
+  <div class="subs__empty">
+    <mat-icon>inbox</mat-icon>
+    <p>
+      Nothing here yet. Open a module from the sidebar, fill a form in and it will
+      appear on this list.
+    </p>
+  </div>
+} @else {
+  <mat-card appearance="outlined" class="subs__table-card">
+    <table mat-table [dataSource]="rows()" class="subs__table">
+      <ng-container matColumnDef="reference">
+        <th mat-header-cell *matHeaderCellDef>Reference</th>
+        <td mat-cell *matCellDef="let row">
+          @if (row.referenceNumber) {
+            <code class="subs__ref">{{ row.referenceNumber }}</code>
+          } @else {
+            <span class="subs__muted">Not submitted</span>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="form">
+        <th mat-header-cell *matHeaderCellDef>Form</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="subs__form">{{ row.formName }}</span>
+          <span class="subs__module">{{ row.moduleName }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Summary</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.title || '—' }}
+          @if (row.attachmentCount > 0) {
+            <mat-icon
+              class="subs__clip"
+              [matTooltip]="row.attachmentCount + ' file(s) attached'"
+            >attach_file</mat-icon>
+          }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="subs__chip" [attr.data-tone]="meta(row.status).tone">
+            <mat-icon>{{ meta(row.status).icon }}</mat-icon>
+            {{ meta(row.status).label }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="who">
+        <th mat-header-cell *matHeaderCellDef>Filed by</th>
+        <td mat-cell *matCellDef="let row">{{ row.submittedByName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="when">
+        <th mat-header-cell *matHeaderCellDef>When</th>
+        <td mat-cell *matCellDef="let row">{{ when(row) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef aria-label="Actions"></th>
+        <td mat-cell *matCellDef="let row">
+          <button
+            mat-icon-button
+            type="button"
+            [matMenuTriggerFor]="menu"
+            (click)="$event.stopPropagation()"
+            aria-label="Actions"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+
+          <mat-menu #menu="matMenu">
+            <a mat-menu-item [routerLink]="['/submissions', row.id]">
+              <mat-icon>visibility</mat-icon>
+              <span>View</span>
+            </a>
+
+            @if (row.canEdit) {
+              <a mat-menu-item [routerLink]="['/submissions', row.id, 'edit']">
+                <mat-icon>edit</mat-icon>
+                <span>Continue editing</span>
+              </a>
+            }
+
+            @if (row.canDelete) {
+              <button mat-menu-item type="button" (click)="remove(row, $event)">
+                <mat-icon>delete_outline</mat-icon>
+                <span>Delete draft</span>
+              </button>
+            }
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: columns"
+        class="subs__row"
+        (click)="open(row)"
+      ></tr>
+    </table>
+
+    <mat-paginator
+      [length]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="page() - 1"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPage($event)"
+    />
+  </mat-card>
+}

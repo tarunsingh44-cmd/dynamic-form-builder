@@ -1,0 +1,58 @@
+@if (loading()) {
+  <div class="module__loading"><mat-spinner diameter="32" /></div>
+} @else if (notFound()) {
+  <div class="module__empty">
+    <mat-icon>search_off</mat-icon>
+    <h1 class="fe-page-title">Module not found</h1>
+    <p>This module may have been renamed or deactivated.</p>
+    <a mat-flat-button color="primary" routerLink="/">Back to dashboard</a>
+  </div>
+} @else if (module(); as current) {
+  <header class="module__head">
+    <mat-icon class="module__icon">{{ current.icon || 'folder' }}</mat-icon>
+    <div>
+      <h1 class="fe-page-title">{{ current.name }}</h1>
+      @if (current.description) {
+        <p class="fe-page-subtitle">{{ current.description }}</p>
+      }
+    </div>
+  </header>
+
+  @if (forms$().length === 0) {
+    <div class="module__empty">
+      <mat-icon>inbox</mat-icon>
+      <p>
+        This module has no published forms yet. An administrator can add one under
+        Configuration → Forms and publish it.
+      </p>
+    </div>
+  } @else {
+    <div class="module__grid">
+      @for (form of forms$(); track form.id) {
+        <mat-card appearance="outlined" class="module__card">
+          <mat-card-header>
+            <mat-card-title>{{ form.name }}</mat-card-title>
+            <mat-card-subtitle><code>{{ form.code }}</code></mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="module__desc">
+              {{ form.description || 'No description was given for this form.' }}
+            </p>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            <a
+              mat-button
+              color="primary"
+              [routerLink]="['/modules', current.routeSegment, 'forms', form.code.toLowerCase()]"
+            >
+              <mat-icon>edit_note</mat-icon>
+              Fill in
+            </a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+}

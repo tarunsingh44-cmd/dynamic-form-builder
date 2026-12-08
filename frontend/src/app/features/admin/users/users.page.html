@@ -1,0 +1,146 @@
+<header class="ua-head">
+  <div>
+    <h1 class="fe-page-title">Users &amp; Roles</h1>
+    <p class="fe-page-subtitle">
+      Who can sign in, what each person may do, and who approves their submissions.
+    </p>
+  </div>
+
+  @if (canWrite()) {
+    <button mat-flat-button color="primary" type="button" (click)="create()" data-action="new-user">
+      <mat-icon>person_add</mat-icon>
+      New user
+    </button>
+  }
+</header>
+
+<nav mat-tab-nav-bar [tabPanel]="usersPanel" class="ua-tabs">
+  <a mat-tab-link routerLink="/admin/users" routerLinkActive #usersLink="routerLinkActive" [active]="usersLink.isActive">
+    <mat-icon>person</mat-icon>&nbsp;Users
+  </a>
+  <a mat-tab-link routerLink="/admin/roles" routerLinkActive #rolesLink="routerLinkActive" [active]="rolesLink.isActive">
+    <mat-icon>badge</mat-icon>&nbsp;Roles
+  </a>
+</nav>
+<mat-tab-nav-panel #usersPanel />
+
+<mat-card appearance="outlined" class="ua-filters">
+  <div class="ua-filters-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="ua-search">
+      <mat-label>Search</mat-label>
+      <input
+        matInput
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        (keyup.enter)="applySearch()"
+        placeholder="Name, username, email or department"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button mat-stroked-button type="button" (click)="applySearch()">Search</button>
+  </div>
+</mat-card>
+
+@if (loading()) {
+  <div class="ua-loading"><mat-spinner diameter="32" /></div>
+} @else if (rows().length === 0) {
+  <div class="ua-empty">
+    <mat-icon>person_search</mat-icon>
+    <p>Nobody matches that search.</p>
+  </div>
+} @else {
+  <mat-card appearance="outlined" class="ua-table-card">
+    <table mat-table [dataSource]="rows()" class="ua-table">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="ua-strong">{{ row.fullName }}</span>
+          @if (row.isCurrentUser) {
+            <span class="ua-you">you</span>
+          }
+          <span class="ua-sub">{{ row.userName }}{{ row.employeeCode ? ' · ' + row.employeeCode : '' }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="contact">
+        <th mat-header-cell *matHeaderCellDef>Department</th>
+        <td mat-cell *matCellDef="let row">
+          <span>{{ row.department || '—' }}</span>
+          <span class="ua-sub">{{ row.designation || row.email }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="roles">
+        <th mat-header-cell *matHeaderCellDef>Roles</th>
+        <td mat-cell *matCellDef="let row">
+          <div class="ua-chips">
+            @for (role of row.roles; track role) {
+              <span class="ua-chip">{{ role }}</span>
+            }
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="manager">
+        <th mat-header-cell *matHeaderCellDef>Reports to</th>
+        <td mat-cell *matCellDef="let row">{{ row.managerName || '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="ua-state" [attr.data-tone]="row.isActive ? 'success' : 'neutral'">
+            {{ row.isActive ? 'Active' : 'Inactive' }}
+          </span>
+          <span class="ua-sub">
+            @if (row.mustChangePassword) {
+              Must change password
+            } @else {
+              Last sign-in {{ lastSeen(row) }}
+            }
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef aria-label="Actions"></th>
+        <td mat-cell *matCellDef="let row">
+          @if (canWrite()) {
+            <button mat-icon-button type="button" [matMenuTriggerFor]="menu" aria-label="Actions" [attr.data-user]="row.userName">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item type="button" (click)="edit(row)" data-action="edit-user">
+                <mat-icon>edit</mat-icon>
+                <span>Edit</span>
+              </button>
+              <button mat-menu-item type="button" (click)="resetPassword(row)" data-action="reset-password">
+                <mat-icon>key</mat-icon>
+                <span>Reset password</span>
+              </button>
+              @if (!row.isCurrentUser) {
+                <button mat-menu-item type="button" (click)="toggleActive(row)" data-action="toggle-active">
+                  <mat-icon>{{ row.isActive ? 'person_off' : 'person' }}</mat-icon>
+                  <span>{{ row.isActive ? 'Deactivate' : 'Activate' }}</span>
+                </button>
+              }
+            </mat-menu>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns" [class.ua-row--inactive]="!row.isActive"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="page() - 1"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPage($event)"
+    />
+  </mat-card>
+}

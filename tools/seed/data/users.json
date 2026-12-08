@@ -1,0 +1,98 @@
+[
+  {
+    "userName": "r.deshmukh",
+    "fullName": "Rajesh Deshmukh",
+    "email": "r.deshmukh@mysetu.com",
+    "department": "Production",
+    "designation": "Plant Head",
+    "roles": ["Administrator", "Manager"]
+  },
+  {
+    "userName": "s.kulkarni",
+    "fullName": "Suhas Kulkarni",
+    "email": "s.kulkarni@mysetu.com",
+    "department": "Environment, Health & Safety",
+    "designation": "EHS Head",
+    "roles": ["Safety Officer", "Manager"]
+  },
+  {
+    "userName": "p.nair",
+    "fullName": "Priya Nair",
+    "email": "p.nair@mysetu.com",
+    "department": "Environment, Health & Safety",
+    "designation": "Safety Officer",
+    "roles": ["Safety Officer", "Employee"]
+  },
+  {
+    "userName": "a.khan",
+    "fullName": "Arif Khan",
+    "email": "a.khan@mysetu.com",
+    "department": "Production",
+    "designation": "Production Manager",
+    "roles": ["Manager", "Employee"]
+  },
+  {
+    "userName": "g.singh",
+    "fullName": "Gurpreet Singh",
+    "email": "g.singh@mysetu.com",
+    "department": "Utilities & Power",
+    "designation": "Utilities Manager",
+    "roles": ["Manager", "Employee"]
+  },
+  {
+    "userName": "v.iyer",
+    "fullName": "Vidya Iyer",
+    "email": "v.iyer@mysetu.com",
+    "department": "Maintenance",
+    "designation": "Maintenance Engineer",
+    "roles": ["Employee", "Manager"]
+  },
+  {
+    "userName": "d.sharma",
+    "fullName": "Deepak Sharma",
+    "email": "d.sharma@mysetu.com",
+    "department": "Human Resources & Admin",
+    "designation": "Training Coordinator",
+    "roles": ["Employee", "Safety Officer"]
+  },
+  {
+    "userName": "m.patil",
+    "fullName": "Mahesh Patil",
+    "email": "m.patil@mysetu.com",
+    "department": "Production",
+    "designation": "Shift Supervisor",
+    "roles": ["Employee"]
+  },
+  {
+    "userName": "s.jadhav",
+    "fullName": "Sandeep Jadhav",
+    "email": "s.jadhav@mysetu.com",
+    "department": "Electrical",
+    "designation": "Electrical Supervisor",
+    "roles": ["Employee"]
+  },
+  {
+    "userName": "n.gupta",
+    "fullName": "Neha Gupta",
+    "email": "n.gupta@mysetu.com",
+    "department": "Quality Assurance",
+    "designation": "QA Executive",
+    "roles": ["Employee"]
+  },
+  {
+    "userName": "k.rao",
+    "fullName": "Kavita Rao",
+    "email": "k.rao@mysetu.com",
+    "department": "Stores & Logistics",
+    "designation": "Stores In-charge",
+    "roles": ["Employee"]
+  },
+  {
+    "userName": "t.fernandes",
+    "fullName": "Terence Fernandes",
+    "email": "t.fernandes@mysetu.com",
+    "department": "Contractor / Third Party",
+    "designation": "Contractor Supervisor",
+    "roles": ["Employee"]
+  }
+]

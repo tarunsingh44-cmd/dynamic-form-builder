@@ -1,0 +1,187 @@
+@if (loading()) {
+  <div class="view__loading"><mat-spinner diameter="32" /></div>
+} @else if (notFound()) {
+  <div class="view__empty">
+    <mat-icon>search_off</mat-icon>
+    <h1 class="fe-page-title">Submission not found</h1>
+    <p>It may have been deleted, or you may not have permission to see it.</p>
+    <a mat-flat-button color="primary" routerLink="/submissions">Back to submissions</a>
+  </div>
+} @else if (detail(); as record) {
+  <a class="view__back" routerLink="/submissions">
+    <mat-icon>arrow_back</mat-icon>
+    <span>Submissions</span>
+  </a>
+
+  <header class="view__head">
+    <div>
+      <h1 class="fe-page-title">
+        @if (record.referenceNumber) {
+          <code class="view__ref">{{ record.referenceNumber }}</code>
+        } @else {
+          {{ record.definition.name }}
+        }
+      </h1>
+      <p class="fe-page-subtitle">
+        {{ record.definition.moduleName }} · filed by {{ record.submittedByName }}
+      </p>
+    </div>
+
+    <div class="view__head-right">
+      <span class="view__chip" [attr.data-tone]="statusMeta(record.status).tone">
+        <mat-icon>{{ statusMeta(record.status).icon }}</mat-icon>
+        {{ statusMeta(record.status).label }}
+      </span>
+
+      @if (record.canEdit) {
+        <a mat-flat-button color="primary" [routerLink]="['/submissions', record.id, 'edit']">
+          <mat-icon>edit</mat-icon>
+          Continue editing
+        </a>
+      } @else if (record.canReopen) {
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="reopen()"
+          [disabled]="busy()"
+          matTooltip="Makes it editable again. The reopen is written to the history."
+        >
+          <mat-icon>lock_open</mat-icon>
+          Reopen
+        </button>
+      }
+
+      @if (record.canCancel) {
+        <button mat-stroked-button type="button" (click)="cancel()" [disabled]="busy()">
+          <mat-icon>block</mat-icon>
+          Cancel
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (record.isHistoricStructure) {
+    <p class="view__notice">
+      <mat-icon>history</mat-icon>
+      <span>
+        This is shown using the version of the form that was in use when it was
+        filed. The form has been changed since.
+      </span>
+    </p>
+  }
+
+  <div class="view__layout">
+    <div class="view__main">
+      <!--
+        The approval route sits above the answers on purpose: an approver opening
+        this from their inbox needs the decision in front of them, and the author
+        opening a record that came back needs the reason before the form.
+      -->
+      <app-approval-panel [tasks]="record.approvals" (decided)="reload()" />
+
+      @if (form(); as group) {
+        <app-dynamic-form-renderer
+          [definition]="record.definition"
+          [form]="group"
+          [fieldStates]="fieldStates()"
+          [hiddenSections]="hiddenSections()"
+        />
+      }
+
+      @if (record.comment) {
+        <mat-card appearance="outlined" class="view__panel">
+          <h2 class="view__panel-title">
+            <mat-icon>chat_bubble_outline</mat-icon>
+            Comment
+          </h2>
+          <p class="view__comment">{{ record.comment }}</p>
+        </mat-card>
+      }
+    </div>
+
+    <aside class="view__side">
+      <mat-card appearance="outlined" class="view__panel">
+        <h2 class="view__panel-title">
+          <mat-icon>badge</mat-icon>
+          Record
+        </h2>
+
+        <dl class="view__facts">
+          <dt>Filed by</dt>
+          <dd>{{ record.submittedByName || '—' }}</dd>
+
+          <dt>Started</dt>
+          <dd>{{ moment(record.createdAtUtc) }}</dd>
+
+          <dt>Submitted</dt>
+          <dd>{{ moment(record.submittedAtUtc) }}</dd>
+
+          <dt>Last change</dt>
+          <dd>{{ moment(record.modifiedAtUtc) }}</dd>
+        </dl>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="view__panel">
+        <h2 class="view__panel-title">
+          <mat-icon>attach_file</mat-icon>
+          Files ({{ record.attachments.length }})
+        </h2>
+
+        @if (record.attachments.length === 0) {
+          <p class="view__muted">No files were attached.</p>
+        } @else {
+          <ul class="view__files">
+            @for (file of record.attachments; track file.id) {
+              <li>
+                <button
+                  mat-button
+                  type="button"
+                  class="view__file"
+                  (click)="download(file)"
+                >
+                  <mat-icon>description</mat-icon>
+                  <span class="view__file-name">{{ file.fileName }}</span>
+                </button>
+                <span class="view__file-meta">
+                  {{ size(file.sizeBytes) }} · {{ file.uploadedByName }}
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </mat-card>
+
+      <mat-card appearance="outlined" class="view__panel">
+        <h2 class="view__panel-title">
+          <mat-icon>timeline</mat-icon>
+          History
+        </h2>
+
+        <ol class="view__timeline">
+          @for (event of record.history; track event.id) {
+            <li>
+              <mat-icon class="view__timeline-icon">{{ eventMeta(event).icon }}</mat-icon>
+              <div>
+                <p class="view__timeline-what">
+                  {{ eventMeta(event).label }}
+                  @if (event.fromStatus && event.toStatus) {
+                    <span class="view__muted">
+                      ({{ statusMeta(event.fromStatus).label }} →
+                      {{ statusMeta(event.toStatus).label }})
+                    </span>
+                  }
+                </p>
+                <p class="view__timeline-who">
+                  {{ event.actorName }} · {{ moment(event.occurredAtUtc) }}
+                </p>
+                @if (event.detail) {
+                  <p class="view__timeline-detail">{{ event.detail }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </mat-card>
+    </aside>
+  </div>
+}

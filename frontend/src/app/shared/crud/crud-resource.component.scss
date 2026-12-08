@@ -1,0 +1,162 @@
+.crud {
+  display: block;
+  max-width: 1200px;
+}
+
+.crud__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--mat-sys-primary);
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.crud__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.crud__heading {
+  min-width: 0;
+}
+
+.crud__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.crud__search {
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+
+.crud__table-wrap {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 10px;
+}
+
+.crud__table {
+  width: 100%;
+  background: var(--mat-sys-surface);
+}
+
+.crud__th--sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.crud__th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.crud__sort-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+}
+
+.crud__cell--end {
+  text-align: end;
+}
+
+.crud__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+}
+
+.crud__bool {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+
+  &--yes {
+    color: var(--mat-sys-primary);
+  }
+
+  &--no {
+    opacity: 0.35;
+  }
+}
+
+/* Status chip. Tone is data-driven so a new status never needs a new class here. */
+.crud__chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent);
+
+  &[data-tone='success'] {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  &[data-tone='warn'] {
+    background: var(--mat-sys-error-container);
+    color: var(--mat-sys-on-error-container);
+  }
+
+  &[data-tone='muted'] {
+    opacity: 0.65;
+  }
+}
+
+.crud__row--clickable {
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--mat-sys-primary) 6%, transparent);
+  }
+}
+
+.crud__empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    max-width: 44ch;
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 719px) {
+  .crud__cell--secondary {
+    display: none;
+  }
+}

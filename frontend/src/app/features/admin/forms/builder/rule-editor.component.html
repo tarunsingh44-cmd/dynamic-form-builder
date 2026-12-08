@@ -1,0 +1,295 @@
+<div class="rules">
+  <aside class="rules__list">
+    <header class="rules__list-head">
+      <h2>Rules</h2>
+      <button
+        type="button"
+        mat-stroked-button
+        (click)="store.addRule()"
+        data-action="add-rule"
+      >
+        <mat-icon>add</mat-icon>
+        Add
+      </button>
+    </header>
+
+    @if (store.rules().length === 0) {
+      <p class="rules__empty">
+        No rules yet. A rule watches one field and changes others — show a section
+        when an accident is reported, require a date when a box is ticked.
+      </p>
+    }
+
+    @for (item of store.rules(); track item.uid) {
+      <button
+        type="button"
+        class="rules__item"
+        [class.rules__item--selected]="store.selectedRuleUid() === item.uid"
+        [class.rules__item--off]="!item.isActive"
+        [class.rules__item--invalid]="store.errorsForRule(item.uid).length > 0"
+        (click)="store.selectRule(item.uid)"
+        [attr.data-rule]="item.code"
+      >
+        <span class="rules__item-name">
+          {{ item.name }}
+          @if (!item.isActive) {
+            <span class="rules__off">off</span>
+          }
+        </span>
+        <span class="rules__item-summary">{{ summarise(item.uid) }}</span>
+      </button>
+    }
+  </aside>
+
+  <section class="rules__editor">
+    @if (rule(); as selected) {
+      <header class="rules__head">
+        <h2>{{ selected.name || 'Rule' }}</h2>
+
+        <span class="rules__spacer"></span>
+
+        <button
+          type="button"
+          mat-icon-button
+          matTooltip="Move up"
+          [disabled]="store.rules()[0].uid === selected.uid"
+          (click)="store.moveRule(store.rules().indexOf(selected), store.rules().indexOf(selected) - 1)"
+        >
+          <mat-icon>arrow_upward</mat-icon>
+        </button>
+
+        <button
+          type="button"
+          mat-icon-button
+          matTooltip="Delete this rule"
+          (click)="store.removeRule(selected.uid)"
+          data-action="delete-rule"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </header>
+
+      @if (store.errorsForRule(selected.uid); as ruleErrors) {
+        @if (ruleErrors.length > 0) {
+          <ul class="rules__errors" data-rule-errors>
+            @for (error of ruleErrors; track error) {
+              <li>{{ error }}</li>
+            }
+          </ul>
+        }
+      }
+
+      <div class="rules__pair">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Name</mat-label>
+          <input
+            matInput
+            [ngModel]="selected.name"
+            (ngModelChange)="store.updateRule(selected.uid, { name: $event })"
+            data-prop="ruleName"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Code</mat-label>
+          <input
+            matInput
+            [ngModel]="selected.code"
+            (ngModelChange)="onCodeChanged(selected.uid, $event)"
+            data-prop="ruleCode"
+          />
+        </mat-form-field>
+      </div>
+
+      <mat-slide-toggle
+        class="rules__toggle"
+        [ngModel]="selected.isActive"
+        (ngModelChange)="store.updateRule(selected.uid, { isActive: $event })"
+        data-prop="ruleActive"
+      >
+        Active
+      </mat-slide-toggle>
+
+      <mat-divider />
+
+      <!-- WHEN ------------------------------------------------------------- -->
+      <h3 class="rules__group">When</h3>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__match">
+        <mat-label>Apply the rule when</mat-label>
+        <mat-select
+          [ngModel]="match()"
+          (ngModelChange)="store.setConditionMatch(selected.uid, $event)"
+          data-prop="conditionMatch"
+        >
+          <mat-option value="all">All of these are true</mat-option>
+          <mat-option value="any">Any one of these is true</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      @for (group of conditions(); track $index) {
+        <div class="rules__condition" [attr.data-condition]="$index">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__field">
+            <mat-label>Field</mat-label>
+            <mat-select
+              [ngModel]="group.condition?.field"
+              (ngModelChange)="store.updateCondition(selected.uid, $index, { field: $event })"
+              [attr.data-condition-field]="$index"
+            >
+              @for (field of fields(); track field.fieldName) {
+                <mat-option [value]="field.fieldName">
+                  {{ field.label }} <code>{{ field.fieldName }}</code>
+                </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__op">
+            <mat-label>Test</mat-label>
+            <mat-select
+              [ngModel]="group.condition?.operator"
+              (ngModelChange)="store.updateCondition(selected.uid, $index, { operator: $event })"
+              [attr.data-condition-op]="$index"
+            >
+              @for (op of operators; track op) {
+                <mat-option [value]="op">{{ operatorLabels[op] }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          @if (group.condition && needsValue(group.condition.operator)) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__value">
+              <mat-label>Value</mat-label>
+              <input
+                matInput
+                [ngModel]="group.condition.value"
+                (ngModelChange)="store.updateCondition(selected.uid, $index, { value: $event })"
+                [attr.data-condition-value]="$index"
+              />
+            </mat-form-field>
+          }
+
+          @if (group.condition && needsValues(group.condition.operator)) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__value">
+              <mat-label>Any of</mat-label>
+              <input
+                matInput
+                [ngModel]="valuesText(group.condition.values)"
+                (ngModelChange)="onValuesChanged(selected.uid, $index, $event)"
+                placeholder="HIGH, CRITICAL"
+              />
+            </mat-form-field>
+          }
+
+          <button
+            type="button"
+            mat-icon-button
+            matTooltip="Remove this condition"
+            (click)="store.removeCondition(selected.uid, $index)"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <button
+        type="button"
+        mat-stroked-button
+        class="rules__add"
+        (click)="store.addCondition(selected.uid)"
+        data-action="add-condition"
+      >
+        <mat-icon>add</mat-icon>
+        Add a condition
+      </button>
+
+      <mat-divider />
+
+      <!-- THEN ------------------------------------------------------------- -->
+      <h3 class="rules__group">Then</h3>
+
+      @for (action of selected.actions; track $index) {
+        <div class="rules__action" [attr.data-action-row]="$index">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__op">
+            <mat-label>Do</mat-label>
+            <mat-select
+              [ngModel]="action.action"
+              (ngModelChange)="store.updateAction(selected.uid, $index, { action: $event })"
+              [attr.data-action-verb]="$index"
+            >
+              @for (verb of actionsFor(action.kind); track verb) {
+                <mat-option [value]="verb">{{ actionLabels[verb] }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__op">
+            <mat-label>To a</mat-label>
+            <mat-select
+              [ngModel]="action.kind"
+              (ngModelChange)="onKindChanged(selected.uid, $index, $event)"
+              [attr.data-action-kind]="$index"
+            >
+              <mat-option value="field">field</mat-option>
+              <mat-option value="section">section</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic" class="rules__field">
+            <mat-label>{{ action.kind === 'section' ? 'Section' : 'Field' }}</mat-label>
+            <mat-select
+              [ngModel]="action.target"
+              (ngModelChange)="store.updateAction(selected.uid, $index, { target: $event })"
+              [attr.data-action-target]="$index"
+            >
+              @if (action.kind === 'section') {
+                @for (section of sections(); track section.code) {
+                  <mat-option [value]="section.code">
+                    {{ section.title }} <code>{{ section.code }}</code>
+                  </mat-option>
+                }
+              } @else {
+                @for (field of fields(); track field.fieldName) {
+                  <mat-option [value]="field.fieldName">
+                    {{ field.label }} <code>{{ field.fieldName }}</code>
+                  </mat-option>
+                }
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <button
+            type="button"
+            mat-icon-button
+            matTooltip="Remove this action"
+            (click)="store.removeAction(selected.uid, $index)"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+
+      <button
+        type="button"
+        mat-stroked-button
+        class="rules__add"
+        (click)="store.addAction(selected.uid)"
+        data-action="add-action"
+      >
+        <mat-icon>add</mat-icon>
+        Add an action
+      </button>
+
+      <p class="rules__note">
+        A rule that does not fire leaves every target exactly as it was designed —
+        so turning a condition off undoes precisely what turning it on did.
+        A field a rule hides also loses its answer.
+      </p>
+    } @else {
+      <div class="rules__placeholder">
+        <mat-icon>rule</mat-icon>
+        <p>Select a rule to edit it, or add one.</p>
+      </div>
+    }
+  </section>
+</div>

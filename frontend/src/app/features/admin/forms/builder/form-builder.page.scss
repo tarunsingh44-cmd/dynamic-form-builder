@@ -1,0 +1,156 @@
+:host {
+  display: block;
+}
+
+.builder__loading {
+  display: flex;
+  justify-content: center;
+  padding: 64px;
+}
+
+.builder__error {
+  padding: 32px;
+}
+
+.builder__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.builder__back {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.builder__titles {
+  min-width: 0;
+}
+
+.builder__dirty {
+  color: var(--mat-sys-tertiary, #8a6d00);
+  font-weight: 600;
+}
+
+.builder__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.builder__notice,
+.builder__rejected {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.builder__notice {
+  background: color-mix(in srgb, var(--mat-sys-tertiary, #8a6d00) 12%, transparent);
+}
+
+.builder__rejected {
+  background: color-mix(in srgb, var(--mat-sys-error, #b3261e) 14%, transparent);
+  color: var(--mat-sys-error, #b3261e);
+  font-weight: 500;
+}
+
+.builder__json {
+  max-height: 260px;
+  overflow: auto;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--mat-sys-surface-container-high, rgba(128, 128, 128, 0.12));
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.builder__preview {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px 0 48px;
+}
+
+/*
+ * Three panes. The canvas is the only one that grows: the palette and the property
+ * editor have a natural width, and letting them stretch on a wide monitor just
+ * pushes the form the admin is building into a narrow column in the middle.
+ */
+.builder__panes {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 320px;
+  gap: 12px;
+  align-items: start;
+}
+
+.builder__palette,
+.builder__props,
+.builder__canvas {
+  border: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.3));
+  border-radius: 14px;
+  background: var(--mat-sys-surface-container-lowest, transparent);
+}
+
+.builder__palette,
+.builder__props {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 150px);
+  overflow: auto;
+}
+
+.builder__canvas {
+  min-height: 60vh;
+}
+
+/* Below a laptop the three panes stack; the canvas stays first. */
+@media (max-width: 1200px) {
+  .builder__panes {
+    grid-template-columns: 1fr;
+  }
+
+  .builder__palette,
+  .builder__props {
+    position: static;
+    max-height: none;
+  }
+
+  .builder__canvas {
+    order: -1;
+  }
+}
+
+.builder__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--mat-sys-primary, #3f51b5);
+  color: var(--mat-sys-on-primary, #fff);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.builder__on {
+  border-color: var(--mat-sys-primary, #3f51b5) !important;
+}

@@ -1,0 +1,616 @@
+@if (field(); as selected) {
+  <div class="props">
+    <header class="props__head">
+      <div>
+        <h2>{{ typeName() }}</h2>
+        @if (columnParent(); as table) {
+          <p class="props__breadcrumb">
+            <mat-icon>table_chart</mat-icon>
+            column of {{ table.label }}
+          </p>
+        }
+      </div>
+      <button
+        type="button"
+        mat-icon-button
+        matTooltip="Close"
+        (click)="store.clearSelection()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    @if (columnParent()) {
+      <mat-form-field appearance="outline" class="props__field">
+        <mat-label>Column type</mat-label>
+        <mat-select
+          [ngModel]="selected.componentType"
+          (ngModelChange)="changeColumnType($event)"
+          data-prop="columnType"
+        >
+          @for (option of columnTypes(); track option.type) {
+            <mat-option [value]="option.type">{{ option.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>Changing this keeps the name and label.</mat-hint>
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Label</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.label"
+        (ngModelChange)="onLabelChanged($event)"
+        data-prop="label"
+      />
+      <mat-hint>What the person filling the form in reads.</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="props__field" subscriptSizing="dynamic">
+      <mat-label>Field name</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.fieldName"
+        (ngModelChange)="onFieldNameChanged($event)"
+        data-prop="fieldName"
+      />
+    </mat-form-field>
+
+    <!--
+      A plain paragraph, NOT mat-error. Material only projects mat-error while the
+      form field's own control is invalid, and this control has no validators — the
+      rule being checked belongs to the whole form, not to this input. Using
+      mat-error here rendered nothing at all, silently.
+    -->
+    @if (fieldNameError(); as error) {
+      <p class="props__error">{{ error }}</p>
+    }
+
+    <p class="props__note">
+      The key answers are stored under. Change it before the form goes live —
+      afterwards it orphans answers already recorded.
+    </p>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Placeholder</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.placeholder"
+        (ngModelChange)="patch({ placeholder: $event || null })"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Help text</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.helpText"
+        (ngModelChange)="patch({ helpText: $event || null })"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Default value</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.defaultValue"
+        (ngModelChange)="patch({ defaultValue: $event || null })"
+      />
+      @if (selected.componentType === 'date') {
+        <mat-hint>Use <code>today</code> for the date the form is opened.</mat-hint>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>{{ columnParent() ? 'Share of the table width' : 'Width' }}</mat-label>
+      <mat-select
+        [ngModel]="selected.columnSpan"
+        (ngModelChange)="patch({ columnSpan: $event })"
+        data-prop="columnSpan"
+      >
+        @for (span of columnSpans; track span.value) {
+          <mat-option [value]="span.value">{{ span.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-divider />
+
+    <div class="props__toggles">
+      <mat-slide-toggle
+        [ngModel]="selected.isRequired"
+        (ngModelChange)="patch({ isRequired: $event })"
+        data-prop="isRequired"
+      >
+        Required
+      </mat-slide-toggle>
+
+      <mat-slide-toggle
+        [ngModel]="selected.isReadOnly"
+        (ngModelChange)="patch({ isReadOnly: $event })"
+        data-prop="isReadOnly"
+      >
+        Read-only
+      </mat-slide-toggle>
+
+      <mat-slide-toggle
+        [ngModel]="selected.isHidden"
+        (ngModelChange)="patch({ isHidden: $event })"
+        data-prop="isHidden"
+      >
+        Hidden
+      </mat-slide-toggle>
+    </div>
+
+    <!-- Calculation ----------------------------------------------------------- -->
+    @if (canCalculate()) {
+      <mat-divider />
+      <h3 class="props__group">Calculation</h3>
+
+      <mat-form-field appearance="outline" class="props__field" subscriptSizing="dynamic">
+        <mat-label>Formula</mat-label>
+        <input
+          matInput
+          [ngModel]="selected.formula"
+          (ngModelChange)="patch({ formula: $event || null })"
+          placeholder="quantity * rate"
+          data-prop="formula"
+        />
+      </mat-form-field>
+
+      @if (formulaError(); as error) {
+        <p class="props__error" data-formula-error>{{ error }}</p>
+      } @else if (selected.formula) {
+        <p class="props__ok" data-formula-ok>
+          <mat-icon>check</mat-icon>
+          Reads correctly. This field becomes read-only.
+        </p>
+      }
+
+      @if (store.formulaErrors(selected.fieldName); as serverFormulaErrors) {
+        @for (error of serverFormulaErrors; track error) {
+          <p class="props__error">{{ error }}</p>
+        }
+      }
+
+      @if (formulaHints().length > 0 || tableHints().length > 0) {
+        <div class="props__hints">
+          @for (hint of formulaHints(); track hint) {
+            <button type="button" class="props__hint" (click)="appendToFormula(hint)">
+              {{ hint }}
+            </button>
+          }
+          @for (hint of tableHints(); track hint) {
+            <button type="button" class="props__hint" (click)="appendToFormula(hint)">
+              {{ hint }}
+            </button>
+          }
+        </div>
+      }
+
+      <p class="props__note">
+        Arithmetic with <code>+ - * / ( )</code>, plus
+        <code>sum avg min max count round if abs</code>. Sum a table column with
+        <code>sum(tableName.columnName)</code>.
+      </p>
+    }
+
+    <!-- Table ---------------------------------------------------------------- -->
+    @if (isTable()) {
+      <mat-divider />
+      <h3 class="props__group">Rows</h3>
+
+      <div class="props__pair">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Minimum rows</mat-label>
+          <input
+            matInput
+            type="number"
+            [ngModel]="selected.table.minRows"
+            (ngModelChange)="patchTable({ minRows: toNumber($event) })"
+            data-prop="minRows"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Maximum rows</mat-label>
+          <input
+            matInput
+            type="number"
+            [ngModel]="selected.table.maxRows"
+            (ngModelChange)="patchTable({ maxRows: toNumber($event) })"
+            data-prop="maxRows"
+          />
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="props__field">
+        <mat-label>Add button text</mat-label>
+        <input
+          matInput
+          [ngModel]="selected.table.addRowLabel"
+          (ngModelChange)="patchTable({ addRowLabel: $event || null })"
+          placeholder="Add a row"
+          data-prop="addRowLabel"
+        />
+      </mat-form-field>
+
+      <div class="props__toggles">
+        <mat-slide-toggle
+          [ngModel]="selected.table.allowAddRows !== false"
+          (ngModelChange)="patchTable({ allowAddRows: $event })"
+          data-prop="allowAddRows"
+        >
+          Rows can be added
+        </mat-slide-toggle>
+
+        <mat-slide-toggle
+          [ngModel]="selected.table.allowDeleteRows !== false"
+          (ngModelChange)="patchTable({ allowDeleteRows: $event })"
+          data-prop="allowDeleteRows"
+        >
+          Rows can be removed
+        </mat-slide-toggle>
+      </div>
+
+      <mat-divider />
+      <h3 class="props__group">Columns</h3>
+
+      @if (selected.columns.length === 0) {
+        <p class="props__error" data-columns-empty>
+          A table needs at least one column before it can be saved.
+        </p>
+      }
+
+      <div class="props__columns">
+        @for (column of selected.columns; track column.uid) {
+          <div class="props__column" [attr.data-column]="column.fieldName">
+            <button
+              type="button"
+              class="props__column-open"
+              (click)="store.selectField(column.uid)"
+            >
+              <span class="props__column-label">{{ column.label }}</span>
+              <code>{{ column.fieldName }}</code>
+            </button>
+
+            <button
+              type="button"
+              mat-icon-button
+              matTooltip="Move up"
+              [disabled]="$first"
+              (click)="store.moveColumn(selected.uid, $index, $index - 1)"
+            >
+              <mat-icon>arrow_upward</mat-icon>
+            </button>
+
+            <button
+              type="button"
+              mat-icon-button
+              matTooltip="Move down"
+              [disabled]="$last"
+              (click)="store.moveColumn(selected.uid, $index, $index + 1)"
+            >
+              <mat-icon>arrow_downward</mat-icon>
+            </button>
+
+            <button
+              type="button"
+              mat-icon-button
+              matTooltip="Remove this column"
+              (click)="store.removeColumn(column.uid)"
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        }
+      </div>
+
+      <button
+        type="button"
+        mat-stroked-button
+        class="props__add-option"
+        [matMenuTriggerFor]="columnMenu"
+        data-action="add-column"
+      >
+        <mat-icon>add</mat-icon>
+        Add a column
+      </button>
+
+      <mat-menu #columnMenu="matMenu">
+        @for (option of columnTypes(); track option.type) {
+          <button
+            mat-menu-item
+            type="button"
+            (click)="addColumn(option.type)"
+            [attr.data-add-column]="option.type"
+          >
+            <mat-icon>{{ option.icon }}</mat-icon>
+            {{ option.label }}
+          </button>
+        }
+      </mat-menu>
+    }
+
+    @if (canTotal()) {
+      <mat-divider />
+      <div class="props__toggles">
+        <mat-slide-toggle
+          [ngModel]="selected.table.showTotal === true"
+          (ngModelChange)="patchTable({ showTotal: $event })"
+          data-prop="showTotal"
+        >
+          Show a total under this column
+        </mat-slide-toggle>
+      </div>
+    }
+
+    <!-- Choices ------------------------------------------------------------- -->
+    @if (needsOptions()) {
+      <mat-divider />
+      <h3 class="props__group">Choices</h3>
+
+      <mat-form-field appearance="outline" class="props__field">
+        <mat-label>Master list</mat-label>
+        <mat-select
+          [ngModel]="selected.masterCode"
+          (ngModelChange)="onMasterChanged($event)"
+          data-prop="masterCode"
+        >
+          <mat-option [value]="null">— fixed choices instead —</mat-option>
+          @for (master of masterList(); track master.id) {
+            <mat-option [value]="master.code">{{ master.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>
+          A master list stays live: add a value there and every form using it has it.
+        </mat-hint>
+      </mat-form-field>
+
+      <!-- Phase 10: cascading choice ------------------------------------------ -->
+      @if (selected.masterCode && parentList(); as parent) {
+        <mat-form-field appearance="outline" class="props__field">
+          <mat-label>Depends on</mat-label>
+          <mat-select
+            [ngModel]="selected.dependsOn ?? null"
+            (ngModelChange)="patch({ dependsOn: $event || null })"
+            data-prop="dependsOn"
+          >
+            <mat-option [value]="null">— offer every value —</mat-option>
+            @for (candidate of dependsOnCandidates(); track candidate.uid) {
+              <mat-option [value]="candidate.fieldName">
+                {{ candidate.label }} ({{ candidate.fieldName }})
+              </mat-option>
+            }
+          </mat-select>
+          <mat-hint>
+            This list hangs off {{ parent.name }}. Pick the field where {{ parent.name }} is
+            chosen, and only the values under that choice are offered.
+          </mat-hint>
+        </mat-form-field>
+
+        @if (dependsOnCandidates().length === 0) {
+          <p class="props__note" data-depends-none>
+            No field on this form reads the {{ parent.name }} list yet. Add one, then come back.
+          </p>
+        }
+      } @else if (selected.dependsOn) {
+        <p class="props__error" data-depends-stale>
+          This field depends on '{{ selected.dependsOn }}', but its list no longer hangs off
+          another list.
+          <button type="button" mat-button (click)="patch({ dependsOn: null })">Remove</button>
+        </p>
+      }
+
+      @if (!selected.masterCode) {
+        <div class="props__options">
+          @for (option of selected.staticOptions; track $index) {
+            <div class="props__option">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Stored value</mat-label>
+                <input
+                  matInput
+                  [ngModel]="option.value"
+                  (ngModelChange)="onOptionValueChanged($index, $event)"
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Shown as</mat-label>
+                <input
+                  matInput
+                  [ngModel]="option.label"
+                  (ngModelChange)="updateOption($index, { label: $event })"
+                />
+              </mat-form-field>
+
+              <button
+                type="button"
+                mat-icon-button
+                matTooltip="Remove this choice"
+                (click)="removeOption($index)"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          }
+
+          <button
+            type="button"
+            mat-stroked-button
+            class="props__add-option"
+            (click)="addOption()"
+          >
+            <mat-icon>add</mat-icon>
+            Add a choice
+          </button>
+        </div>
+      }
+    }
+
+    <!-- Phase 10: person --------------------------------------------------- -->
+    @if (isUser()) {
+      <mat-divider />
+      <h3 class="props__group">People offered</h3>
+
+      <mat-form-field appearance="outline" class="props__field">
+        <mat-label>Only people holding</mat-label>
+        <mat-select
+          [ngModel]="selected.userRoleId ?? null"
+          (ngModelChange)="patch({ userRoleId: $event || null })"
+          data-prop="userRoleId"
+        >
+          <mat-option [value]="null">— everybody who is active —</mat-option>
+          @for (role of roleOptions(); track role.id) {
+            <mat-option [value]="role.id">{{ role.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>
+          The answer is the person. An approval step can be routed to whoever is chosen here.
+        </mat-hint>
+      </mat-form-field>
+    }
+
+    <!-- Validation ---------------------------------------------------------- -->
+    @if (isText() || isNumeric()) {
+      <mat-divider />
+      <h3 class="props__group">Validation</h3>
+
+      @if (isText()) {
+        <div class="props__pair">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Minimum length</mat-label>
+            <input
+              matInput
+              type="number"
+              [ngModel]="selected.validation.minLength"
+              (ngModelChange)="patchValidation({ minLength: toNumber($event) })"
+              data-prop="minLength"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Maximum length</mat-label>
+            <input
+              matInput
+              type="number"
+              [ngModel]="selected.validation.maxLength"
+              (ngModelChange)="patchValidation({ maxLength: toNumber($event) })"
+              data-prop="maxLength"
+            />
+          </mat-form-field>
+        </div>
+      }
+
+      @if (isNumeric()) {
+        <div class="props__pair">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Minimum</mat-label>
+            <input
+              matInput
+              type="number"
+              [ngModel]="selected.validation.minimum"
+              (ngModelChange)="patchValidation({ minimum: toNumber($event) })"
+              data-prop="minimum"
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Maximum</mat-label>
+            <input
+              matInput
+              type="number"
+              [ngModel]="selected.validation.maximum"
+              (ngModelChange)="patchValidation({ maximum: toNumber($event) })"
+              data-prop="maximum"
+            />
+          </mat-form-field>
+        </div>
+      }
+
+      @if (isDecimal()) {
+        <mat-form-field appearance="outline" class="props__field">
+          <mat-label>Decimal places</mat-label>
+          <input
+            matInput
+            type="number"
+            [ngModel]="selected.validation.decimalPlaces"
+            (ngModelChange)="patchValidation({ decimalPlaces: toNumber($event) })"
+            data-prop="decimalPlaces"
+          />
+          <mat-hint>Two when left blank.</mat-hint>
+        </mat-form-field>
+      }
+    }
+  </div>
+} @else if (section(); as selected) {
+  <div class="props">
+    <header class="props__head">
+      <h2>Section</h2>
+      <button
+        type="button"
+        mat-icon-button
+        matTooltip="Close"
+        (click)="store.clearSelection()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Title</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.title"
+        (ngModelChange)="patchSection({ title: $event })"
+        data-prop="sectionTitle"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Code</mat-label>
+      <input
+        matInput
+        [ngModel]="selected.code"
+        (ngModelChange)="onSectionCodeChanged($event)"
+        data-prop="sectionCode"
+      />
+      <mat-hint>How a workflow step will refer to this section.</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="props__field">
+      <mat-label>Description</mat-label>
+      <textarea
+        matInput
+        rows="2"
+        [ngModel]="selected.description"
+        (ngModelChange)="patchSection({ description: $event || null })"
+      ></textarea>
+    </mat-form-field>
+
+    <div class="props__toggles">
+      <mat-slide-toggle
+        [ngModel]="selected.isCollapsible"
+        (ngModelChange)="patchSection({ isCollapsible: $event })"
+        data-prop="isCollapsible"
+      >
+        Collapsible
+      </mat-slide-toggle>
+
+      @if (selected.isCollapsible) {
+        <mat-slide-toggle
+          [ngModel]="selected.isCollapsedByDefault"
+          (ngModelChange)="patchSection({ isCollapsedByDefault: $event })"
+        >
+          Starts collapsed
+        </mat-slide-toggle>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="props props--empty">
+    <mat-icon>touch_app</mat-icon>
+    <p>Select a field or a section heading to edit it.</p>
+  </div>
+}

@@ -1,0 +1,280 @@
+{
+  "_comment": "Employee Training Request, the second Phase 9 acceptance test. Routed to the requester's own line manager, then to HR when the cost is high. This file IS the module.",
+  "module": {
+    "code": "EMPLOYEE_TRAINING",
+    "name": "Employee Training",
+    "description": "Requests to attend internal and external training courses.",
+    "icon": "school"
+  },
+  "masters": [
+    {
+      "code": "TRAINING_TYPE",
+      "name": "Training Type",
+      "description": "Kinds of training.",
+      "items": [
+        [
+          "INDUCTION",
+          "Induction"
+        ],
+        [
+          "REFRESHER",
+          "Refresher"
+        ],
+        [
+          "STATUTORY",
+          "Statutory"
+        ],
+        [
+          "JOB_SPECIFIC",
+          "Job specific"
+        ]
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "name": "HR Approver",
+      "description": "Approves training spend above the line manager's limit.",
+      "permissions": [
+        "module.read",
+        "form.read",
+        "master.read",
+        "submission.create",
+        "submission.read.own",
+        "submission.approve"
+      ]
+    }
+  ],
+  "form": {
+    "code": "EMPLOYEE_TRAINING_REQUEST",
+    "name": "Employee Training Request",
+    "description": "Ask to attend a training course, with its cost.",
+    "instructions": "External courses need the provider's name. Requests above 20,000 also go to HR.",
+    "structure": {
+      "sections": [
+        {
+          "code": "COURSE",
+          "title": "Course",
+          "displayOrder": 10,
+          "isCollapsible": false,
+          "rows": [
+            {
+              "displayOrder": 10,
+              "fields": [
+                {
+                  "componentType": "dropdown",
+                  "fieldName": "trainingType",
+                  "label": "Training type",
+                  "columnSpan": 4,
+                  "displayOrder": 10,
+                  "isRequired": true,
+                  "masterCode": "TRAINING_TYPE"
+                },
+                {
+                  "componentType": "textbox",
+                  "fieldName": "courseTitle",
+                  "label": "Course title",
+                  "columnSpan": 8,
+                  "displayOrder": 20,
+                  "isRequired": true,
+                  "validation": {
+                    "maxLength": 200
+                  }
+                }
+              ]
+            },
+            {
+              "displayOrder": 20,
+              "fields": [
+                {
+                  "componentType": "date",
+                  "fieldName": "courseStartDate",
+                  "label": "Starts",
+                  "columnSpan": 4,
+                  "displayOrder": 10,
+                  "isRequired": true
+                },
+                {
+                  "componentType": "number",
+                  "fieldName": "courseDays",
+                  "label": "Days",
+                  "columnSpan": 4,
+                  "displayOrder": 20,
+                  "isRequired": true,
+                  "validation": {
+                    "minimum": 1,
+                    "maximum": 60
+                  }
+                },
+                {
+                  "componentType": "checkbox",
+                  "fieldName": "isExternal",
+                  "label": "External course",
+                  "columnSpan": 4,
+                  "displayOrder": 30
+                }
+              ]
+            },
+            {
+              "displayOrder": 30,
+              "fields": [
+                {
+                  "componentType": "textbox",
+                  "fieldName": "providerName",
+                  "label": "Provider",
+                  "columnSpan": 12,
+                  "displayOrder": 10,
+                  "isHidden": true,
+                  "validation": {
+                    "maxLength": 200
+                  },
+                  "helpText": "Shown and required for an external course."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "COST",
+          "title": "Cost",
+          "displayOrder": 20,
+          "isCollapsible": false,
+          "rows": [
+            {
+              "displayOrder": 10,
+              "fields": [
+                {
+                  "componentType": "decimal",
+                  "fieldName": "courseFee",
+                  "label": "Course fee",
+                  "columnSpan": 3,
+                  "displayOrder": 10,
+                  "isRequired": true,
+                  "validation": {
+                    "minimum": 0,
+                    "decimalPlaces": 2
+                  }
+                },
+                {
+                  "componentType": "decimal",
+                  "fieldName": "travelCost",
+                  "label": "Travel",
+                  "columnSpan": 3,
+                  "displayOrder": 20,
+                  "validation": {
+                    "minimum": 0,
+                    "decimalPlaces": 2
+                  }
+                },
+                {
+                  "componentType": "decimal",
+                  "fieldName": "stayCost",
+                  "label": "Accommodation",
+                  "columnSpan": 3,
+                  "displayOrder": 30,
+                  "validation": {
+                    "minimum": 0,
+                    "decimalPlaces": 2
+                  }
+                },
+                {
+                  "componentType": "decimal",
+                  "fieldName": "totalCost",
+                  "label": "Total cost",
+                  "columnSpan": 3,
+                  "displayOrder": 40,
+                  "isReadOnly": true,
+                  "formula": "courseFee + travelCost + stayCost",
+                  "validation": {
+                    "decimalPlaces": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "REASON",
+          "title": "Why",
+          "displayOrder": 30,
+          "isCollapsible": false,
+          "rows": [
+            {
+              "displayOrder": 10,
+              "fields": [
+                {
+                  "componentType": "textarea",
+                  "fieldName": "justification",
+                  "label": "How this helps the job",
+                  "columnSpan": 12,
+                  "displayOrder": 10,
+                  "isRequired": true,
+                  "validation": {
+                    "maxLength": 2000
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "code": "EXTERNAL_NEEDS_PROVIDER",
+          "name": "An external course names its provider",
+          "priority": 10,
+          "isActive": true,
+          "condition": {
+            "condition": {
+              "field": "isExternal",
+              "operator": "equals",
+              "value": "true"
+            }
+          },
+          "actions": [
+            {
+              "kind": "field",
+              "target": "providerName",
+              "action": "show"
+            },
+            {
+              "kind": "field",
+              "target": "providerName",
+              "action": "require"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "code": "EMPLOYEE_TRAINING_APPROVAL",
+    "name": "Training request approval",
+    "steps": [
+      {
+        "sequence": 1,
+        "name": "Line manager",
+        "approverKind": "reportingManager",
+        "slaDays": 2
+      },
+      {
+        "sequence": 2,
+        "name": "HR approval",
+        "approverKind": "role",
+        "approverRole": "HR Approver",
+        "slaDays": 3,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "totalCost",
+                "operator": "greaterThan",
+                "value": "20000"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

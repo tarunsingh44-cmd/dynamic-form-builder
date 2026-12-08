@@ -1,0 +1,162 @@
+@if (store.sections().length === 0) {
+  <div class="canvas__empty">
+    <mat-icon>dashboard_customize</mat-icon>
+    <p>This form has no sections yet.</p>
+    <button mat-flat-button color="primary" type="button" (click)="store.addSection()">
+      Add the first section
+    </button>
+  </div>
+} @else {
+  <div
+    class="canvas"
+    cdkDropList
+    [id]="sectionsListId"
+    [cdkDropListData]="store.sections()"
+    (cdkDropListDropped)="onSectionDrop($event)"
+  >
+    @for (section of store.sections(); track section.uid) {
+      <section
+        class="section"
+        cdkDrag
+        [class.section--selected]="store.selectedSectionUid() === section.uid"
+        [attr.data-section]="section.code"
+      >
+        <header class="section__head" (click)="store.selectSection(section.uid)">
+          <mat-icon class="section__grip" cdkDragHandle>drag_indicator</mat-icon>
+
+          <div class="section__titles">
+            <h3>{{ section.title || 'Untitled section' }}</h3>
+            <code>{{ section.code }}</code>
+            @if (section.isCollapsible) {
+              <mat-icon
+                class="section__flag"
+                matTooltip="Collapsible for the person filling it in"
+              >
+                unfold_more
+              </mat-icon>
+            }
+          </div>
+
+          <span class="section__spacer"></span>
+
+          <button
+            type="button"
+            mat-icon-button
+            [matMenuTriggerFor]="sectionMenu"
+            (click)="$event.stopPropagation()"
+            aria-label="Section actions"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+
+          <mat-menu #sectionMenu="matMenu">
+            <button mat-menu-item type="button" (click)="store.addRow(section.uid)">
+              <mat-icon>table_rows</mat-icon>
+              Add a row
+            </button>
+            <button mat-menu-item type="button" (click)="store.duplicateSection(section.uid)">
+              <mat-icon>content_copy</mat-icon>
+              Duplicate section
+            </button>
+            <button mat-menu-item type="button" (click)="store.removeSection(section.uid)">
+              <mat-icon>delete</mat-icon>
+              Delete section
+            </button>
+          </mat-menu>
+        </header>
+
+        @if (store.errorsForSection(section.uid); as sectionErrors) {
+          @if (sectionErrors.length > 0) {
+            <ul class="section__errors">
+              @for (error of sectionErrors; track error) {
+                <li>{{ error }}</li>
+              }
+            </ul>
+          }
+        }
+
+        <div
+          class="section__rows"
+          cdkDropList
+          [id]="'section-' + section.uid"
+          [cdkDropListData]="section"
+          [cdkDropListConnectedTo]="store.sectionListIds()"
+          (cdkDropListDropped)="onRowDrop($event)"
+        >
+          @for (row of section.rows; track row.uid) {
+            <div class="row" cdkDrag>
+              <div class="row__grip" cdkDragHandle matTooltip="Drag to move this row">
+                <mat-icon>drag_indicator</mat-icon>
+              </div>
+
+              <div
+                class="row__fields"
+                cdkDropList
+                cdkDropListOrientation="horizontal"
+                [id]="'row-' + row.uid"
+                [cdkDropListData]="row"
+                [cdkDropListConnectedTo]="fieldSources()"
+                (cdkDropListDropped)="onFieldDrop($event)"
+                [attr.data-row]="row.uid"
+              >
+                @for (field of row.fields; track field.uid) {
+                  <div class="row__cell" cdkDrag [style]="spanStyle(field.columnSpan)">
+                    <app-builder-field-card
+                      [field]="field"
+                      [masterOptions]="store.masterOptions()"
+                      [selected]="isFieldSelected(field)"
+                      [errors]="store.errorsForField(field.uid)"
+                      (select)="store.selectField(field.uid)"
+                      (duplicate)="store.duplicateField(field.uid)"
+                      (remove)="store.removeField(field.uid)"
+                    />
+                  </div>
+                }
+
+                @if (rowIsEmpty(row)) {
+                  <p class="row__placeholder">Drop a field here</p>
+                }
+              </div>
+
+              <button
+                type="button"
+                mat-icon-button
+                class="row__delete"
+                matTooltip="Delete this row"
+                (click)="store.removeRow(row.uid)"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+
+              @if (usedColumns(row) > 12) {
+                <p class="row__warn" matTooltip="The widths in this row add up to more than 12">
+                  <mat-icon>warning</mat-icon>
+                </p>
+              }
+            </div>
+          }
+
+          <button
+            type="button"
+            mat-stroked-button
+            class="section__add-row"
+            (click)="store.addRow(section.uid)"
+          >
+            <mat-icon>add</mat-icon>
+            Add a row
+          </button>
+        </div>
+      </section>
+    }
+
+    <button
+      type="button"
+      mat-stroked-button
+      class="canvas__add-section"
+      (click)="store.addSection()"
+    >
+      <mat-icon>add</mat-icon>
+      Add a section
+    </button>
+  </div>
+}

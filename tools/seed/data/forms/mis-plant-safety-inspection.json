@@ -1,0 +1,153 @@
+{
+  "module": "MIS",
+  "code": "MIS_PLANT_SAFETY_INSPECTION",
+  "name": "Plant Safety Inspection",
+  "description": "Recommendations from plant safety inspections and how many have been complied with.",
+  "instructions": "Plant safety inspections (PSI): no. of recommendations from plant safety inspections, e.g. coupling guard, motor guard, earthing rods, OHC equipment, electrical fittings, PPE. Attach the list of pending points to the record.",
+  "displayOrder": 30,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PSI",
+        "title": "Plant safety inspections (PSI)",
+        "description": null,
+        "displayOrder": 160,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 90,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "inspectionRounds",
+                "label": "No. of inspection rounds",
+                "columnSpan": 4,
+                "displayOrder": 60,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "observations",
+                "label": "No. of observations",
+                "columnSpan": 4,
+                "displayOrder": 70,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "preCumulative",
+                "label": "Previous cumulative",
+                "columnSpan": 4,
+                "displayOrder": 80,
+                "helpText": "The cumulative figure from last month’s report (0 in the first month of the year).",
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 130,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "cumulative",
+                "label": "Cumulative",
+                "columnSpan": 4,
+                "displayOrder": 100,
+                "isReadOnly": true,
+                "formula": "observations + preCumulative"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "complied",
+                "label": "Complied",
+                "columnSpan": 4,
+                "displayOrder": 110,
+                "helpText": "Cumulative recommendations closed.",
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "pending",
+                "label": "Pending",
+                "columnSpan": 4,
+                "displayOrder": 120,
+                "isReadOnly": true,
+                "formula": "cumulative - complied"
+              }
+            ]
+          },
+          {
+            "displayOrder": 150,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "pendingCommunicated",
+                "label": "Details of pending points have been communicated to the concerned department for corrective action",
+                "columnSpan": 12,
+                "displayOrder": 140
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

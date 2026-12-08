@@ -1,0 +1,223 @@
+@use '@angular/material' as mat;
+@use './theme-colors' as brand;
+
+// ---------------------------------------------------------------------------
+// Phase 10 — the mySetu look: corporate blue with a teal accent, a navy
+// sidebar, a soft grey page and white cards that lift slightly off it.
+//
+// Colours are defined ONCE, here, as tokens. Components read the tokens (or the
+// Material system variables generated from the same palette), so re-branding a
+// tenant is editing this block, not hunting through feature styles.
+// ---------------------------------------------------------------------------
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  // Rounder, calmer controls than the defaults, everywhere at once.
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 10px,
+      outlined-container-shape: 10px,
+      protected-container-shape: 10px,
+      text-container-shape: 10px,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      outlined-container-shape: 14px,
+      outlined-outline-color: #e3e7ef,
+      elevated-container-shape: 14px,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 10px,
+      outlined-outline-color: #cdd4df,
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 16px,
+    )
+  );
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      content-background-color: #f3f5f9,
+    )
+  );
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: #ffffff,
+    )
+  );
+
+  height: 100%;
+}
+
+:root {
+  // Surfaces
+  --fe-page: #f3f5f9;
+  --fe-surface: #ffffff;
+  --fe-border: #e3e7ef;
+  --fe-radius: 14px;
+  --fe-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.08);
+  --fe-shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.06);
+
+  // Ink
+  --fe-text-strong: #1b2433;
+  --fe-text: #3a4254;
+  --fe-text-muted: #6b7385;
+
+  // Brand
+  --fe-brand: #1f4e9d;
+  --fe-brand-strong: #173c7a;
+  --fe-brand-soft: #e8effb;
+  --fe-accent: #0f9d8a;
+  --fe-accent-soft: #e2f5f2;
+
+  // Navigation
+  --fe-nav-bg: #0f1e3d;
+  --fe-nav-bg-end: #132a55;
+  --fe-nav-text: rgba(255, 255, 255, 0.76);
+  --fe-nav-muted: rgba(255, 255, 255, 0.45);
+  --fe-nav-hover: rgba(255, 255, 255, 0.06);
+  --fe-nav-active: rgba(255, 255, 255, 0.11);
+
+  // Status — always shown with an icon or a word, never colour alone.
+  --fe-success-bg: #e7f6ec;
+  --fe-success-fg: #146c2e;
+  --fe-warn-bg: #fff4e0;
+  --fe-warn-fg: #8a5300;
+  --fe-danger-bg: #fdecec;
+  --fe-danger-fg: #b42318;
+  --fe-info-bg: #e8f1fd;
+  --fe-info-fg: #1f4e9d;
+  --fe-neutral-bg: #eef1f5;
+  --fe-neutral-fg: #4a5468;
+
+  // Charts: one series hue, recessive grid and axis.
+  --fe-chart-series: #2a78d6;
+  --fe-chart-grid: #e6e9ef;
+  --fe-chart-axis: #c7ccd6;
+}
+
+body {
+  // One designed scheme. The navy sidebar and the tinted page were chosen for
+  // light; following the OS into dark would put them on colours nobody checked.
+  color-scheme: light;
+
+  height: 100%;
+  margin: 0;
+  background-color: var(--fe-page);
+  color: var(--fe-text);
+  font: var(--mat-sys-body-medium);
+  font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// Cards sit on the grey page with a soft lift rather than a hard outline.
+.mat-mdc-card-outlined {
+  box-shadow: var(--fe-shadow-sm);
+}
+
+// Table headers read as headers.
+.mat-mdc-header-cell {
+  color: var(--fe-text-muted);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mat-mdc-row:hover .mat-mdc-cell {
+  background: #f8fafc;
+}
+
+// ---------------------------------------------------------------------------
+// Snackbar tones used by NotificationService.
+// ---------------------------------------------------------------------------
+.fe-snack-error {
+  --mdc-snackbar-container-color: var(--mat-sys-error-container);
+  --mdc-snackbar-supporting-text-color: var(--mat-sys-on-error-container);
+  --mat-snack-bar-button-color: var(--mat-sys-on-error-container);
+}
+
+.fe-snack-success {
+  --mdc-snackbar-container-color: #146c2e;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+// ---------------------------------------------------------------------------
+// Shared page helpers. Kept tiny on purpose: the dynamic renderer in Phase 3
+// generates markup, so layout primitives it relies on belong here rather than
+// being duplicated per feature.
+// ---------------------------------------------------------------------------
+.fe-page-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fe-text-strong);
+}
+
+.fe-page-subtitle {
+  margin: 0 0 20px;
+  max-width: 75ch;
+  color: var(--fe-text-muted);
+}
+
+.fe-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Phase 10 — one status chip for pages that do not carry their own.
+.fe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  background: var(--fe-neutral-bg);
+  color: var(--fe-neutral-fg);
+
+  &[data-tone='info'] {
+    background: var(--fe-info-bg);
+    color: var(--fe-info-fg);
+  }
+
+  &[data-tone='success'] {
+    background: var(--fe-success-bg);
+    color: var(--fe-success-fg);
+  }
+
+  &[data-tone='warn'] {
+    background: var(--fe-warn-bg);
+    color: var(--fe-warn-fg);
+  }
+
+  &[data-tone='danger'] {
+    background: var(--fe-danger-bg);
+    color: var(--fe-danger-fg);
+  }
+}

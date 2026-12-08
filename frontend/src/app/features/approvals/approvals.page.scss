@@ -1,0 +1,166 @@
+.apr__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/** The row lives in a div INSIDE the card — mat-card wins a display fight on the host. */
+.apr__filters {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.apr__filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.apr__search {
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 340px;
+}
+
+.apr__table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.apr__table {
+  width: 100%;
+}
+
+.apr__row {
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--mat-sys-primary) 6%, transparent);
+  }
+}
+
+.apr__row--late {
+  background: color-mix(in srgb, var(--mat-sys-error) 5%, transparent);
+}
+
+.apr__ref {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.apr__round {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: color-mix(in srgb, #ed6c02 18%, transparent);
+  color: #b45309;
+  white-space: nowrap;
+}
+
+.apr__form {
+  display: block;
+  font-weight: 500;
+}
+
+.apr__module {
+  display: block;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.apr__warn-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+/** Same chip as the submissions list, same tone names. */
+.apr__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  &[data-tone='neutral'] {
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent);
+  }
+
+  &[data-tone='danger'] {
+    background: color-mix(in srgb, var(--mat-sys-error) 16%, transparent);
+    color: var(--mat-sys-error);
+  }
+}
+
+.apr__loading {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.apr__empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    max-width: 52ch;
+    opacity: 0.75;
+  }
+}
+
+/* Phase 10 — the override view. */
+.apr__override-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--fe-info-bg, #e8f1fd);
+  color: var(--fe-info-fg, #1f4e9d);
+  font-size: 13px;
+
+  mat-icon {
+    flex: 0 0 auto;
+  }
+}
+
+.apr__override {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--fe-warn-bg, #fff4e0);
+  color: var(--fe-warn-fg, #8a5300);
+}

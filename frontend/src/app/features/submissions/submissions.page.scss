@@ -1,0 +1,174 @@
+.subs__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/**
+ * The row lives in a plain div INSIDE the card, not on the card itself.
+ * mat-card sets its own display and flex-direction, and a `display: flex` on the
+ * host loses that fight — which is how the filter bar ended up as a centred
+ * column with a search box four hundred pixels tall. Found in a screenshot.
+ */
+.subs__filters {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.subs__filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.subs__scope {
+  display: inline-flex;
+
+  button {
+    border-radius: 0;
+
+    &:first-child {
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+
+    &:last-child {
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+      margin-left: -1px;
+    }
+  }
+}
+
+.subs__scope--on {
+  background: color-mix(in srgb, var(--mat-sys-primary) 14%, transparent);
+  font-weight: 600;
+}
+
+.subs__search {
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 340px;
+}
+
+.subs__table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.subs__table {
+  width: 100%;
+}
+
+.subs__row {
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--mat-sys-primary) 6%, transparent);
+  }
+}
+
+.subs__ref {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.subs__form {
+  display: block;
+  font-weight: 500;
+}
+
+.subs__module {
+  display: block;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.subs__muted {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.subs__clip {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+/**
+ * One chip, coloured from the status table in submission.models.ts. Phase 8's
+ * approval states get their colours by adding a row there, not by editing this.
+ */
+.subs__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  &[data-tone='neutral'] {
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent);
+  }
+
+  &[data-tone='info'] {
+    background: color-mix(in srgb, var(--mat-sys-primary) 16%, transparent);
+    color: var(--mat-sys-primary);
+  }
+
+  &[data-tone='success'] {
+    background: color-mix(in srgb, #2e7d32 18%, transparent);
+    color: #1b5e20;
+  }
+
+  &[data-tone='warn'] {
+    background: color-mix(in srgb, #ed6c02 20%, transparent);
+    color: #b45309;
+  }
+
+  &[data-tone='danger'] {
+    background: color-mix(in srgb, var(--mat-sys-error) 16%, transparent);
+    color: var(--mat-sys-error);
+  }
+}
+
+.subs__loading {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.subs__empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    max-width: 52ch;
+    opacity: 0.75;
+  }
+}

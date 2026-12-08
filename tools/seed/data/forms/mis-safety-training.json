@@ -1,0 +1,301 @@
+{
+  "module": "MIS",
+  "code": "MIS_SAFETY_TRAINING",
+  "name": "Safety Training",
+  "description": "Safety training programmes this month, training hours, and the training index for direct and indirect employees.",
+  "instructions": "Total training hours = participants × training hours. Training index = cumulative training hours × 100 ÷ cumulative man-hours worked (from the Man Power report).",
+  "displayOrder": 90,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "TRAINING",
+        "title": "Safety training",
+        "description": null,
+        "displayOrder": 190,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 140,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "trainingLog",
+                "label": "Training programmes",
+                "columnSpan": 12,
+                "displayOrder": 130,
+                "isRequired": true,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 50,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add programme"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "trainingProgramme",
+                    "label": "Training programme",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "masterCode": "TRAINING_TYPE"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "participants",
+                    "label": "No. of participants",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "trainingHours",
+                    "label": "Training hours",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 1
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "totalTrainingHours",
+                    "label": "Total training hours",
+                    "columnSpan": 12,
+                    "displayOrder": 90,
+                    "helpText": "Participants × training hours.",
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 1
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "previousTrainingHours",
+                    "label": "Previous training hours",
+                    "columnSpan": 12,
+                    "displayOrder": 100,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 1
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "targetGroup",
+                    "label": "Target group (level of participants)",
+                    "columnSpan": 12,
+                    "displayOrder": 110,
+                    "masterCode": "EMPLOYEE_GROUP"
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "remarks",
+                    "label": "Remarks",
+                    "columnSpan": 12,
+                    "displayOrder": 120,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 180,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "totalParticipants",
+                "label": "Participants this month",
+                "columnSpan": 4,
+                "displayOrder": 150,
+                "isReadOnly": true,
+                "formula": "sum(trainingLog.participants)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingHoursMonth",
+                "label": "Training hours this month",
+                "columnSpan": 4,
+                "displayOrder": 160,
+                "isReadOnly": true,
+                "formula": "sum(trainingLog.totalTrainingHours)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "cumulativeTrainingHours",
+                "label": "Cumulative training hours",
+                "columnSpan": 4,
+                "displayOrder": 170,
+                "isReadOnly": true,
+                "formula": "sum(trainingLog.totalTrainingHours) + sum(trainingLog.previousTrainingHours)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "SUMMARY",
+        "title": "Direct / indirect summary",
+        "description": "Cumulative figures; man-hours come from the Man Power report.",
+        "displayOrder": 290,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 220,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "cumTrainingHoursDirect",
+                "label": "Cumulative training hours – direct employees",
+                "columnSpan": 6,
+                "displayOrder": 200,
+                "validation": {
+                  "minimum": 0,
+                  "decimalPlaces": 1
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "cumTrainingHoursIndirect",
+                "label": "Cumulative training hours – indirect employees",
+                "columnSpan": 6,
+                "displayOrder": 210,
+                "validation": {
+                  "minimum": 0,
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 250,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "cumManHoursDirect",
+                "label": "Cumulative man-hours worked – direct",
+                "columnSpan": 6,
+                "displayOrder": 230,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "cumManHoursIndirect",
+                "label": "Cumulative man-hours worked – indirect",
+                "columnSpan": 6,
+                "displayOrder": 240,
+                "validation": {
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 280,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingIndexDirect",
+                "label": "Training index – direct employees",
+                "columnSpan": 6,
+                "displayOrder": 260,
+                "isReadOnly": true,
+                "formula": "round(if(cumManHoursDirect > 0, cumTrainingHoursDirect * 100 / cumManHoursDirect, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingIndexIndirect",
+                "label": "Training index – indirect employees",
+                "columnSpan": 6,
+                "displayOrder": 270,
+                "isReadOnly": true,
+                "formula": "round(if(cumManHoursIndirect > 0, cumTrainingHoursIndirect * 100 / cumManHoursIndirect, 0), 2)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

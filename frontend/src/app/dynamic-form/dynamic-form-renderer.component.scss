@@ -1,0 +1,141 @@
+:host {
+  display: block;
+}
+
+.dfr__head {
+  margin-bottom: 20px;
+}
+
+.dfr__title {
+  margin: 0 0 4px;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+}
+
+.dfr__description {
+  margin: 0;
+  max-width: 75ch;
+  opacity: 0.75;
+}
+
+.dfr__instructions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
+  font-size: 13px;
+  max-width: 85ch;
+
+  mat-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: var(--mat-sys-primary);
+  }
+}
+
+.dfr__section {
+  margin-bottom: 20px;
+}
+
+.dfr__section--plain {
+  padding: 16px 18px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 10px;
+  background: var(--mat-sys-surface);
+}
+
+.dfr__section-title {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dfr__section-description {
+  margin: 0 0 10px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.dfr__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+/*
+  A 12-column grid. Each cell claims --span of the 12 and wraps when it cannot fit,
+  so a wide layout designed on a desktop degrades to one column on a phone rather
+  than overflowing sideways.
+*/
+.dfr__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.dfr__cell {
+  --span: 12;
+  flex: 1 1 calc((var(--span) / 12) * 100% - 16px);
+  min-width: min(240px, 100%);
+  margin-bottom: 16px;
+}
+
+.dfr__empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+  border: 1px dashed var(--mat-sys-outline-variant);
+  border-radius: 10px;
+
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 599px) {
+  .dfr__cell {
+    flex: 1 1 100%;
+  }
+}
+
+
+/* ---- Phase 9: sections as tabs */
+
+.dfr__tabs {
+  margin-top: 8px;
+}
+
+.dfr__tab-body {
+  padding: 16px 2px 8px;
+}
+
+.dfr__tab-errors {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--mat-sys-error, #b3261e);
+  color: var(--mat-sys-on-error, #fff);
+}

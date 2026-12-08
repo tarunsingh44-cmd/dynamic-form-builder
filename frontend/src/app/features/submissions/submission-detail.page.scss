@@ -1,0 +1,275 @@
+.view__loading {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.view__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--mat-sys-primary);
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.view__ref {
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+
+.view__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.view__head-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.view__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &[data-tone='neutral'] {
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent);
+  }
+
+  &[data-tone='info'] {
+    background: color-mix(in srgb, var(--mat-sys-primary) 16%, transparent);
+    color: var(--mat-sys-primary);
+  }
+
+  &[data-tone='success'] {
+    background: color-mix(in srgb, #2e7d32 18%, transparent);
+    color: #1b5e20;
+  }
+
+  &[data-tone='warn'] {
+    background: color-mix(in srgb, #ed6c02 20%, transparent);
+    color: #b45309;
+  }
+
+  &[data-tone='danger'] {
+    background: color-mix(in srgb, var(--mat-sys-error) 16%, transparent);
+    color: var(--mat-sys-error);
+  }
+}
+
+.view__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mat-sys-tertiary) 16%, transparent);
+  font-size: 13px;
+
+  mat-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.view__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .view__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.view__main {
+  min-width: 0;
+}
+
+.view__side {
+  display: grid;
+  gap: 16px;
+}
+
+.view__panel {
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+
+.view__side .view__panel {
+  margin-top: 0;
+}
+
+.view__panel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+  }
+}
+
+.view__comment {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.view__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+
+  dt {
+    opacity: 0.65;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.view__muted {
+  opacity: 0.6;
+  font-size: 13px;
+}
+
+.view__files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+
+  li {
+    display: grid;
+    gap: 2px;
+  }
+}
+
+.view__file {
+  justify-content: flex-start;
+  padding-left: 4px;
+  text-align: left;
+}
+
+.view__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.view__file-meta {
+  padding-left: 12px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.view__timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+
+  li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.view__timeline-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  opacity: 0.65;
+  margin-top: 1px;
+}
+
+.view__timeline-what {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.view__timeline-who {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.view__timeline-detail {
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.view__empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.4;
+  }
+
+  p {
+    margin: 0;
+    max-width: 48ch;
+    opacity: 0.75;
+  }
+}

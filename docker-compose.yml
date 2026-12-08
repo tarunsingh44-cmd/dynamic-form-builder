@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: formengine-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: formengine
+      POSTGRES_USER: formengine
+      POSTGRES_PASSWORD: formengine
+      # Deterministic collation so ORDER BY does not differ between machines.
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+    ports:
+      - "5432:5432"
+    volumes:
+      - formengine-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U formengine -d formengine"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  formengine-db-data:

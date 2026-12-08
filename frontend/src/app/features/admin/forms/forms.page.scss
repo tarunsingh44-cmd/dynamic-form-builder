@@ -1,0 +1,18 @@
+.forms-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.forms-filters__field {
+  flex: 1 1 220px;
+  max-width: 280px;
+}
+
+@media (max-width: 599px) {
+  .forms-filters__field {
+    max-width: none;
+  }
+}

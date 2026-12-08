@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>MySetu.FormEngine.Application</RootNamespace>
+    <AssemblyName>MySetu.FormEngine.Application</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MySetu.FormEngine.Domain\MySetu.FormEngine.Domain.csproj" />
+  </ItemGroup>
+
+  <!--
+    Application holds contracts (interfaces), DTOs and use-case services.
+    Validation uses System.ComponentModel.DataAnnotations (in-framework) so this
+    layer also stays NuGet-free and independently testable.
+  -->
+
+</Project>

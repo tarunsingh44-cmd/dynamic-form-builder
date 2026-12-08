@@ -1,0 +1,132 @@
+@if (showHeader) {
+  <header class="dfr__head">
+    <h2 class="dfr__title">{{ definition.name }}</h2>
+    @if (definition.description) {
+      <p class="dfr__description">{{ definition.description }}</p>
+    }
+    @if (definition.instructions) {
+      <p class="dfr__instructions">
+        <mat-icon>info_outline</mat-icon>
+        <span>{{ definition.instructions }}</span>
+      </p>
+    }
+  </header>
+}
+
+<form [formGroup]="form" class="dfr" novalidate>
+  @if (definition.showSectionsAsTabs) {
+    <!--
+      Phase 9 — the same sections as tabs. preserveContent keeps every tab's
+      fields alive while it is not on screen, so a table's rows and a dropdown's
+      loaded options are still there when you come back to it.
+    -->
+    @if (visibleSections().length > 0) {
+      <mat-tab-group
+        class="dfr__tabs"
+        [selectedIndex]="selectedTab()"
+        (selectedIndexChange)="selectedTab.set($event)"
+        animationDuration="0ms"
+        mat-stretch-tabs="false"
+        mat-align-tabs="start"
+        preserveContent
+      >
+        @for (section of visibleSections(); track section.id) {
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <span class="dfr__tab-label" [attr.data-tab]="section.code">{{ section.title }}</span>
+              @if (errorCount(section); as errors) {
+                <span
+                  class="dfr__tab-errors"
+                  [attr.data-tab-errors]="section.code"
+                  [attr.aria-label]="errors + ' field(s) need attention'"
+                >{{ errors }}</span>
+              }
+            </ng-template>
+
+            <div class="dfr__tab-body" [attr.data-section]="section.code">
+              @if (section.description) {
+                <p class="dfr__section-description">{{ section.description }}</p>
+              }
+
+              <ng-container
+                [ngTemplateOutlet]="sectionBody"
+                [ngTemplateOutletContext]="{ $implicit: section }"
+              />
+            </div>
+          </mat-tab>
+        }
+      </mat-tab-group>
+    } @else {
+      <div class="dfr__empty">
+        <mat-icon>dashboard_customize</mat-icon>
+        <p>This form has no fields yet.</p>
+      </div>
+    }
+  } @else {
+  @for (section of sortedSections(); track section.id) {
+    @if (isSectionVisible(section)) {
+      @if (section.isCollapsible) {
+        <mat-expansion-panel
+          class="dfr__section"
+          [expanded]="!section.isCollapsedByDefault"
+          [attr.data-section]="section.code"
+        >
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ section.title }}</mat-panel-title>
+            @if (section.description) {
+              <mat-panel-description>{{ section.description }}</mat-panel-description>
+            }
+          </mat-expansion-panel-header>
+
+          <ng-container
+            [ngTemplateOutlet]="sectionBody"
+            [ngTemplateOutletContext]="{ $implicit: section }"
+          />
+        </mat-expansion-panel>
+      } @else {
+        <section class="dfr__section dfr__section--plain" [attr.data-section]="section.code">
+          <h3 class="dfr__section-title">{{ section.title }}</h3>
+          @if (section.description) {
+            <p class="dfr__section-description">{{ section.description }}</p>
+          }
+          <mat-divider />
+
+          <ng-container
+            [ngTemplateOutlet]="sectionBody"
+            [ngTemplateOutletContext]="{ $implicit: section }"
+          />
+        </section>
+      }
+    }
+  } @empty {
+    <div class="dfr__empty">
+      <mat-icon>dashboard_customize</mat-icon>
+      <p>This form has no fields yet.</p>
+    </div>
+  }
+  }
+</form>
+
+<!--
+  Rows and fields. The grid is 12 columns; a field claims columnSpan of them and
+  wraps on a narrow screen. There is no switch on field type anywhere here — the
+  registry decides which component draws each one.
+-->
+<ng-template #sectionBody let-section>
+  <div class="dfr__rows">
+    @for (row of section.rows; track row.id) {
+      @if (visibleFields(row.fields).length > 0) {
+        <div class="dfr__row">
+          @for (field of visibleFields(row.fields); track field.id) {
+            <div class="dfr__cell" [style.--span]="field.columnSpan">
+              <ng-container
+                [ngComponentOutlet]="resolve(field)"
+                [ngComponentOutletInputs]="inputsFor(field)"
+              />
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</ng-template>

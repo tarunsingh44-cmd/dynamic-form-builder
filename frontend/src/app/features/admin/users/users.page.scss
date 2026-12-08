@@ -1,0 +1,171 @@
+/* Shared by the Users page, the Roles page and their dialogs. */
+
+.ua-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.ua-tabs {
+  margin-bottom: 16px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ua-filters {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.ua-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ua-search {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.ua-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ua-table {
+  width: 100%;
+}
+
+.ua-row--inactive {
+  opacity: 0.6;
+}
+
+.ua-strong {
+  font-weight: 500;
+}
+
+.ua-sub {
+  display: block;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.ua-you {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: color-mix(in srgb, var(--mat-sys-primary) 14%, transparent);
+  color: var(--mat-sys-primary);
+}
+
+.ua-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ua-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+  white-space: nowrap;
+}
+
+.ua-state {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &[data-tone='success'] {
+    background: color-mix(in srgb, #2e7d32 18%, transparent);
+    color: #1b5e20;
+  }
+
+  &[data-tone='neutral'] {
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent);
+  }
+}
+
+.ua-loading {
+  display: grid;
+  place-items: center;
+  padding: 48px;
+}
+
+.ua-empty {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 48px 16px;
+  text-align: center;
+
+  mat-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.4;
+  }
+}
+
+/* ---- dialogs */
+
+.ua-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.ua-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+@media (max-width: 599px) {
+  .ua-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ua-full {
+  width: 100%;
+}
+
+.ua-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background: color-mix(in srgb, var(--mat-sys-error) 10%, transparent);
+  color: var(--mat-sys-error);
+}
+
+.ua-note {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.ua-inline-error {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--mat-sys-error);
+}

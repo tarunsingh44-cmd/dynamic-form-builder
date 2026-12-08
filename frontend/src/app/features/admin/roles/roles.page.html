@@ -1,0 +1,97 @@
+<header class="ua-head">
+  <div>
+    <h1 class="fe-page-title">Users &amp; Roles</h1>
+    <p class="fe-page-subtitle">
+      A role is a job — what the people in it may do, and which approval steps land on them.
+    </p>
+  </div>
+
+  @if (canWrite()) {
+    <button mat-flat-button color="primary" type="button" (click)="create()" data-action="new-role">
+      <mat-icon>add</mat-icon>
+      New role
+    </button>
+  }
+</header>
+
+<nav mat-tab-nav-bar [tabPanel]="rolesPanel" class="ua-tabs">
+  <a mat-tab-link routerLink="/admin/users" routerLinkActive #usersLink="routerLinkActive" [active]="usersLink.isActive">
+    <mat-icon>person</mat-icon>&nbsp;Users
+  </a>
+  <a mat-tab-link routerLink="/admin/roles" routerLinkActive #rolesLink="routerLinkActive" [active]="rolesLink.isActive">
+    <mat-icon>badge</mat-icon>&nbsp;Roles
+  </a>
+</nav>
+<mat-tab-nav-panel #rolesPanel />
+
+@if (loading()) {
+  <div class="ua-loading"><mat-spinner diameter="32" /></div>
+} @else {
+  <mat-card appearance="outlined" class="ua-table-card">
+    <table mat-table [dataSource]="rows()" class="ua-table">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Role</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="ua-strong">{{ row.name }}</span>
+          @if (row.isLocked) {
+            <span class="ro-badge" matTooltip="Always every permission. Cannot be changed.">
+              <mat-icon>lock</mat-icon> locked
+            </span>
+          } @else if (row.isSystemRole) {
+            <span class="ro-badge" matTooltip="Built into the engine. Keeps its name; its permissions can change.">
+              built-in
+            </span>
+          }
+          <span class="ua-sub">{{ row.description || '—' }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="permissions">
+        <th mat-header-cell *matHeaderCellDef>May do</th>
+        <td mat-cell *matCellDef="let row">{{ summary(row) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="people">
+        <th mat-header-cell *matHeaderCellDef>People</th>
+        <td mat-cell *matCellDef="let row">{{ row.userCount }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="steps">
+        <th mat-header-cell *matHeaderCellDef>Approval steps</th>
+        <td mat-cell *matCellDef="let row">{{ row.stepCount }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef aria-label="Actions"></th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-icon-button type="button" [matMenuTriggerFor]="menu" aria-label="Actions" [attr.data-role]="row.name">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item type="button" (click)="edit(row)" data-action="edit-role">
+              <mat-icon>{{ row.isLocked || !canWrite() ? 'visibility' : 'edit' }}</mat-icon>
+              <span>{{ row.isLocked || !canWrite() ? 'View' : 'Edit' }}</span>
+            </button>
+
+            @if (canWrite() && !row.isSystemRole) {
+              <button
+                mat-menu-item
+                type="button"
+                (click)="remove(row)"
+                [disabled]="!row.canDelete"
+                data-action="delete-role"
+              >
+                <mat-icon>delete_outline</mat-icon>
+                <span>{{ row.canDelete ? 'Delete' : 'Delete (in use)' }}</span>
+              </button>
+            }
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+  </mat-card>
+}

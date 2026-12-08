@@ -1,0 +1,191 @@
+<h2 mat-dialog-title>Change connection — {{ provider.label }}</h2>
+
+<mat-dialog-content>
+  @switch (phase()) {
+    @case ('restarting') {
+      <div class="db-restart" role="status" data-block="restarting">
+        <mat-spinner diameter="40" />
+        <p><strong>Saved. The API is restarting on the new connection…</strong></p>
+        <p class="db-target" data-field="target">{{ target() }}</p>
+
+        @if (slow()) {
+          <div class="db-notice" data-tone="warn" data-block="restart-slow">
+            <mat-icon>hourglass_bottom</mat-icon>
+            <div>
+              <strong>It is taking longer than usual</strong>
+              <p>
+                Under IIS, a Windows service or Docker it starts again by itself — check the API
+                log if it does not. If you started it with <code>dotnet run</code>, start it again
+                now. This window keeps checking.
+              </p>
+              <small>
+                If it will not start on the new details, the previous settings were kept as
+                <code>database.settings.previous.json</code> in the API's App_Data folder.
+              </small>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @case ('ready') {
+      <div class="db-restart" role="status" data-block="restart-ready">
+        <mat-icon class="db-restart__icon">check_circle</mat-icon>
+        <p><strong>The API is running on the new connection.</strong></p>
+        <p class="db-target">{{ target() }}</p>
+        <p class="db-note">
+          If that database has different user accounts, you will be asked to sign in again.
+        </p>
+      </div>
+    }
+
+    @default {
+      <p class="db-note">
+        <mat-icon>info</mat-icon>
+        <span>
+          Use this when the database has moved to another server, or its login or password has
+          changed. It must be this installation's database (one with this application's tables);
+          a new, empty database is a new installation. The API restarts to use the new details, so
+          everyone loses their connection for a few seconds.
+        </span>
+      </p>
+
+      <form class="db-form" [formGroup]="form" novalidate (ngSubmit)="test()" id="db-connection-form">
+        @for (field of visibleFields(); track field.key) {
+          @switch (field.type) {
+            @case ('select') {
+              <mat-form-field subscriptSizing="dynamic">
+                <mat-label>{{ field.label }}</mat-label>
+                <mat-select [formControlName]="field.key" [attr.data-field]="field.key">
+                  @for (option of field.options ?? []; track option.value) {
+                    <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
+                @if (field.hint) {
+                  <mat-hint>{{ field.hint }}</mat-hint>
+                }
+                @if (errorFor(form.get(field.key), field); as message) {
+                  <mat-error>{{ message }}</mat-error>
+                }
+              </mat-form-field>
+            }
+            @case ('checkbox') {
+              <div class="db-form__check">
+                <mat-checkbox [formControlName]="field.key" [attr.data-field]="field.key">
+                  {{ field.label }}
+                </mat-checkbox>
+                @if (field.hint) {
+                  <small class="db-form__hint">{{ field.hint }}</small>
+                }
+              </div>
+            }
+            @default {
+              <mat-form-field subscriptSizing="dynamic" [class.db-form__wide]="field.type === 'text' && field.hint">
+                <mat-label>{{ field.label }}</mat-label>
+                <input
+                  matInput
+                  [formControlName]="field.key"
+                  [type]="field.type === 'password' ? (hidePassword() ? 'password' : 'text') : field.type"
+                  [attr.data-field]="field.key"
+                  [attr.autocomplete]="field.type === 'password' ? 'new-password' : 'off'"
+                  [placeholder]="field.type === 'password' ? 'Unchanged' : ''"
+                  spellcheck="false"
+                />
+                @if (field.type === 'password') {
+                  <button
+                    mat-icon-button
+                    matSuffix
+                    type="button"
+                    [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+                    (click)="hidePassword.set(!hidePassword())"
+                  >
+                    <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                  </button>
+                }
+                @if (field.type === 'password') {
+                  <mat-hint>Leave blank to keep the current password.</mat-hint>
+                } @else if (field.hint) {
+                  <mat-hint>{{ field.hint }}</mat-hint>
+                }
+                @if (errorFor(form.get(field.key), field); as message) {
+                  <mat-error>{{ message }}</mat-error>
+                }
+              </mat-form-field>
+            }
+          }
+        }
+      </form>
+
+      @if (verdict(); as v) {
+        <div class="db-notice" [attr.data-tone]="v.tone" role="status" data-block="test-result" [attr.data-usable]="v.usable">
+          <mat-icon>{{ v.tone === 'success' ? 'check_circle' : v.tone === 'warn' ? 'warning' : 'error' }}</mat-icon>
+          <div>
+            <strong>{{ v.title }}</strong>
+            <p>{{ v.text }}</p>
+          </div>
+        </div>
+      }
+
+      @if (testError(); as message) {
+        <p class="db-inline-error" role="alert" data-block="test-error">
+          <mat-icon>error_outline</mat-icon><span>{{ message }}</span>
+        </p>
+      }
+
+      @if (saveError(); as message) {
+        <div class="db-notice" data-tone="danger" role="alert" data-block="save-error">
+          <mat-icon>error</mat-icon>
+          <div>
+            <strong>Not changed</strong>
+            <p>{{ message }}</p>
+          </div>
+        </div>
+      }
+
+      @if (!verdict()?.usable) {
+        <p class="db-note">Test the connection first. Save is offered once it reaches this installation's database.</p>
+      }
+    }
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @switch (phase()) {
+    @case ('restarting') {
+      <span class="db-note">Please wait…</span>
+    }
+    @case ('ready') {
+      <button mat-flat-button color="primary" type="button" (click)="done()" data-action="done">Done</button>
+    }
+    @default {
+      <button mat-button type="button" (click)="cancel()" [disabled]="phase() === 'saving'" data-action="cancel">
+        Cancel
+      </button>
+      <button
+        mat-stroked-button
+        type="submit"
+        form="db-connection-form"
+        [disabled]="testBusy() || phase() === 'saving'"
+        data-action="test-proposed"
+      >
+        @if (testBusy()) {
+          <mat-spinner diameter="16" class="db-btn-spinner" />
+        }
+        Test
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        (click)="save()"
+        [disabled]="!canSave()"
+        data-action="save"
+      >
+        @if (phase() === 'saving') {
+          <mat-spinner diameter="16" class="db-btn-spinner" />
+        }
+        Save and restart the API
+      </button>
+    }
+  }
+</mat-dialog-actions>

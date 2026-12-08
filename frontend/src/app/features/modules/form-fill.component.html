@@ -1,0 +1,83 @@
+@if (tabModule(); as tabs) {
+  <app-module-form-tabs
+    [module]="tabs"
+    [activeFormCode]="formCodeParam()"
+    [dirty]="form()?.dirty ?? false"
+  />
+}
+
+@if (loading()) {
+  <div class="fill__loading"><mat-spinner diameter="32" /></div>
+} @else if (notFound()) {
+  <div class="fill__empty">
+    <mat-icon>search_off</mat-icon>
+    <h1 class="fe-page-title">Form not found</h1>
+    <p>It may have been unpublished, deactivated or renamed.</p>
+    <a mat-flat-button color="primary" routerLink="/">Back to dashboard</a>
+  </div>
+} @else if (definition(); as contract) {
+  @if (!tabModule()) {
+    <a class="fill__back" [routerLink]="['/modules', moduleSegment()]">
+      <mat-icon>arrow_back</mat-icon>
+      <span>{{ contract.moduleName }}</span>
+    </a>
+  }
+
+  @if (!contract.canAcceptSubmissions) {
+    <p class="fill__notice">
+      <mat-icon>visibility</mat-icon>
+      <span>
+        This form is not published yet, so you are looking at a preview. It cannot be
+        submitted.
+      </span>
+    </p>
+  } @else if (submissionId()) {
+    <p class="fill__notice fill__notice--draft">
+      <mat-icon>edit_note</mat-icon>
+      <span>
+        You are editing a saved draft. It is visible only to you until you submit it.
+      </span>
+    </p>
+  }
+
+  <div class="fill__body">
+    @if (form(); as group) {
+      <app-dynamic-form-renderer
+        [fieldStates]="fieldStates()"
+        [hiddenSections]="hiddenSections()" [definition]="contract" [form]="group" />
+
+      <div class="fill__actions">
+        <button mat-stroked-button type="button" (click)="reset()" [disabled]="saving()">
+          <mat-icon>restart_alt</mat-icon>
+          Reset
+        </button>
+
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="saveDraft()"
+          [disabled]="saving() || !contract.canAcceptSubmissions"
+          matTooltip="Save without submitting. A draft can be incomplete."
+        >
+          <mat-icon>save</mat-icon>
+          Save draft
+        </button>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="submit()"
+          [disabled]="saving() || !contract.canAcceptSubmissions"
+        >
+          @if (saving()) {
+            <mat-spinner diameter="18" />
+          } @else {
+            <mat-icon>send</mat-icon>
+          }
+          Submit
+        </button>
+      </div>
+    }
+  </div>
+}

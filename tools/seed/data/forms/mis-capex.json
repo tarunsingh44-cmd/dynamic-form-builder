@@ -1,0 +1,253 @@
+{
+  "module": "MIS",
+  "code": "MIS_CAPEX",
+  "name": "Capex Related",
+  "description": "Safety capital expenditure: approved budget, amount utilised, CER dates and status.",
+  "instructions": "Total approved budget = quantity × value per unit. Attach the capex tracker to the record.",
+  "displayOrder": 100,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "CAPEX",
+        "title": "Capex related",
+        "description": null,
+        "displayOrder": 240,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 170,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "capexItems",
+                "label": "Capex items",
+                "columnSpan": 12,
+                "displayOrder": 160,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 50,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add capex item"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "uniqueCode",
+                    "label": "Unique code",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "validation": {
+                      "maxLength": 50
+                    }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "capexDescription",
+                    "label": "Description",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "quantity",
+                    "label": "Quantity",
+                    "columnSpan": 12,
+                    "displayOrder": 80,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "valuePerUnit",
+                    "label": "Value per unit",
+                    "columnSpan": 12,
+                    "displayOrder": 90,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 2
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "approvedBudget",
+                    "label": "Total approved budget",
+                    "columnSpan": 12,
+                    "displayOrder": 100,
+                    "helpText": "Quantity × value per unit.",
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 2
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "amountUtilized",
+                    "label": "Amount utilized",
+                    "columnSpan": 12,
+                    "displayOrder": 110,
+                    "validation": {
+                      "minimum": 0,
+                      "decimalPlaces": 2
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "cerRaisedDate",
+                    "label": "Date CER raised",
+                    "columnSpan": 12,
+                    "displayOrder": 120
+                  },
+                  {
+                    "componentType": "date",
+                    "fieldName": "cerApprovedDate",
+                    "label": "Date CER approved",
+                    "columnSpan": 12,
+                    "displayOrder": 130
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "currentStatus",
+                    "label": "Current status (concept note, PO prepared, material received, installation under progress etc.)",
+                    "columnSpan": 12,
+                    "displayOrder": 140,
+                    "validation": {
+                      "maxLength": 300
+                    }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "completionStatus",
+                    "label": "Status",
+                    "columnSpan": 12,
+                    "displayOrder": 150,
+                    "masterCode": "CAPEX_STATUS"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 210,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "totalBudget",
+                "label": "Total approved budget",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isReadOnly": true,
+                "formula": "sum(capexItems.approvedBudget)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "totalUtilized",
+                "label": "Amount utilized",
+                "columnSpan": 4,
+                "displayOrder": 190,
+                "isReadOnly": true,
+                "formula": "sum(capexItems.amountUtilized)",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "totalBalance",
+                "label": "Balance amount",
+                "columnSpan": 4,
+                "displayOrder": 200,
+                "isReadOnly": true,
+                "formula": "totalBudget - totalUtilized",
+                "validation": {
+                  "decimalPlaces": 2
+                }
+              }
+            ]
+          },
+          {
+            "displayOrder": 230,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "utilisationPct",
+                "label": "% utilization",
+                "columnSpan": 4,
+                "displayOrder": 220,
+                "isReadOnly": true,
+                "formula": "round(if(totalBudget > 0, totalUtilized * 100 / totalBudget, 0), 1)",
+                "validation": {
+                  "decimalPlaces": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": []
+  }
+}

@@ -1,0 +1,1276 @@
+[
+  {
+    "code": "DEPARTMENT",
+    "name": "Department",
+    "description": "Organisational departments used across every EHS form.",
+    "items": [
+      {
+        "code": "PRODUCTION",
+        "label": "Production"
+      },
+      {
+        "code": "MAINTENANCE",
+        "label": "Maintenance"
+      },
+      {
+        "code": "ENGINEERING",
+        "label": "Engineering & Projects"
+      },
+      {
+        "code": "QUALITY",
+        "label": "Quality Assurance"
+      },
+      {
+        "code": "QC",
+        "label": "Quality Control"
+      },
+      {
+        "code": "STORES",
+        "label": "Stores & Logistics"
+      },
+      {
+        "code": "UTILITIES",
+        "label": "Utilities & Power"
+      },
+      {
+        "code": "EHS",
+        "label": "Environment, Health & Safety"
+      },
+      {
+        "code": "ELECTRICAL",
+        "label": "Electrical"
+      },
+      {
+        "code": "INSTRUMENTATION",
+        "label": "Instrumentation"
+      },
+      {
+        "code": "RND",
+        "label": "Research & Development"
+      },
+      {
+        "code": "HR",
+        "label": "Human Resources & Admin"
+      },
+      {
+        "code": "SECURITY",
+        "label": "Security"
+      },
+      {
+        "code": "CONTRACTOR",
+        "label": "Contractor / Third Party"
+      }
+    ]
+  },
+  {
+    "code": "AREA",
+    "name": "Plant Area",
+    "description": "Top level physical areas of the site.",
+    "items": [
+      {
+        "code": "PLANT_1",
+        "label": "Plant 1 - Process Block"
+      },
+      {
+        "code": "PLANT_2",
+        "label": "Plant 2 - Formulation Block"
+      },
+      {
+        "code": "UTILITY_BLOCK",
+        "label": "Utility Block"
+      },
+      {
+        "code": "WAREHOUSE",
+        "label": "Warehouse"
+      },
+      {
+        "code": "TANK_FARM",
+        "label": "Solvent Tank Farm"
+      },
+      {
+        "code": "ETP",
+        "label": "Effluent Treatment Plant"
+      },
+      {
+        "code": "WORKSHOP",
+        "label": "Maintenance Workshop"
+      },
+      {
+        "code": "QC_LAB",
+        "label": "Quality Control Laboratory"
+      },
+      {
+        "code": "SUBSTATION",
+        "label": "Electrical Substation"
+      },
+      {
+        "code": "ADMIN_BUILDING",
+        "label": "Administrative Building"
+      },
+      {
+        "code": "YARD",
+        "label": "Yard, Roads & Parking"
+      },
+      {
+        "code": "CANTEEN",
+        "label": "Canteen & Rest Area"
+      }
+    ]
+  },
+  {
+    "code": "SUB_AREA",
+    "name": "Sub Area",
+    "description": "Specific locations within a plant area. Hangs off Plant Area, so a form offers only the sub-areas of the area chosen.",
+    "items": [
+      {
+        "code": "REACTOR_BAY",
+        "label": "Reactor Bay",
+        "parent": "PLANT_1"
+      },
+      {
+        "code": "CENTRIFUGE_AREA",
+        "label": "Centrifuge Area",
+        "parent": "PLANT_1"
+      },
+      {
+        "code": "DRYER_SECTION",
+        "label": "Dryer Section",
+        "parent": "PLANT_1"
+      },
+      {
+        "code": "DISTILLATION",
+        "label": "Distillation Section",
+        "parent": "PLANT_1"
+      },
+      {
+        "code": "BLENDING",
+        "label": "Blending & Packing Hall",
+        "parent": "PLANT_2"
+      },
+      {
+        "code": "BOILER_HOUSE",
+        "label": "Boiler House",
+        "parent": "UTILITY_BLOCK"
+      },
+      {
+        "code": "COMPRESSOR_ROOM",
+        "label": "Compressor Room",
+        "parent": "UTILITY_BLOCK"
+      },
+      {
+        "code": "COOLING_TOWER",
+        "label": "Cooling Tower",
+        "parent": "UTILITY_BLOCK"
+      },
+      {
+        "code": "CHILLER_PLANT",
+        "label": "Chiller Plant",
+        "parent": "UTILITY_BLOCK"
+      },
+      {
+        "code": "DG_ROOM",
+        "label": "DG Set Room",
+        "parent": "UTILITY_BLOCK"
+      },
+      {
+        "code": "MCC_ROOM",
+        "label": "MCC / Panel Room",
+        "parent": "SUBSTATION"
+      },
+      {
+        "code": "RM_STORE",
+        "label": "Raw Material Store",
+        "parent": "WAREHOUSE"
+      },
+      {
+        "code": "FG_STORE",
+        "label": "Finished Goods Store",
+        "parent": "WAREHOUSE"
+      },
+      {
+        "code": "SOLVENT_STORAGE",
+        "label": "Solvent Storage Shed",
+        "parent": "TANK_FARM"
+      },
+      {
+        "code": "AERATION_TANK",
+        "label": "ETP Aeration Tank",
+        "parent": "ETP"
+      },
+      {
+        "code": "SLUDGE_BED",
+        "label": "ETP Sludge Drying Bed",
+        "parent": "ETP"
+      },
+      {
+        "code": "MACHINE_SHOP",
+        "label": "Machine Shop",
+        "parent": "WORKSHOP"
+      },
+      {
+        "code": "WELDING_BAY",
+        "label": "Welding Bay",
+        "parent": "WORKSHOP"
+      },
+      {
+        "code": "LOADING_BAY",
+        "label": "Loading & Unloading Bay",
+        "parent": "WAREHOUSE"
+      },
+      {
+        "code": "WET_LAB",
+        "label": "QC Wet Chemistry Lab",
+        "parent": "QC_LAB"
+      },
+      {
+        "code": "INSTRUMENT_ROOM",
+        "label": "Instrument Room",
+        "parent": "QC_LAB"
+      },
+      {
+        "code": "SCRAP_YARD",
+        "label": "Scrap Yard",
+        "parent": "YARD"
+      },
+      {
+        "code": "RECEPTION",
+        "label": "Reception & Security Office",
+        "parent": "ADMIN_BUILDING"
+      },
+      {
+        "code": "CONFERENCE_ROOM",
+        "label": "Conference Room",
+        "parent": "ADMIN_BUILDING"
+      },
+      {
+        "code": "KITCHEN",
+        "label": "Canteen Kitchen",
+        "parent": "CANTEEN"
+      },
+      {
+        "code": "PACKING_LINE",
+        "label": "Packing Line",
+        "parent": "PLANT_2"
+      }
+    ],
+    "parentMaster": "AREA"
+  },
+  {
+    "code": "SHIFT",
+    "name": "Shift",
+    "description": "Working shifts. Times are the site standard and appear in the label.",
+    "items": [
+      {
+        "code": "SHIFT_A",
+        "label": "Shift A (06:00 - 14:00)"
+      },
+      {
+        "code": "SHIFT_B",
+        "label": "Shift B (14:00 - 22:00)"
+      },
+      {
+        "code": "SHIFT_C",
+        "label": "Shift C (22:00 - 06:00)"
+      },
+      {
+        "code": "GENERAL",
+        "label": "General Shift (09:00 - 17:30)"
+      }
+    ]
+  },
+  {
+    "code": "INCIDENT_TYPE",
+    "name": "Incident Type",
+    "description": "Incident classification. The injury classes drive the injured person section on the incident report.",
+    "items": [
+      {
+        "code": "NEAR_MISS",
+        "label": "Near Miss"
+      },
+      {
+        "code": "FIRST_AID",
+        "label": "First Aid Case"
+      },
+      {
+        "code": "MEDICAL_TREATMENT",
+        "label": "Medical Treatment Case"
+      },
+      {
+        "code": "RESTRICTED_WORK",
+        "label": "Restricted Work Case"
+      },
+      {
+        "code": "LOST_TIME_INJURY",
+        "label": "Lost Time Injury"
+      },
+      {
+        "code": "FATALITY",
+        "label": "Fatality"
+      },
+      {
+        "code": "OCCUPATIONAL_ILLNESS",
+        "label": "Occupational Illness"
+      },
+      {
+        "code": "PROPERTY_DAMAGE",
+        "label": "Property Damage"
+      },
+      {
+        "code": "FIRE_EXPLOSION",
+        "label": "Fire or Explosion"
+      },
+      {
+        "code": "CHEMICAL_SPILL",
+        "label": "Chemical Spill or Release"
+      },
+      {
+        "code": "ENVIRONMENTAL",
+        "label": "Environmental Incident"
+      },
+      {
+        "code": "VEHICLE",
+        "label": "Vehicle or Traffic Incident"
+      },
+      {
+        "code": "DANGEROUS_OCCURRENCE",
+        "label": "Dangerous Occurrence"
+      }
+    ]
+  },
+  {
+    "code": "INJURY_TYPE",
+    "name": "Injury Type",
+    "description": "Nature of injury, as recorded in the accident register.",
+    "items": [
+      {
+        "code": "CUT",
+        "label": "Cut or Laceration"
+      },
+      {
+        "code": "ABRASION",
+        "label": "Abrasion"
+      },
+      {
+        "code": "BRUISE",
+        "label": "Bruise or Contusion"
+      },
+      {
+        "code": "PUNCTURE",
+        "label": "Puncture Wound"
+      },
+      {
+        "code": "FRACTURE",
+        "label": "Fracture"
+      },
+      {
+        "code": "SPRAIN",
+        "label": "Sprain or Strain"
+      },
+      {
+        "code": "BURN_THERMAL",
+        "label": "Burn - Thermal"
+      },
+      {
+        "code": "BURN_CHEMICAL",
+        "label": "Burn - Chemical"
+      },
+      {
+        "code": "EYE_INJURY",
+        "label": "Eye Injury"
+      },
+      {
+        "code": "ELECTRIC_SHOCK",
+        "label": "Electric Shock"
+      },
+      {
+        "code": "INHALATION",
+        "label": "Inhalation or Gassing"
+      },
+      {
+        "code": "CRUSH",
+        "label": "Crush Injury"
+      },
+      {
+        "code": "AMPUTATION",
+        "label": "Amputation"
+      },
+      {
+        "code": "FOREIGN_BODY",
+        "label": "Foreign Body"
+      },
+      {
+        "code": "MULTIPLE",
+        "label": "Multiple Injuries"
+      }
+    ]
+  },
+  {
+    "code": "BODY_PART",
+    "name": "Body Part Affected",
+    "description": "Part of the body injured. Left and right are separate entries because the register requires it.",
+    "items": [
+      {
+        "code": "HEAD",
+        "label": "Head"
+      },
+      {
+        "code": "EYE_LEFT",
+        "label": "Eye - Left"
+      },
+      {
+        "code": "EYE_RIGHT",
+        "label": "Eye - Right"
+      },
+      {
+        "code": "FACE",
+        "label": "Face"
+      },
+      {
+        "code": "NECK",
+        "label": "Neck"
+      },
+      {
+        "code": "SHOULDER",
+        "label": "Shoulder"
+      },
+      {
+        "code": "UPPER_ARM",
+        "label": "Upper Arm"
+      },
+      {
+        "code": "ELBOW",
+        "label": "Elbow"
+      },
+      {
+        "code": "FOREARM",
+        "label": "Forearm"
+      },
+      {
+        "code": "WRIST",
+        "label": "Wrist"
+      },
+      {
+        "code": "HAND",
+        "label": "Hand"
+      },
+      {
+        "code": "FINGER",
+        "label": "Finger"
+      },
+      {
+        "code": "CHEST",
+        "label": "Chest"
+      },
+      {
+        "code": "ABDOMEN",
+        "label": "Abdomen"
+      },
+      {
+        "code": "BACK",
+        "label": "Back"
+      },
+      {
+        "code": "HIP",
+        "label": "Hip"
+      },
+      {
+        "code": "THIGH",
+        "label": "Thigh"
+      },
+      {
+        "code": "KNEE",
+        "label": "Knee"
+      },
+      {
+        "code": "LOWER_LEG",
+        "label": "Lower Leg"
+      },
+      {
+        "code": "ANKLE",
+        "label": "Ankle"
+      },
+      {
+        "code": "FOOT",
+        "label": "Foot"
+      },
+      {
+        "code": "TOE",
+        "label": "Toe"
+      },
+      {
+        "code": "INTERNAL",
+        "label": "Internal Organs"
+      },
+      {
+        "code": "WHOLE_BODY",
+        "label": "Whole Body / Multiple"
+      }
+    ]
+  },
+  {
+    "code": "EMPLOYMENT_TYPE",
+    "name": "Employment Type",
+    "description": "How the person involved is engaged on site. Drives statutory reporting.",
+    "items": [
+      {
+        "code": "PERMANENT",
+        "label": "Permanent Employee"
+      },
+      {
+        "code": "CONTRACT",
+        "label": "Contract Worker"
+      },
+      {
+        "code": "TRAINEE",
+        "label": "Trainee or Apprentice"
+      },
+      {
+        "code": "TRANSPORTER",
+        "label": "Transporter / Driver"
+      },
+      {
+        "code": "VISITOR",
+        "label": "Visitor"
+      }
+    ]
+  },
+  {
+    "code": "ROOT_CAUSE_CATEGORY",
+    "name": "Root Cause Category",
+    "description": "Root cause grouping used by the investigation section and by trend reporting.",
+    "items": [
+      {
+        "code": "UNSAFE_ACT",
+        "label": "Unsafe Act"
+      },
+      {
+        "code": "UNSAFE_CONDITION",
+        "label": "Unsafe Condition"
+      },
+      {
+        "code": "PROCEDURE_GAP",
+        "label": "Inadequate or Missing Procedure"
+      },
+      {
+        "code": "TRAINING_GAP",
+        "label": "Inadequate Training or Competency"
+      },
+      {
+        "code": "SUPERVISION_GAP",
+        "label": "Inadequate Supervision"
+      },
+      {
+        "code": "DESIGN_FAULT",
+        "label": "Design or Engineering Fault"
+      },
+      {
+        "code": "MAINTENANCE_GAP",
+        "label": "Inadequate Maintenance"
+      },
+      {
+        "code": "PPE_FAILURE",
+        "label": "PPE Not Used or Failed"
+      },
+      {
+        "code": "COMMUNICATION_GAP",
+        "label": "Communication Failure"
+      },
+      {
+        "code": "HOUSEKEEPING",
+        "label": "Poor Housekeeping"
+      },
+      {
+        "code": "FATIGUE",
+        "label": "Fatigue or Human Factors"
+      },
+      {
+        "code": "EXTERNAL",
+        "label": "External or Natural Cause"
+      }
+    ]
+  },
+  {
+    "code": "HAZARD_CATEGORY",
+    "name": "Hazard Category",
+    "description": "Hazard grouping shared by observations, permits and risk assessment.",
+    "items": [
+      {
+        "code": "MECHANICAL",
+        "label": "Mechanical"
+      },
+      {
+        "code": "ELECTRICAL",
+        "label": "Electrical"
+      },
+      {
+        "code": "CHEMICAL",
+        "label": "Chemical"
+      },
+      {
+        "code": "THERMAL",
+        "label": "Thermal (Hot or Cold)"
+      },
+      {
+        "code": "FIRE",
+        "label": "Fire and Explosion"
+      },
+      {
+        "code": "PRESSURE",
+        "label": "Pressure Systems"
+      },
+      {
+        "code": "HEIGHT",
+        "label": "Working at Height"
+      },
+      {
+        "code": "CONFINED_SPACE",
+        "label": "Confined Space"
+      },
+      {
+        "code": "SLIP_TRIP",
+        "label": "Slip, Trip and Fall"
+      },
+      {
+        "code": "LIFTING",
+        "label": "Lifting and Material Handling"
+      },
+      {
+        "code": "ERGONOMIC",
+        "label": "Ergonomic"
+      },
+      {
+        "code": "NOISE",
+        "label": "Noise"
+      },
+      {
+        "code": "RADIATION",
+        "label": "Radiation"
+      },
+      {
+        "code": "BIOLOGICAL",
+        "label": "Biological"
+      },
+      {
+        "code": "ENVIRONMENTAL",
+        "label": "Environmental Release"
+      },
+      {
+        "code": "BEHAVIOURAL",
+        "label": "Behavioural"
+      }
+    ]
+  },
+  {
+    "code": "OBSERVATION_TYPE",
+    "name": "Observation Type",
+    "description": "What kind of observation was raised. Unsafe act and unsafe condition each open their own section.",
+    "items": [
+      {
+        "code": "UNSAFE_ACT",
+        "label": "Unsafe Act"
+      },
+      {
+        "code": "UNSAFE_CONDITION",
+        "label": "Unsafe Condition"
+      },
+      {
+        "code": "SAFE_BEHAVIOUR",
+        "label": "Safe Behaviour (Positive)"
+      },
+      {
+        "code": "NEAR_MISS",
+        "label": "Near Miss"
+      },
+      {
+        "code": "HOUSEKEEPING",
+        "label": "Housekeeping"
+      },
+      {
+        "code": "ENVIRONMENTAL",
+        "label": "Environmental Observation"
+      },
+      {
+        "code": "PROCESS_DEVIATION",
+        "label": "Process Deviation"
+      }
+    ]
+  },
+  {
+    "code": "PPE_TYPE",
+    "name": "PPE Type",
+    "description": "Personal protective equipment catalogue.",
+    "items": [
+      {
+        "code": "HELMET",
+        "label": "Safety Helmet"
+      },
+      {
+        "code": "SAFETY_SHOES",
+        "label": "Safety Shoes"
+      },
+      {
+        "code": "SAFETY_GOGGLES",
+        "label": "Safety Goggles"
+      },
+      {
+        "code": "FACE_SHIELD",
+        "label": "Face Shield"
+      },
+      {
+        "code": "HAND_GLOVES",
+        "label": "Hand Gloves"
+      },
+      {
+        "code": "CHEMICAL_GLOVES",
+        "label": "Chemical Resistant Gloves"
+      },
+      {
+        "code": "EAR_PLUGS",
+        "label": "Ear Plugs or Muffs"
+      },
+      {
+        "code": "DUST_MASK",
+        "label": "Dust Mask"
+      },
+      {
+        "code": "RESPIRATOR",
+        "label": "Half or Full Face Respirator"
+      },
+      {
+        "code": "SCBA",
+        "label": "Self Contained Breathing Apparatus"
+      },
+      {
+        "code": "SAFETY_HARNESS",
+        "label": "Full Body Safety Harness"
+      },
+      {
+        "code": "APRON",
+        "label": "Chemical Apron"
+      },
+      {
+        "code": "COVERALL",
+        "label": "Coverall"
+      },
+      {
+        "code": "GUMBOOTS",
+        "label": "Gum Boots"
+      },
+      {
+        "code": "WELDING_SHIELD",
+        "label": "Welding Screen or Shield"
+      },
+      {
+        "code": "LIFE_JACKET",
+        "label": "Life Jacket"
+      }
+    ]
+  },
+  {
+    "code": "WORK_PERMIT_TYPE",
+    "name": "Work Permit Type",
+    "description": "Permit to work categories. The type chosen opens the matching precaution section.",
+    "items": [
+      {
+        "code": "COLD_WORK",
+        "label": "General / Cold Work"
+      },
+      {
+        "code": "HOT_WORK",
+        "label": "Hot Work"
+      },
+      {
+        "code": "CONFINED_SPACE",
+        "label": "Confined Space Entry"
+      },
+      {
+        "code": "WORK_AT_HEIGHT",
+        "label": "Work at Height"
+      },
+      {
+        "code": "ELECTRICAL_LOTO",
+        "label": "Electrical Work (Lockout / Tagout)"
+      },
+      {
+        "code": "EXCAVATION",
+        "label": "Excavation"
+      },
+      {
+        "code": "LINE_BREAKING",
+        "label": "Line Breaking"
+      },
+      {
+        "code": "LIFTING",
+        "label": "Lifting or Crane Operation"
+      },
+      {
+        "code": "RADIOGRAPHY",
+        "label": "Radiography"
+      },
+      {
+        "code": "ROOF_WORK",
+        "label": "Fragile Roof Work"
+      }
+    ]
+  },
+  {
+    "code": "TRAINING_TYPE",
+    "name": "Training Type",
+    "description": "Training categories used by the training record and the competency matrix.",
+    "items": [
+      {
+        "code": "INDUCTION",
+        "label": "Safety Induction"
+      },
+      {
+        "code": "JOB_SPECIFIC",
+        "label": "Job Specific Training"
+      },
+      {
+        "code": "REFRESHER",
+        "label": "Refresher Training"
+      },
+      {
+        "code": "STATUTORY",
+        "label": "Statutory or Legal Training"
+      },
+      {
+        "code": "EMERGENCY_RESPONSE",
+        "label": "Emergency Response / Mock Drill"
+      },
+      {
+        "code": "FIRE_FIGHTING",
+        "label": "Fire Fighting Training"
+      },
+      {
+        "code": "FIRST_AID",
+        "label": "First Aid Training"
+      },
+      {
+        "code": "CHEMICAL_HANDLING",
+        "label": "Chemical Handling"
+      },
+      {
+        "code": "PERMIT_SYSTEM",
+        "label": "Work Permit System"
+      },
+      {
+        "code": "BBS",
+        "label": "Behaviour Based Safety"
+      },
+      {
+        "code": "CONTRACTOR",
+        "label": "Contractor Safety"
+      },
+      {
+        "code": "TOOLBOX",
+        "label": "Toolbox Talk"
+      }
+    ]
+  },
+  {
+    "code": "ACTION_STATUS",
+    "name": "Action Status",
+    "description": "Status of a corrective or preventive action.",
+    "items": [
+      {
+        "code": "OPEN",
+        "label": "Open"
+      },
+      {
+        "code": "IN_PROGRESS",
+        "label": "In Progress"
+      },
+      {
+        "code": "COMPLETED",
+        "label": "Completed - Awaiting Verification"
+      },
+      {
+        "code": "CLOSED",
+        "label": "Closed - Verified"
+      },
+      {
+        "code": "OVERDUE",
+        "label": "Overdue"
+      },
+      {
+        "code": "CANCELLED",
+        "label": "Cancelled"
+      }
+    ]
+  },
+  {
+    "code": "MONTH",
+    "name": "Month",
+    "description": "Calendar months, for monthly reports.",
+    "items": [
+      {
+        "code": "JAN",
+        "label": "January"
+      },
+      {
+        "code": "FEB",
+        "label": "February"
+      },
+      {
+        "code": "MAR",
+        "label": "March"
+      },
+      {
+        "code": "APR",
+        "label": "April"
+      },
+      {
+        "code": "MAY",
+        "label": "May"
+      },
+      {
+        "code": "JUN",
+        "label": "June"
+      },
+      {
+        "code": "JUL",
+        "label": "July"
+      },
+      {
+        "code": "AUG",
+        "label": "August"
+      },
+      {
+        "code": "SEP",
+        "label": "September"
+      },
+      {
+        "code": "OCT",
+        "label": "October"
+      },
+      {
+        "code": "NOV",
+        "label": "November"
+      },
+      {
+        "code": "DEC",
+        "label": "December"
+      }
+    ]
+  },
+  {
+    "code": "SITE",
+    "name": "Site / Location",
+    "description": "Sites and locations that submit the monthly MIS report.",
+    "items": [
+      {
+        "code": "MUMBAI",
+        "label": "Mumbai"
+      },
+      {
+        "code": "PUNE",
+        "label": "Pune"
+      },
+      {
+        "code": "TARAPUR",
+        "label": "Tarapur"
+      },
+      {
+        "code": "GOA",
+        "label": "Goa"
+      },
+      {
+        "code": "AURANGABAD",
+        "label": "Aurangabad"
+      }
+    ]
+  },
+  {
+    "code": "ACCIDENT_CATEGORY",
+    "name": "Accident Category",
+    "description": "Personal injury accident classes used in the monthly accident report.",
+    "items": [
+      {
+        "code": "FIRST_AID",
+        "label": "First Aid (Direct + Indirect)"
+      },
+      {
+        "code": "NLTA_HOSPITALIZED",
+        "label": "No Loss Time Accident (Hospitalized)"
+      },
+      {
+        "code": "LTA_HOSPITALIZED",
+        "label": "Loss Time Accident (Hospitalized)"
+      },
+      {
+        "code": "LTA_NOT_HOSPITALIZED",
+        "label": "Loss Time Accident (Non Hospitalized)"
+      }
+    ]
+  },
+  {
+    "code": "OBSERVATION_SOURCE",
+    "name": "Observation Source",
+    "description": "Systems that produce safety recommendations.",
+    "items": [
+      {
+        "code": "AUDIT",
+        "label": "Audit"
+      },
+      {
+        "code": "STUDIES",
+        "label": "Studies"
+      },
+      {
+        "code": "SAFETY_OBSERVATION",
+        "label": "Safety Observation"
+      },
+      {
+        "code": "SAFETY_ROUND",
+        "label": "Safety Round"
+      },
+      {
+        "code": "OHC_AUDIT",
+        "label": "OHC Audit"
+      },
+      {
+        "code": "FMO_ROUND",
+        "label": "FMO Round"
+      },
+      {
+        "code": "WALKTHROUGH",
+        "label": "Walkthrough"
+      }
+    ]
+  },
+  {
+    "code": "PHA_TYPE",
+    "name": "Type of PHA",
+    "description": "Process hazard analysis techniques.",
+    "items": [
+      {
+        "code": "HAZOP",
+        "label": "HAZOP"
+      },
+      {
+        "code": "PRODUCT_RISK_ASSESSMENT",
+        "label": "Product Risk Assessment"
+      },
+      {
+        "code": "JSA",
+        "label": "JSA"
+      },
+      {
+        "code": "PSSR",
+        "label": "PSSR"
+      },
+      {
+        "code": "WHAT_IF",
+        "label": "What-If Analysis"
+      },
+      {
+        "code": "HIRA",
+        "label": "HIRA"
+      },
+      {
+        "code": "OTHER",
+        "label": "Other Risk Assessment"
+      }
+    ]
+  },
+  {
+    "code": "YES_NO",
+    "name": "Yes / No",
+    "description": "A simple yes or no answer.",
+    "items": [
+      {
+        "code": "YES",
+        "label": "Yes"
+      },
+      {
+        "code": "NO",
+        "label": "No"
+      }
+    ]
+  },
+  {
+    "code": "COMMITTEE_TYPE",
+    "name": "Committee Meeting Type",
+    "description": "Safety committees and councils that report in the monthly MIS.",
+    "items": [
+      {
+        "code": "EHS_COUNCIL",
+        "label": "EHS Council Meeting"
+      },
+      {
+        "code": "SAFETY_COMMITTEE",
+        "label": "Safety Committee Meeting"
+      },
+      {
+        "code": "PHA_MEETING",
+        "label": "PHA Meeting"
+      },
+      {
+        "code": "LEGAL_REVIEW",
+        "label": "Legal Review Meeting"
+      },
+      {
+        "code": "CONTRACTOR_SAFETY",
+        "label": "Contractor Safety Meeting"
+      }
+    ]
+  },
+  {
+    "code": "MEETING_FREQUENCY",
+    "name": "Meeting Frequency",
+    "description": "How often a committee meets.",
+    "items": [
+      {
+        "code": "MONTHLY",
+        "label": "Monthly"
+      },
+      {
+        "code": "QUARTERLY",
+        "label": "Quarterly"
+      },
+      {
+        "code": "HALF_YEARLY",
+        "label": "Half Yearly"
+      },
+      {
+        "code": "YEARLY",
+        "label": "Yearly"
+      },
+      {
+        "code": "AS_REQUIRED",
+        "label": "As Required"
+      }
+    ]
+  },
+  {
+    "code": "MEETING_STATUS",
+    "name": "Meeting Status",
+    "description": "Whether a planned meeting took place.",
+    "items": [
+      {
+        "code": "CONDUCTED",
+        "label": "Conducted"
+      },
+      {
+        "code": "POSTPONED",
+        "label": "Postponed"
+      },
+      {
+        "code": "CANCELLED",
+        "label": "Cancelled"
+      }
+    ]
+  },
+  {
+    "code": "MIS_PERMIT_TYPE",
+    "name": "Work Permit Type (MIS)",
+    "description": "Work permit categories counted in the monthly MIS report.",
+    "items": [
+      {
+        "code": "VESSEL_ENTRY",
+        "label": "Vessel Entry Permit"
+      },
+      {
+        "code": "HOT_WORK_WELDING",
+        "label": "Hot Work Permit Welding / Cutting"
+      },
+      {
+        "code": "HOT_WORK_DRILLING",
+        "label": "Hot Work Permit Drilling / Chipping / Hacksaw Cutting"
+      },
+      {
+        "code": "HEIGHT_WORK",
+        "label": "Work at Height Permit"
+      },
+      {
+        "code": "ELECTRICAL_ISOLATION",
+        "label": "Electrical Isolation Permit"
+      },
+      {
+        "code": "EXCAVATION",
+        "label": "Excavation Permit"
+      },
+      {
+        "code": "COLD_WORK",
+        "label": "General / Cold Work Permit"
+      }
+    ]
+  },
+  {
+    "code": "EMPLOYEE_GROUP",
+    "name": "Employee Group",
+    "description": "Direct (company) or indirect (contract) employees.",
+    "items": [
+      {
+        "code": "DIRECT",
+        "label": "Direct"
+      },
+      {
+        "code": "INDIRECT",
+        "label": "Indirect"
+      }
+    ]
+  },
+  {
+    "code": "CAPEX_STATUS",
+    "name": "Capex Status",
+    "description": "Whether a capex item is complete.",
+    "items": [
+      {
+        "code": "COMPLETED",
+        "label": "Completed"
+      },
+      {
+        "code": "NOT_COMPLETED",
+        "label": "Not Completed"
+      }
+    ]
+  },
+  {
+    "code": "ACTION_SOURCE",
+    "name": "Action Source",
+    "description": "Where a tracked recommendation came from.",
+    "items": [
+      {
+        "code": "CORPORATE_SAFETY_AUDIT",
+        "label": "Corporate Safety Audit"
+      },
+      {
+        "code": "EHS_COUNCIL_MOM",
+        "label": "EHS Council MOM Points"
+      },
+      {
+        "code": "LEGAL_GAP_ANALYSIS",
+        "label": "Legal Gap Analysis"
+      },
+      {
+        "code": "INTERNAL_AUDIT",
+        "label": "Internal Audit"
+      },
+      {
+        "code": "INSURANCE_AUDIT",
+        "label": "Insurance Audit"
+      },
+      {
+        "code": "MOCK_DRILL",
+        "label": "Mock Drill Observations"
+      }
+    ]
+  },
+  {
+    "code": "GUIDELINE_STATUS",
+    "name": "Guideline Status",
+    "description": "Approval status of a construction guideline.",
+    "items": [
+      {
+        "code": "UNDER_APPROVAL",
+        "label": "Under Approval"
+      },
+      {
+        "code": "APPROVED",
+        "label": "Approved"
+      }
+    ]
+  }
+]

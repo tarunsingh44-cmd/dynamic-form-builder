@@ -1,0 +1,431 @@
+{
+  "_comment": "Vehicle Inspection, the Phase 9 acceptance test. This file IS the module: its lists, its form, its rules and formulas, and its approval route. Nothing in the engine knows the words 'vehicle' or 'inspection'.",
+  "module": {
+    "code": "VEHICLE_INSPECTION",
+    "name": "Vehicle Inspection",
+    "description": "Pre-use inspection of trucks, tankers, forklifts and buses entering the plant.",
+    "icon": "local_shipping"
+  },
+  "masters": [
+    {
+      "code": "VEHICLE_TYPE",
+      "name": "Vehicle Type",
+      "description": "Kinds of vehicle inspected at the gate.",
+      "items": [
+        [
+          "TRUCK",
+          "Truck"
+        ],
+        [
+          "TANKER",
+          "Tanker"
+        ],
+        [
+          "FORKLIFT",
+          "Forklift"
+        ],
+        [
+          "BUS",
+          "Bus"
+        ],
+        [
+          "CAR",
+          "Car"
+        ]
+      ]
+    },
+    {
+      "code": "INSPECTION_YARD",
+      "name": "Inspection Yard",
+      "description": "Where at the site a vehicle is inspected.",
+      "items": [
+        [
+          "NORTH_GATE",
+          "North gate"
+        ],
+        [
+          "SOUTH_GATE",
+          "South gate"
+        ]
+      ]
+    },
+    {
+      "code": "YARD_BAY",
+      "name": "Yard Bay",
+      "description": "The bay within a yard. Hangs off Inspection Yard, so the form offers only the bays of the yard chosen.",
+      "parentMaster": "INSPECTION_YARD",
+      "items": [
+        [
+          "N_BAY_1",
+          "North bay 1",
+          "NORTH_GATE"
+        ],
+        [
+          "N_BAY_2",
+          "North bay 2",
+          "NORTH_GATE"
+        ],
+        [
+          "S_BAY_1",
+          "South bay 1",
+          "SOUTH_GATE"
+        ]
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "name": "Fleet Manager",
+      "description": "Signs off vehicle inspections. Approves, but does not read the whole register.",
+      "permissions": [
+        "module.read",
+        "form.read",
+        "master.read",
+        "submission.create",
+        "submission.read.own",
+        "submission.approve"
+      ]
+    }
+  ],
+  "form": {
+    "code": "VEHICLE_INSPECTION_CHECKLIST",
+    "name": "Vehicle Inspection Checklist",
+    "description": "Gate inspection of one vehicle before it is allowed to operate on site.",
+    "instructions": "One row per checklist item. Score each defect 1 (minor) to 3 (stops the vehicle). A total above 5 goes to the Safety Officer as well as the Fleet Manager.",
+    "structure": {
+      "showSectionsAsTabs": true,
+      "sections": [
+        {
+          "code": "VEHICLE",
+          "title": "Vehicle",
+          "displayOrder": 10,
+          "isCollapsible": false,
+          "rows": [
+            {
+              "displayOrder": 10,
+              "fields": [
+                {
+                  "componentType": "textbox",
+                  "fieldName": "registrationNumber",
+                  "label": "Registration number",
+                  "columnSpan": 4,
+                  "displayOrder": 10,
+                  "isRequired": true,
+                  "validation": {
+                    "maxLength": 20
+                  }
+                },
+                {
+                  "componentType": "dropdown",
+                  "fieldName": "vehicleType",
+                  "label": "Vehicle type",
+                  "columnSpan": 4,
+                  "displayOrder": 20,
+                  "isRequired": true,
+                  "masterCode": "VEHICLE_TYPE"
+                },
+                {
+                  "componentType": "number",
+                  "fieldName": "odometerKm",
+                  "label": "Odometer (km)",
+                  "columnSpan": 4,
+                  "displayOrder": 30,
+                  "isRequired": true,
+                  "validation": {
+                    "minimum": 0,
+                    "maximum": 2000000
+                  }
+                }
+              ]
+            },
+            {
+              "displayOrder": 20,
+              "fields": [
+                {
+                  "componentType": "date",
+                  "fieldName": "inspectionDate",
+                  "label": "Inspection date",
+                  "columnSpan": 4,
+                  "displayOrder": 10,
+                  "isRequired": true
+                },
+                {
+                  "componentType": "textbox",
+                  "fieldName": "driverName",
+                  "label": "Driver",
+                  "columnSpan": 4,
+                  "displayOrder": 20,
+                  "validation": {
+                    "maxLength": 150
+                  }
+                },
+                {
+                  "componentType": "textbox",
+                  "fieldName": "transporterName",
+                  "label": "Transporter",
+                  "columnSpan": 4,
+                  "displayOrder": 30,
+                  "validation": {
+                    "maxLength": 150
+                  }
+                }
+              ]
+            },
+            {
+              "displayOrder": 30,
+              "fields": [
+                {
+                  "componentType": "dropdown",
+                  "fieldName": "inspectionYard",
+                  "label": "Inspection yard",
+                  "masterCode": "INSPECTION_YARD",
+                  "columnSpan": 4,
+                  "displayOrder": 10
+                },
+                {
+                  "componentType": "dropdown",
+                  "fieldName": "yardBay",
+                  "label": "Bay",
+                  "masterCode": "YARD_BAY",
+                  "dependsOn": "inspectionYard",
+                  "columnSpan": 4,
+                  "displayOrder": 20,
+                  "helpText": "Only the bays of the yard chosen."
+                },
+                {
+                  "componentType": "user",
+                  "fieldName": "inspectedBy",
+                  "label": "Inspected by",
+                  "userRole": "Fleet Manager",
+                  "columnSpan": 4,
+                  "displayOrder": 30,
+                  "helpText": "A fleet manager. Named on the record."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "CHECKLIST",
+          "title": "Checklist",
+          "displayOrder": 20,
+          "isCollapsible": false,
+          "rows": [
+            {
+              "displayOrder": 10,
+              "fields": [
+                {
+                  "componentType": "table",
+                  "fieldName": "checklistItems",
+                  "label": "Checklist",
+                  "columnSpan": 12,
+                  "displayOrder": 10,
+                  "isRequired": true,
+                  "table": {
+                    "minRows": 3,
+                    "maxRows": 30,
+                    "allowAddRows": true,
+                    "allowDeleteRows": true,
+                    "addRowLabel": "Add check"
+                  },
+                  "columns": [
+                    {
+                      "componentType": "textbox",
+                      "fieldName": "checkItem",
+                      "label": "Item",
+                      "columnSpan": 12,
+                      "displayOrder": 10,
+                      "validation": {
+                        "maxLength": 150
+                      }
+                    },
+                    {
+                      "componentType": "dropdown",
+                      "fieldName": "checkResult",
+                      "label": "Result",
+                      "columnSpan": 12,
+                      "displayOrder": 20,
+                      "staticOptions": [
+                        {
+                          "value": "OK",
+                          "label": "OK"
+                        },
+                        {
+                          "value": "DEFECT",
+                          "label": "Defect"
+                        },
+                        {
+                          "value": "NOT_APPLICABLE",
+                          "label": "Not applicable"
+                        }
+                      ]
+                    },
+                    {
+                      "componentType": "number",
+                      "fieldName": "defectSeverity",
+                      "label": "Severity (0-3)",
+                      "columnSpan": 12,
+                      "displayOrder": 30,
+                      "validation": {
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "table": {
+                        "showTotal": true
+                      }
+                    },
+                    {
+                      "componentType": "textbox",
+                      "fieldName": "checkRemarks",
+                      "label": "Remarks",
+                      "columnSpan": 12,
+                      "displayOrder": 40,
+                      "validation": {
+                        "maxLength": 300
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "OUTCOME",
+          "title": "Outcome",
+          "displayOrder": 30,
+          "isCollapsible": false,
+          "rows": [
+            {
+              "displayOrder": 10,
+              "fields": [
+                {
+                  "componentType": "number",
+                  "fieldName": "defectScore",
+                  "label": "Defect score",
+                  "columnSpan": 4,
+                  "displayOrder": 10,
+                  "isReadOnly": true,
+                  "formula": "sum(checklistItems.defectSeverity)",
+                  "helpText": "The total of every severity. Above 5, the Safety Officer signs off too."
+                },
+                {
+                  "componentType": "number",
+                  "fieldName": "itemsChecked",
+                  "label": "Items checked",
+                  "columnSpan": 4,
+                  "displayOrder": 20,
+                  "isReadOnly": true,
+                  "formula": "count(checklistItems.defectSeverity)"
+                },
+                {
+                  "componentType": "checkbox",
+                  "fieldName": "vehicleFit",
+                  "label": "Vehicle fit to operate",
+                  "columnSpan": 4,
+                  "displayOrder": 30
+                }
+              ]
+            },
+            {
+              "displayOrder": 20,
+              "fields": [
+                {
+                  "componentType": "textarea",
+                  "fieldName": "correctiveAction",
+                  "label": "Corrective action",
+                  "columnSpan": 12,
+                  "displayOrder": 10,
+                  "isHidden": true,
+                  "validation": {
+                    "maxLength": 1000
+                  },
+                  "helpText": "Shown and required when any defect was scored."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "code": "DEFECTS_NEED_ACTION",
+          "name": "Any scored defect needs a corrective action",
+          "priority": 10,
+          "isActive": true,
+          "condition": {
+            "condition": {
+              "field": "defectScore",
+              "operator": "greaterThan",
+              "value": "0"
+            }
+          },
+          "actions": [
+            {
+              "kind": "field",
+              "target": "correctiveAction",
+              "action": "show"
+            },
+            {
+              "kind": "field",
+              "target": "correctiveAction",
+              "action": "require"
+            }
+          ]
+        },
+        {
+          "code": "SERIOUS_DEFECTS_LOCK_FITNESS",
+          "name": "A score above 5 cannot be declared fit here",
+          "priority": 20,
+          "isActive": true,
+          "condition": {
+            "condition": {
+              "field": "defectScore",
+              "operator": "greaterThan",
+              "value": "5"
+            }
+          },
+          "actions": [
+            {
+              "kind": "field",
+              "target": "vehicleFit",
+              "action": "lock"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "code": "VEHICLE_INSPECTION_APPROVAL",
+    "name": "Vehicle inspection sign-off",
+    "steps": [
+      {
+        "sequence": 1,
+        "name": "Fleet check",
+        "approverKind": "role",
+        "approverRole": "Fleet Manager",
+        "slaDays": 1,
+        "instructions": "Confirm the defects are real and the corrective action is credible."
+      },
+      {
+        "sequence": 2,
+        "name": "Safety sign-off",
+        "approverKind": "role",
+        "approverRole": "Safety Officer",
+        "slaDays": 2,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "defectScore",
+                "operator": "greaterThan",
+                "value": "5"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

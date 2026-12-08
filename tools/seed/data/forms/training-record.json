@@ -1,0 +1,523 @@
+{
+  "module": "TRAINING",
+  "code": "TRAINING_RECORD",
+  "name": "Training Session Record",
+  "description": "Attendance, assessment scores and effectiveness for a single training session.",
+  "instructions": "Add one row per participant. Man-hours, average scores and the retraining flag are all calculated from the attendance grid.",
+  "displayOrder": 10,
+  "publish": true,
+  "structure": {
+    "sections": [
+      {
+        "code": "SESSION",
+        "title": "Session Details",
+        "displayOrder": 10,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "date",
+                "fieldName": "trainingDate",
+                "label": "Date of Training",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "trainingType",
+                "label": "Training Type",
+                "masterCode": "TRAINING_TYPE",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "department",
+                "label": "Department",
+                "masterCode": "DEPARTMENT",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "trainingTopic",
+                "label": "Topic",
+                "isRequired": true,
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": { "minLength": 5, "maxLength": 200 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "trainerName",
+                "label": "Trainer Name",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": { "maxLength": 150 }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "isExternalTrainer",
+                "label": "External trainer",
+                "helpText": "Opens the external trainer section at the bottom.",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "trainerOrganisation",
+                "label": "Trainer Organisation",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": { "maxLength": 200 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "durationHours",
+                "label": "Duration (hours)",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "minimum": 0.25, "maximum": 40, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "modeOfTraining",
+                "label": "Mode",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "staticOptions": [
+                  { "value": "CLASSROOM", "label": "Classroom" },
+                  { "value": "ON_THE_JOB", "label": "On the job" },
+                  { "value": "ONLINE", "label": "Online" },
+                  { "value": "TOOLBOX", "label": "Toolbox talk at the workplace" },
+                  { "value": "MOCK_DRILL", "label": "Mock drill" }
+                ]
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "trainingLanguage",
+                "label": "Language",
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "staticOptions": [
+                  { "value": "ENGLISH", "label": "English" },
+                  { "value": "HINDI", "label": "Hindi" },
+                  { "value": "MARATHI", "label": "Marathi" },
+                  { "value": "BILINGUAL", "label": "Bilingual" }
+                ]
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "venue",
+                "label": "Venue",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "maxLength": 150 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "PARTICIPANTS",
+        "title": "Participants & Scores",
+        "description": "One row per person. Everything below the grid is calculated from it.",
+        "displayOrder": 20,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "attendance",
+                "label": "Attendance Sheet",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 100,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add participant"
+                },
+                "columns": [
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "participantName",
+                    "label": "Name",
+                    "columnSpan": 12,
+                    "displayOrder": 10,
+                    "validation": { "maxLength": 150 }
+                  },
+                  {
+                    "componentType": "textbox",
+                    "fieldName": "participantCode",
+                    "label": "Employee / Gate Pass",
+                    "columnSpan": 12,
+                    "displayOrder": 20,
+                    "validation": { "maxLength": 30 }
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "participantDepartment",
+                    "label": "Department",
+                    "masterCode": "DEPARTMENT",
+                    "columnSpan": 12,
+                    "displayOrder": 30
+                  },
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "participantEmploymentType",
+                    "label": "Employment",
+                    "masterCode": "EMPLOYMENT_TYPE",
+                    "columnSpan": 12,
+                    "displayOrder": 40
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "attendedHours",
+                    "label": "Hours Attended",
+                    "columnSpan": 12,
+                    "displayOrder": 50,
+                    "validation": { "minimum": 0, "maximum": 40, "decimalPlaces": 2 },
+                    "table": { "showTotal": true }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "preTestScore",
+                    "label": "Pre Test %",
+                    "columnSpan": 12,
+                    "displayOrder": 60,
+                    "validation": { "minimum": 0, "maximum": 100 }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "postTestScore",
+                    "label": "Post Test %",
+                    "columnSpan": 12,
+                    "displayOrder": 70,
+                    "validation": { "minimum": 0, "maximum": 100 }
+                  },
+                  {
+                    "componentType": "checkbox",
+                    "fieldName": "isCompetent",
+                    "label": "Competent",
+                    "columnSpan": 12,
+                    "displayOrder": 80
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "participantCount",
+                "label": "Participants",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "formula": "count(attendance.attendedHours)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "totalTrainingManHours",
+                "label": "Total Training Man-hours",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "sum(attendance.attendedHours)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "averagePostTestScore",
+                "label": "Average Post Test Score",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "decimalPlaces": 1 },
+                "formula": "round(avg(attendance.postTestScore), 1)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "lowestPostTestScore",
+                "label": "Lowest Post Test Score",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "formula": "min(attendance.postTestScore)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "EFFECTIVENESS",
+        "title": "Assessment & Effectiveness",
+        "displayOrder": 30,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "checkbox",
+                "fieldName": "assessmentDone",
+                "label": "Written or practical assessment carried out",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "number",
+                "fieldName": "passMarkPercent",
+                "label": "Pass Mark (%)",
+                "defaultValue": "70",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "maximum": 100 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "averageImprovement",
+                "label": "Average Improvement (points)",
+                "helpText": "Average post test score less the average pre test score.",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": { "decimalPlaces": 1 },
+                "formula": "round(avg(attendance.postTestScore) - avg(attendance.preTestScore), 1)"
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "retrainingRequired",
+                "label": "Retraining Required",
+                "helpText": "1 means the group average is below the pass mark and the session must be repeated.",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "formula": "if(participantCount == 0, 0, if(averagePostTestScore < passMarkPercent, 1, 0))"
+              },
+              {
+                "componentType": "date",
+                "fieldName": "retrainingTargetDate",
+                "label": "Retraining Target Date",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "effectivenessRating",
+                "label": "Effectiveness Rating",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "staticOptions": [
+                  { "value": "HIGHLY_EFFECTIVE", "label": "Highly effective" },
+                  { "value": "EFFECTIVE", "label": "Effective" },
+                  { "value": "PARTLY_EFFECTIVE", "label": "Partly effective" },
+                  { "value": "NOT_EFFECTIVE", "label": "Not effective - repeat required" }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "feedbackSummary",
+                "label": "Feedback & Observations",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": { "maxLength": 2000 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "EXTERNAL",
+        "title": "External Trainer & Cost",
+        "description": "Opens when the trainer is external.",
+        "displayOrder": 40,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "trainerQualification",
+                "label": "Trainer Qualification",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": { "maxLength": 200 }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "certificateNumber",
+                "label": "Certificate / Approval Number",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": { "maxLength": 50 }
+              },
+              {
+                "componentType": "date",
+                "fieldName": "certificateValidUpto",
+                "label": "Certificate Valid Upto",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingCostAmount",
+                "label": "Training Cost",
+                "columnSpan": 6,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "costPerParticipant",
+                "label": "Cost per Participant",
+                "helpText": "Blank until at least one participant is entered - division by zero has no answer.",
+                "isReadOnly": true,
+                "columnSpan": 6,
+                "displayOrder": 20,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(trainingCostAmount / participantCount, 2)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "HIDE_EXTERNAL_TRAINER",
+        "name": "Hide the external trainer section for in-house training",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "isExternalTrainer", "operator": "notEquals", "value": "true" }
+        },
+        "actions": [
+          { "kind": "section", "target": "EXTERNAL", "action": "hide" }
+        ]
+      },
+      {
+        "code": "REQUIRE_EXTERNAL_TRAINER",
+        "name": "An external trainer needs an organisation and a certificate",
+        "priority": 20,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "isExternalTrainer", "operator": "equals", "value": "true" }
+        },
+        "actions": [
+          { "kind": "section", "target": "EXTERNAL", "action": "show" },
+          { "kind": "field", "target": "trainerOrganisation", "action": "require" },
+          { "kind": "field", "target": "trainerQualification", "action": "require" },
+          { "kind": "field", "target": "certificateNumber", "action": "require" }
+        ]
+      },
+      {
+        "code": "STATUTORY_NEEDS_ASSESSMENT",
+        "name": "Statutory and emergency training must be assessed",
+        "priority": 30,
+        "isActive": true,
+        "condition": {
+          "condition": {
+            "field": "trainingType",
+            "operator": "isOneOf",
+            "values": ["STATUTORY", "EMERGENCY_RESPONSE", "FIRE_FIGHTING", "FIRST_AID", "PERMIT_SYSTEM"]
+          }
+        },
+        "actions": [
+          { "kind": "field", "target": "assessmentDone", "action": "require" },
+          { "kind": "field", "target": "venue", "action": "require" },
+          { "kind": "field", "target": "attendance", "action": "require" },
+          { "kind": "field", "target": "effectivenessRating", "action": "require" }
+        ]
+      },
+      {
+        "code": "REQUIRE_ASSESSMENT_DETAIL",
+        "name": "An assessment needs a pass mark",
+        "priority": 40,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "assessmentDone", "operator": "equals", "value": "true" }
+        },
+        "actions": [
+          { "kind": "field", "target": "passMarkPercent", "action": "require" },
+          { "kind": "field", "target": "effectivenessRating", "action": "require" }
+        ]
+      },
+      {
+        "code": "REQUIRE_RETRAINING_PLAN",
+        "name": "Below the pass mark, retraining must be scheduled",
+        "description": "Reads a calculated field: the engine works out the group average, then this rule reacts to it.",
+        "priority": 50,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "retrainingRequired", "operator": "equals", "value": "1" }
+        },
+        "actions": [
+          { "kind": "field", "target": "retrainingTargetDate", "action": "require" },
+          { "kind": "field", "target": "feedbackSummary", "action": "require" }
+        ]
+      },
+      {
+        "code": "LOW_SCORE_NEEDS_FEEDBACK",
+        "name": "An average below 60 needs written feedback",
+        "priority": 60,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "averagePostTestScore", "operator": "lessThan", "value": "60" }
+        },
+        "actions": [
+          { "kind": "field", "target": "feedbackSummary", "action": "require" },
+          { "kind": "field", "target": "retrainingTargetDate", "action": "require" }
+        ]
+      }
+    ]
+  }
+}

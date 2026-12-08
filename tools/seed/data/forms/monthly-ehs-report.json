@@ -1,0 +1,747 @@
+{
+  "module": "EHS_REPORT",
+  "code": "MONTHLY_EHS_REPORT",
+  "name": "Monthly EHS Performance Report",
+  "description": "Monthly return of man-hours, incident statistics, LTIFR, TRIFR, severity rate and environmental figures.",
+  "instructions": "Enter the man-hours worked and the incident counts. Every rate below is calculated - LTIFR, TRIFR and severity rate are all per million man-hours. If the LTIFR misses target or there was a fatality, the action plan section opens automatically.",
+  "displayOrder": 10,
+  "publish": true,
+  "structure": {
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Reporting Period",
+        "displayOrder": 10,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "staticOptions": [
+                  { "value": "01", "label": "January" },
+                  { "value": "02", "label": "February" },
+                  { "value": "03", "label": "March" },
+                  { "value": "04", "label": "April" },
+                  { "value": "05", "label": "May" },
+                  { "value": "06", "label": "June" },
+                  { "value": "07", "label": "July" },
+                  { "value": "08", "label": "August" },
+                  { "value": "09", "label": "September" },
+                  { "value": "10", "label": "October" },
+                  { "value": "11", "label": "November" },
+                  { "value": "12", "label": "December" }
+                ]
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "minimum": 2020, "maximum": 2100 }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "department",
+                "label": "Department",
+                "masterCode": "DEPARTMENT",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 30
+              },
+              {
+                "componentType": "date",
+                "fieldName": "reportDate",
+                "label": "Date Prepared",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 40
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "textbox",
+                "fieldName": "preparedBy",
+                "label": "Prepared By",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": { "maxLength": 150 }
+              },
+              {
+                "componentType": "textbox",
+                "fieldName": "reviewedBy",
+                "label": "Reviewed By",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": { "maxLength": 150 }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "area",
+                "label": "Plant Area",
+                "masterCode": "AREA",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "MANHOURS",
+        "title": "Man-hours Worked",
+        "description": "One row per category of worker. Every frequency rate below is worked out from this total.",
+        "displayOrder": 20,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "manhoursLog",
+                "label": "Man-hours by Category",
+                "helpText": "Head count times days worked times hours per day, entered per category.",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "table": {
+                  "minRows": 1,
+                  "maxRows": 10,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add category"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "workerCategory",
+                    "label": "Category",
+                    "masterCode": "EMPLOYMENT_TYPE",
+                    "columnSpan": 12,
+                    "displayOrder": 10
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "headCount",
+                    "label": "Head Count",
+                    "columnSpan": 12,
+                    "displayOrder": 20,
+                    "validation": { "minimum": 0, "maximum": 20000 }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "daysWorked",
+                    "label": "Days Worked",
+                    "columnSpan": 12,
+                    "displayOrder": 30,
+                    "validation": { "minimum": 0, "maximum": 31 }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "hoursPerDay",
+                    "label": "Hours per Day",
+                    "columnSpan": 12,
+                    "displayOrder": 40,
+                    "validation": { "minimum": 0, "maximum": 24, "decimalPlaces": 1 }
+                  },
+                  {
+                    "componentType": "decimal",
+                    "fieldName": "categoryManhours",
+                    "label": "Man-hours",
+                    "columnSpan": 12,
+                    "displayOrder": 50,
+                    "validation": { "minimum": 0, "decimalPlaces": 2 },
+                    "table": { "showTotal": true }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "totalManhours",
+                "label": "Total Man-hours Worked",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "sum(manhoursLog.categoryManhours)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalHeadCount",
+                "label": "Total Head Count",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "formula": "sum(manhoursLog.headCount)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "averageHeadCount",
+                "label": "Average Daily Head Count",
+                "helpText": "Used for the per-employee figures further down.",
+                "isRequired": true,
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": { "minimum": 1, "maximum": 20000 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "INCIDENTS",
+        "title": "Incident Statistics",
+        "description": "Counts for the month. Recordable cases are calculated.",
+        "displayOrder": 30,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nearMissCount",
+                "label": "Near Misses",
+                "defaultValue": "0",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "firstAidCount",
+                "label": "First Aid Cases",
+                "defaultValue": "0",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "medicalTreatmentCount",
+                "label": "Medical Treatment Cases",
+                "defaultValue": "0",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "restrictedWorkCount",
+                "label": "Restricted Work Cases",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "lostTimeInjuryCount",
+                "label": "Lost Time Injuries",
+                "defaultValue": "0",
+                "isRequired": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "fatalityCount",
+                "label": "Fatalities",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "maximum": 999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "totalDaysLost",
+                "label": "Total Days Lost",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "minimum": 0, "maximum": 99999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "propertyDamageCount",
+                "label": "Property Damage Incidents",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "recordableCount",
+                "label": "Total Recordable Cases",
+                "helpText": "First aid, medical treatment, restricted work, lost time and fatalities.",
+                "isReadOnly": true,
+                "columnSpan": 6,
+                "displayOrder": 10,
+                "formula": "firstAidCount + medicalTreatmentCount + restrictedWorkCount + lostTimeInjuryCount + fatalityCount"
+              },
+              {
+                "componentType": "textarea",
+                "fieldName": "incidentSummary",
+                "label": "Summary of Significant Incidents",
+                "columnSpan": 6,
+                "displayOrder": 20,
+                "validation": { "maxLength": 2000 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "KPI",
+        "title": "Safety Performance Indicators",
+        "description": "All rates are per one million man-hours worked. A rate is blank when no man-hours have been entered.",
+        "displayOrder": 40,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "ltifr",
+                "label": "LTIFR",
+                "helpText": "Lost time injuries x 1,000,000 / man-hours worked.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(lostTimeInjuryCount * 1000000 / totalManhours, 2)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trifr",
+                "label": "TRIFR",
+                "helpText": "Total recordable cases x 1,000,000 / man-hours worked.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(recordableCount * 1000000 / totalManhours, 2)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "severityRate",
+                "label": "Severity Rate",
+                "helpText": "Days lost x 1,000,000 / man-hours worked.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(totalDaysLost * 1000000 / totalManhours, 2)"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "frequencySeverityIndex",
+                "label": "Frequency Severity Index",
+                "helpText": "LTIFR multiplied by severity rate, divided by one thousand.",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(ltifr * severityRate / 1000, 2)"
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "ltifrTarget",
+                "label": "LTIFR Target",
+                "defaultValue": "0.50",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "maximum": 100, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "actionPlanRequired",
+                "label": "Action Plan Required",
+                "helpText": "1 when there was a fatality, or when the LTIFR is above target. Opens the action plan section.",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "formula": "if(fatalityCount > 0, 1, if(totalManhours == 0, 0, if(ltifr > ltifrTarget, 1, 0)))"
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "lastMonthLtifr",
+                "label": "Previous Month LTIFR",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": { "minimum": 0, "maximum": 1000, "decimalPlaces": 2 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "LEADING",
+        "title": "Training, Observations & Drills",
+        "description": "Leading indicators. The closure rate and hours per employee are calculated.",
+        "displayOrder": 50,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "trainingSessionsHeld",
+                "label": "Training Sessions Held",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "maximum": 9999 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingManHours",
+                "label": "Training Man-hours",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "trainingHoursPerEmployee",
+                "label": "Training Hours per Employee",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(trainingManHours / averageHeadCount, 2)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "mockDrillsConducted",
+                "label": "Mock Drills Conducted",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "minimum": 0, "maximum": 999 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "observationsRaised",
+                "label": "Safety Observations Raised",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "maximum": 99999 }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "observationsClosed",
+                "label": "Safety Observations Closed",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "maximum": 99999 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "observationClosureRate",
+                "label": "Closure Rate (%)",
+                "isReadOnly": true,
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "decimalPlaces": 1 },
+                "formula": "round(observationsClosed * 100 / observationsRaised, 1)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "permitsIssued",
+                "label": "Work Permits Issued",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "minimum": 0, "maximum": 99999 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 30,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "closureImprovementPlan",
+                "label": "Plan to Improve Closure",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": { "maxLength": 2000 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ENVIRONMENT",
+        "title": "Environmental Performance",
+        "displayOrder": 60,
+        "isCollapsible": true,
+        "isCollapsedByDefault": true,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "hazardousWasteKg",
+                "label": "Hazardous Waste Disposed (kg)",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 10,
+                "validation": { "minimum": 0, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "effluentTreatedKl",
+                "label": "Effluent Treated (kL)",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "waterConsumedKl",
+                "label": "Water Consumed (kL)",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 30,
+                "validation": { "minimum": 0, "decimalPlaces": 2 }
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "energyConsumedKwh",
+                "label": "Energy Consumed (kWh)",
+                "defaultValue": "0",
+                "columnSpan": 3,
+                "displayOrder": 40,
+                "validation": { "minimum": 0, "decimalPlaces": 2 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "decimal",
+                "fieldName": "wasteKgPerEmployee",
+                "label": "Hazardous Waste per Employee (kg)",
+                "isReadOnly": true,
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "validation": { "decimalPlaces": 2 },
+                "formula": "round(hazardousWasteKg / averageHeadCount, 2)"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "environmentalComplaints",
+                "label": "Environmental Complaints",
+                "defaultValue": "0",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "validation": { "minimum": 0, "maximum": 999 }
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "consentConditionsMet",
+                "label": "All consent conditions met",
+                "columnSpan": 4,
+                "displayOrder": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "ACTION",
+        "title": "Action Plan",
+        "description": "Opens automatically when the LTIFR misses target or there was a fatality.",
+        "displayOrder": 70,
+        "isCollapsible": true,
+        "isCollapsedByDefault": false,
+        "rows": [
+          {
+            "displayOrder": 10,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "correctiveActionPlan",
+                "label": "Corrective Action Plan",
+                "columnSpan": 12,
+                "displayOrder": 10,
+                "validation": { "maxLength": 4000 }
+              }
+            ]
+          },
+          {
+            "displayOrder": 20,
+            "fields": [
+              {
+                "componentType": "date",
+                "fieldName": "reviewMeetingDate",
+                "label": "Management Review Meeting",
+                "columnSpan": 4,
+                "displayOrder": 10
+              },
+              {
+                "componentType": "checkbox",
+                "fieldName": "plantHeadInformed",
+                "label": "Plant Head informed",
+                "columnSpan": 4,
+                "displayOrder": 20
+              },
+              {
+                "componentType": "decimal",
+                "fieldName": "nextMonthLtifrTarget",
+                "label": "Next Month LTIFR Target",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "validation": { "minimum": 0, "maximum": 100, "decimalPlaces": 2 }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "HIDE_ACTION_PLAN",
+        "name": "Hide the action plan when the month met target",
+        "description": "Reads a calculated flag, so the section reacts to the LTIFR the engine just worked out.",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "actionPlanRequired", "operator": "equals", "value": "0" }
+        },
+        "actions": [
+          { "kind": "section", "target": "ACTION", "action": "hide" }
+        ]
+      },
+      {
+        "code": "REQUIRE_ACTION_PLAN",
+        "name": "Missing target or a fatality forces an action plan",
+        "priority": 20,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "actionPlanRequired", "operator": "equals", "value": "1" }
+        },
+        "actions": [
+          { "kind": "section", "target": "ACTION", "action": "show" },
+          { "kind": "field", "target": "correctiveActionPlan", "action": "require" },
+          { "kind": "field", "target": "reviewMeetingDate", "action": "require" },
+          { "kind": "field", "target": "plantHeadInformed", "action": "require" },
+          { "kind": "field", "target": "nextMonthLtifrTarget", "action": "require" }
+        ]
+      },
+      {
+        "code": "REQUIRE_DAYS_LOST",
+        "name": "A lost time injury must carry days lost",
+        "priority": 30,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "lostTimeInjuryCount", "operator": "greaterThan", "value": "0" }
+        },
+        "actions": [
+          { "kind": "field", "target": "totalDaysLost", "action": "require" },
+          { "kind": "field", "target": "incidentSummary", "action": "require" }
+        ]
+      },
+      {
+        "code": "REQUIRE_REVIEW_SIGNOFF",
+        "name": "Any recordable case needs a reviewer",
+        "priority": 40,
+        "isActive": true,
+        "condition": {
+          "any": [
+            { "condition": { "field": "recordableCount", "operator": "greaterThan", "value": "0" } },
+            { "condition": { "field": "fatalityCount", "operator": "greaterThan", "value": "0" } }
+          ]
+        },
+        "actions": [
+          { "kind": "field", "target": "reviewedBy", "action": "require" }
+        ]
+      },
+      {
+        "code": "LOW_CLOSURE_RATE",
+        "name": "A closure rate below 80 per cent needs a plan",
+        "priority": 50,
+        "isActive": true,
+        "condition": {
+          "condition": { "field": "observationClosureRate", "operator": "lessThan", "value": "80" }
+        },
+        "actions": [
+          { "kind": "field", "target": "closureImprovementPlan", "action": "require" }
+        ]
+      },
+      {
+        "code": "ENVIRONMENTAL_COMPLAINT",
+        "name": "An environmental complaint needs an explanation",
+        "priority": 60,
+        "isActive": true,
+        "condition": {
+          "any": [
+            { "condition": { "field": "environmentalComplaints", "operator": "greaterThan", "value": "0" } },
+            { "condition": { "field": "consentConditionsMet", "operator": "equals", "value": "false" } }
+          ]
+        },
+        "actions": [
+          { "kind": "field", "target": "closureImprovementPlan", "action": "require" },
+          { "kind": "field", "target": "incidentSummary", "action": "require" }
+        ]
+      }
+    ]
+  }
+}

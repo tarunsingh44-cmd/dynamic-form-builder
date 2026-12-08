@@ -1,0 +1,496 @@
+{
+  "module": "MIS",
+  "code": "MIS_ACCIDENT_INCIDENT",
+  "name": "Accident / Incident",
+  "description": "Personal injury accidents for the month, cumulative counts and the status of their investigation reports (DIR).",
+  "instructions": "Enter 0 where there were none, so a blank is never mistaken for a zero. DIR = detailed investigation report.",
+  "displayOrder": 20,
+  "publish": true,
+  "structure": {
+    "showSectionsAsTabs": false,
+    "sections": [
+      {
+        "code": "PERIOD",
+        "title": "Report period",
+        "description": "One report per site per month.",
+        "displayOrder": 50,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 40,
+            "fields": [
+              {
+                "componentType": "dropdown",
+                "fieldName": "reportMonth",
+                "label": "Month",
+                "columnSpan": 4,
+                "displayOrder": 10,
+                "isRequired": true,
+                "masterCode": "MONTH"
+              },
+              {
+                "componentType": "number",
+                "fieldName": "reportYear",
+                "label": "Year",
+                "columnSpan": 4,
+                "displayOrder": 20,
+                "isRequired": true,
+                "placeholder": "e.g. 2026",
+                "validation": {
+                  "minimum": 2000,
+                  "maximum": 2100
+                }
+              },
+              {
+                "componentType": "dropdown",
+                "fieldName": "site",
+                "label": "Site / location",
+                "columnSpan": 4,
+                "displayOrder": 30,
+                "isRequired": true,
+                "masterCode": "SITE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "INJURY",
+        "title": "Personal injury accidents – for the month",
+        "description": "Direct and indirect employees.",
+        "displayOrder": 260,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 90,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "firstAidDirect",
+                "label": "First aid – direct (no.)",
+                "columnSpan": 4,
+                "displayOrder": 60,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "firstAidIndirect",
+                "label": "First aid – indirect (no.)",
+                "columnSpan": 4,
+                "displayOrder": 70,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "firstAidMonth",
+                "label": "First aid – for the month",
+                "columnSpan": 4,
+                "displayOrder": 80,
+                "isReadOnly": true,
+                "formula": "firstAidDirect + firstAidIndirect"
+              }
+            ]
+          },
+          {
+            "displayOrder": 130,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nlthDirect",
+                "label": "No loss time accident (hospitalized) – direct (no.)",
+                "columnSpan": 4,
+                "displayOrder": 100,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nlthIndirect",
+                "label": "No loss time accident (hospitalized) – indirect (no.)",
+                "columnSpan": 4,
+                "displayOrder": 110,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nlthMonth",
+                "label": "No loss time accident (hospitalized) – for the month",
+                "columnSpan": 4,
+                "displayOrder": 120,
+                "isReadOnly": true,
+                "formula": "nlthDirect + nlthIndirect"
+              }
+            ]
+          },
+          {
+            "displayOrder": 170,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "lthDirect",
+                "label": "Loss time accident (hospitalized) – direct (no.)",
+                "columnSpan": 4,
+                "displayOrder": 140,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "lthIndirect",
+                "label": "Loss time accident (hospitalized) – indirect (no.)",
+                "columnSpan": 4,
+                "displayOrder": 150,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "lthMonth",
+                "label": "Loss time accident (hospitalized) – for the month",
+                "columnSpan": 4,
+                "displayOrder": 160,
+                "isReadOnly": true,
+                "formula": "lthDirect + lthIndirect"
+              }
+            ]
+          },
+          {
+            "displayOrder": 210,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "ltnhDirect",
+                "label": "Loss time accident (not hospitalized) – direct (no.)",
+                "columnSpan": 4,
+                "displayOrder": 180,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "ltnhIndirect",
+                "label": "Loss time accident (not hospitalized) – indirect (no.)",
+                "columnSpan": 4,
+                "displayOrder": 190,
+                "isRequired": true,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "ltnhMonth",
+                "label": "Loss time accident (not hospitalized) – for the month",
+                "columnSpan": 4,
+                "displayOrder": 200,
+                "isReadOnly": true,
+                "formula": "ltnhDirect + ltnhIndirect"
+              }
+            ]
+          },
+          {
+            "displayOrder": 230,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "lostTimeTotal",
+                "label": "Loss time accidents this month",
+                "columnSpan": 4,
+                "displayOrder": 220,
+                "isReadOnly": true,
+                "formula": "lthMonth + ltnhMonth"
+              }
+            ]
+          },
+          {
+            "displayOrder": 250,
+            "fields": [
+              {
+                "componentType": "textarea",
+                "fieldName": "lostTimeDetails",
+                "label": "Brief details of the loss time accidents",
+                "columnSpan": 12,
+                "displayOrder": 240,
+                "isHidden": true,
+                "helpText": "Shown and required when there was a loss time accident this month.",
+                "validation": {
+                  "maxLength": 4000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "CUMULATIVE",
+        "title": "Cumulative (year to date)",
+        "description": "Previous cumulative is the figure from last month’s report.",
+        "displayOrder": 390,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 290,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "firstAidPrev",
+                "label": "First aid – previous cumulative",
+                "columnSpan": 6,
+                "displayOrder": 270,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "firstAidCum",
+                "label": "First aid – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 280,
+                "isReadOnly": true,
+                "formula": "firstAidMonth + firstAidPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 320,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "nlthPrev",
+                "label": "No loss time accident (hospitalized) – previous cumulative",
+                "columnSpan": 6,
+                "displayOrder": 300,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "nlthCum",
+                "label": "No loss time accident (hospitalized) – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 310,
+                "isReadOnly": true,
+                "formula": "nlthMonth + nlthPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 350,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "lthPrev",
+                "label": "Loss time accident (hospitalized) – previous cumulative",
+                "columnSpan": 6,
+                "displayOrder": 330,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "lthCum",
+                "label": "Loss time accident (hospitalized) – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 340,
+                "isReadOnly": true,
+                "formula": "lthMonth + lthPrev"
+              }
+            ]
+          },
+          {
+            "displayOrder": 380,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "ltnhPrev",
+                "label": "Loss time accident (not hospitalized) – previous cumulative",
+                "columnSpan": 6,
+                "displayOrder": 360,
+                "validation": {
+                  "minimum": 0
+                }
+              },
+              {
+                "componentType": "number",
+                "fieldName": "ltnhCum",
+                "label": "Loss time accident (not hospitalized) – cumulative",
+                "columnSpan": 6,
+                "displayOrder": 370,
+                "isReadOnly": true,
+                "formula": "ltnhMonth + ltnhPrev"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "code": "DIR",
+        "title": "Investigation reports (cumulative events)",
+        "description": "Details of DIR receipt and DIR status, one row per accident type.",
+        "displayOrder": 500,
+        "isCollapsible": false,
+        "rows": [
+          {
+            "displayOrder": 470,
+            "fields": [
+              {
+                "componentType": "table",
+                "fieldName": "dirStatus",
+                "label": "DIR receipt and status",
+                "columnSpan": 12,
+                "displayOrder": 460,
+                "table": {
+                  "minRows": 0,
+                  "maxRows": 10,
+                  "allowAddRows": true,
+                  "allowDeleteRows": true,
+                  "addRowLabel": "Add accident type"
+                },
+                "columns": [
+                  {
+                    "componentType": "dropdown",
+                    "fieldName": "accidentType",
+                    "label": "Type",
+                    "columnSpan": 12,
+                    "displayOrder": 400,
+                    "masterCode": "ACCIDENT_CATEGORY"
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "dirReceived",
+                    "label": "DIR received – yes",
+                    "columnSpan": 12,
+                    "displayOrder": 410,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "dirNotReceived",
+                    "label": "DIR received – no",
+                    "columnSpan": 12,
+                    "displayOrder": 420,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "dirNotRequired",
+                    "label": "DIR not required",
+                    "columnSpan": 12,
+                    "displayOrder": 430,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "dirClosed",
+                    "label": "No. of DIR closed",
+                    "columnSpan": 12,
+                    "displayOrder": 440,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  },
+                  {
+                    "componentType": "number",
+                    "fieldName": "dirOpen",
+                    "label": "No. of DIR open",
+                    "columnSpan": 12,
+                    "displayOrder": 450,
+                    "validation": {
+                      "minimum": 0
+                    },
+                    "table": {
+                      "showTotal": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "displayOrder": 490,
+            "fields": [
+              {
+                "componentType": "number",
+                "fieldName": "dirOpenTotal",
+                "label": "Investigation reports still open",
+                "columnSpan": 4,
+                "displayOrder": 480,
+                "isReadOnly": true,
+                "formula": "sum(dirStatus.dirOpen)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "code": "LOST_TIME_DETAILS",
+        "name": "A loss time accident needs details",
+        "priority": 10,
+        "isActive": true,
+        "condition": {
+          "all": [
+            {
+              "condition": {
+                "field": "lostTimeTotal",
+                "operator": "greaterThan",
+                "value": "0"
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "kind": "field",
+            "target": "lostTimeDetails",
+            "action": "show"
+          },
+          {
+            "kind": "field",
+            "target": "lostTimeDetails",
+            "action": "require"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+@if (loading()) {
+  <div class="builder__loading"><mat-spinner diameter="32" /></div>
+} @else if (loadFailed()) {
+  <p class="builder__error">That form could not be loaded.</p>
+} @else if (form(); as definition) {
+  <header class="builder__head">
+    <a class="builder__back" routerLink="/admin/forms">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+
+    <div class="builder__titles">
+      <h1 class="fe-page-title">{{ definition.name }}</h1>
+      <p class="fe-page-subtitle">
+        <code>{{ definition.moduleCode }} / {{ definition.code }}</code>
+        · {{ store.fieldCount() }} field{{ store.fieldCount() === 1 ? '' : 's' }}
+        · {{ definition.status === 'published' ? 'Published' : 'Draft' }}
+        @if (store.dirty()) {
+          · <span class="builder__dirty">unsaved changes</span>
+        }
+      </p>
+    </div>
+
+    <div class="builder__actions">
+      <button
+        type="button"
+        mat-icon-button
+        matTooltip="Undo"
+        [disabled]="!store.canUndo()"
+        (click)="store.undo()"
+        data-action="undo"
+      >
+        <mat-icon>undo</mat-icon>
+      </button>
+
+      <button
+        type="button"
+        mat-icon-button
+        matTooltip="Redo"
+        [disabled]="!store.canRedo()"
+        (click)="store.redo()"
+        data-action="redo"
+      >
+        <mat-icon>redo</mat-icon>
+      </button>
+
+      <button
+        type="button"
+        mat-icon-button
+        [matTooltip]="showJson() ? 'Hide the payload' : 'Show the payload'"
+        (click)="showJson.set(!showJson())"
+        data-action="json"
+      >
+        <mat-icon>data_object</mat-icon>
+      </button>
+
+      <button
+        type="button"
+        mat-stroked-button
+        [class.builder__on]="editingRules()"
+        (click)="toggleRules()"
+        data-action="rules"
+      >
+        <mat-icon>rule</mat-icon>
+        Rules
+        @if (store.rules().length > 0) {
+          <span class="builder__count">{{ store.rules().length }}</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        mat-stroked-button
+        [class.builder__on]="store.showSectionsAsTabs()"
+        [disabled]="!canEdit()"
+        (click)="store.setShowSectionsAsTabs(!store.showSectionsAsTabs())"
+        [matTooltip]="
+          store.showSectionsAsTabs()
+            ? 'Sections show as tabs. Click to show them one under another.'
+            : 'Show the sections as tabs to the person filling the form in.'
+        "
+        data-action="tabs"
+      >
+        <mat-icon>tab</mat-icon>
+        {{ store.showSectionsAsTabs() ? 'Tabs: on' : 'Tabs: off' }}
+      </button>
+
+      <button
+        type="button"
+        mat-stroked-button
+        (click)="togglePreview()"
+        data-action="preview"
+      >
+        <mat-icon>{{ previewing() ? 'edit' : 'visibility' }}</mat-icon>
+        {{ previewing() ? 'Back to editing' : 'Preview' }}
+      </button>
+
+      @if (store.dirty()) {
+        <button type="button" mat-stroked-button (click)="revert()" data-action="revert">
+          Discard
+        </button>
+      }
+
+      <button
+        type="button"
+        mat-flat-button
+        color="primary"
+        [disabled]="saving() || !canEdit()"
+        [matTooltip]="canEdit() ? '' : 'Revert the form to draft to change its fields'"
+        (click)="save()"
+        data-action="save"
+      >
+        {{ saving() ? 'Saving…' : 'Save' }}
+      </button>
+    </div>
+  </header>
+
+  @if (!canEdit()) {
+    <p class="builder__notice">
+      <mat-icon>lock</mat-icon>
+      <span>
+        This form is published, so its structure is read-only. Revert it to draft to
+        make changes — submissions already in progress were filled against these
+        fields.
+      </span>
+    </p>
+  }
+
+  @if (store.serverSummary(); as summary) {
+    <p class="builder__rejected">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ summary }}</span>
+    </p>
+  }
+
+  @if (showJson()) {
+    <pre class="builder__json" data-json>{{ jsonView }}</pre>
+  }
+
+  @if (previewing()) {
+    <div class="builder__preview">
+      @if (previewContract(); as contract) {
+        @if (previewForm(); as group) {
+          <app-dynamic-form-renderer
+            [definition]="contract"
+            [form]="group"
+            [fieldStates]="previewStates()"
+            [hiddenSections]="previewHidden()"
+          />
+        }
+      }
+    </div>
+  } @else if (editingRules()) {
+    <app-rule-editor />
+  } @else {
+    <div class="builder__panes">
+      <aside class="builder__palette">
+        <app-field-palette
+          [connectedTo]="store.rowListIds()"
+          (add)="addFromPalette($event)"
+        />
+      </aside>
+
+      <main class="builder__canvas">
+        <app-builder-canvas />
+      </main>
+
+      <aside class="builder__props">
+        <app-field-properties />
+      </aside>
+    </div>
+  }
+}

@@ -1,0 +1,212 @@
+:host {
+  display: block;
+}
+
+.props {
+  padding: 12px 14px 32px;
+}
+
+.props--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 64px 24px;
+  text-align: center;
+  opacity: 0.6;
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+  }
+}
+
+.props__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.props__group {
+  margin: 16px 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.props__field {
+  width: 100%;
+}
+
+/*
+ * A field-name clash is reported while typing, on a control Material considers
+ * perfectly valid — so it cannot be a mat-error. See the comment in the template.
+ */
+.props__error {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mat-sys-error, #b3261e);
+}
+
+.props__note {
+  margin: 6px 0 14px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  opacity: 0.65;
+}
+
+.props__toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.props__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.props__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.props__option {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.props__add-option {
+  border-style: dashed !important;
+}
+
+mat-divider {
+  margin: 8px 0;
+}
+
+.props__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  opacity: 0.65;
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.props__columns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.props__column {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.3));
+  border-radius: 8px;
+  padding-left: 4px;
+}
+
+.props__column-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  code {
+    font-size: 10.5px;
+    opacity: 0.55;
+  }
+}
+
+.props__column-label {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.props__ok {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  opacity: 0.75;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.props__hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.props__hint {
+  padding: 3px 8px;
+  border: 1px solid var(--mat-sys-outline-variant, rgba(128, 128, 128, 0.35));
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--mat-sys-primary, #3f51b5);
+  }
+}
+
+/* Phase 10 — a quiet explanation under a setting, not an error. */
+.props__note {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mat-sys-on-surface-variant);
+}
